@@ -23,13 +23,13 @@
   if (!section) return;
   const el={state:get('ai-state'),mode:get('ai-mode'),enable:get('ai-enable'),transcript:get('ai-transcript'),form:get('ai-form'),input:get('ai-question'),send:get('ai-send'),suggestions:get('ai-suggestions'),actions:get('ai-actions'),stop:get('ai-stop'),clear:get('ai-clear'),fallback:get('ai-fallback')};
   const model=globalThis.LanguageModel;
-  let session=null, sessionStart=null, active=null, availability='unknown';
+  let session=null, sessionStart=null, active=null, availability='unknown', hosted=false;
   const setState=(s)=>{el.state.textContent=s;};
   function showReady(){
     setState('Ready. Ask in English about Anant’s public portfolio.');
     el.enable.hidden=true;
     for(const k of ['transcript','suggestions','form','actions']) el[k].hidden=false;
-    el.mode.textContent='LOCAL MODEL READY';
+    el.mode.textContent=hosted?'GEMINI · HOSTED':'LOCAL MODEL READY';
   }
   function busy(value) {
     el.send.disabled=value;
@@ -83,6 +83,18 @@
     return sessionStart;
   }
   async function initialise(){
+    try{
+      const r=await fetch('api/portfolio-ai',{signal:AbortSignal.timeout(2500),credentials:'same-origin'});
+      const status=r.ok?await r.json():{};
+      if(status.enabled&&status.signedIn){
+        hosted=true;
+        document.querySelector('.portfolio-ai-privacy').textContent='This mode sends your question to Google Gemini. Please don’t enter private information. Check the linked sources.';
+        showReady(); return;
+      }
+      if(status.enabled&&!status.signedIn){
+        const link=document.createElement('a');link.href='/signin-with-chatgpt?return_to=%2Fportfolio.html%23ask-anant';link.textContent='Sign in to use the hosted guide';el.fallback.append(document.createTextNode(' · '),link);el.fallback.hidden=false;
+      }
+    }catch{}
     if(!model || typeof model.availability!=='function'||typeof model.create!=='function'){
       setState('On-device AI isn’t supported in this browser. Try a recent desktop Chrome, or browse the projects below.');
       el.mode.textContent='BROWSER LIMIT';
@@ -108,20 +120,29 @@
     if(!question||active) return;
     const controller=new AbortController();
     active=controller;busy(true);el.input.value='';
-    turn('You',question);setState('Generating an answer on this device…');
+    turn('You',question);setState(hosted?'Waiting for Gemini…':'Generating an answer on this device…');
     const timer=setTimeout(()=>controller.abort('timeout'),30000);
     try {
-      const s=await startModel(false);
-      if(controller.signal.aborted) throw new Error('Stopped');
-      const output=JSON.parse(await s.prompt(question,{responseConstraint:schema,signal:controller.signal}));
+      let output;
+      if(hosted){
+        const r=await fetch('api/portfolio-ai',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({question}),signal:controller.signal});
+        output=await r.json();
+        if(!r.ok){if(r.status===429)throw new Error('quota');if(output.error==='model_not_available')throw new Error('model');throw new Error('hosted');}
+      }else{
+        const s=await startModel(false);
+        if(controller.signal.aborted) throw new Error('Stopped');
+        output=JSON.parse(await s.prompt(question,{responseConstraint:schema,signal:controller.signal}));
+      }
       if(controller.signal.aborted) throw new Error('Stopped');
       if(typeof output.answer!=='string'||!output.answer.trim()||!Array.isArray(output.sources)) throw new Error('Invalid model response.');
       const clean=output.answer.trim().slice(0,1800);
       if(/(?:https?:\/\/|www\.|\S+@\S+\.\S+)/i.test(clean)) throw new Error('Unexpected model link.');
-      turn('On-device AI',clean,output.sources);
+      turn(hosted?'Gemini':'On-device AI',clean,output.sources);
       setState('Ready for another question.');
     }catch(error){
       if(controller.signal.aborted) setState(controller.signal.reason==='timeout'?'That answer timed out. Try a shorter question.':'Stopped. You can ask another question.');
+      else if(error.message==='quota')setState('The daily usage limit has been reached. Try again tomorrow or browse the projects.');
+      else if(error.message==='model')setState('This Gemini model is unavailable for this Site. Browse the projects instead.');
       else setState('The model couldn’t give a usable answer. Try asking about one named project.');
     }finally{
       clearTimeout(timer);active=null;busy(false);
