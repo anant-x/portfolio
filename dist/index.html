@@ -1,35 +1,69 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#111318">
-<title>Field District · Anant Arora</title>
-<meta name="description" content="Drive a tuk-tuk through Anant Arora’s interactive 3D portfolio.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="drive/district.css">
-<script defer src="drive/vendor/three.min.js"></script><script defer src="drive/district.js"></script>
-</head><body>
-<main id="district" tabindex="-1">
-<canvas id="c" aria-hidden="true"></canvas>
-<header class="district-top"><a class="chip back" href="portfolio.html">Read the portfolio</a><span class="district-id">ANANT ARORA <i></i> FIELD DISTRICT</span><div class="top-actions"><button id="audio" type="button" aria-pressed="false">Sound off</button><button id="drive-start" type="button" class="gold">Skip to driving</button><a class="chip guide" href="portfolio.html#ask-anant">Ask the AI guide</a></div></header>
-<div id="intro" class="intro" tabindex="0" aria-label="Scroll through the opening tour">
-<section class="scene scene-first"><div class="intro-card"><p class="overline"><span></span> ANANT ARORA · A PLAYABLE PORTFOLIO</p><h1>Field<br><em>District.</em></h1><p>A harbor town built out of my projects. Scroll through the district, then take the wheel.</p><div class="intro-links"><a class="chip intro-next" href="#academy">Begin the tour</a><a class="chip" href="portfolio.html#ask-anant">Ask the AI guide</a></div></div><span class="scene-index">01 / 04 · THE ARRIVAL</span></section>
-<section class="scene" id="academy"><div class="intro-card"><p class="overline"><span></span> THE ACADEMY</p><h2>Practice before<br>the real thing.</h2><p>At PrepSetu Academy, a curated question bank and a shared rubric turn each mock interview into something to work on.</p><a class="chip intro-next" href="#arena">Next: Sports Arena</a></div><span class="scene-index">02 / 04 · PREPSETU</span></section>
-<section class="scene" id="arena"><div class="intro-card"><p class="overline"><span></span> THE OVAL</p><h2>Make the<br>score count.</h2><p>Visit Sports Arena for fixtures and results, or take the tuk-tuk onto the pitch and hit the balls past the boundary.</p><a class="chip intro-next" href="#terminal">Next: Hong Kong Terminal</a></div><span class="scene-index">03 / 04 · SPORTS ARENA</span></section>
-<section class="scene" id="terminal"><div class="intro-card"><p class="overline"><span></span> HONG KONG TERMINAL</p><h2>Take the<br>wheel.</h2><p>Collect four project stamps, try a checkpoint race, or just drive. The district is yours to explore.</p><button type="button" id="take-wheel" class="gold">Start driving</button></div><span class="scene-index">04 / 04 · FREE DRIVE</span></section>
-</div>
-<div class="drive-only">
- <div id="hud" class="panel"><span class="overline">DISTRICT STATUS</span><strong id="zn">Spawn Plaza</strong><div><span id="vz">0/4 project stamps</span><span id="sc">Cricket 0</span></div></div>
- <div id="clk" class="panel"></div>
- <div id="spd" class="panel">0 km/h</div>
- <div class="drive-actions"><button id="district-map" type="button">District map</button><button id="bg" type="button">Challenges</button></div>
- <canvas id="mm" width="260" height="260" aria-label="District minimap"></canvas>
- <button id="act" class="panel" type="button"></button>
- <section id="info" class="panel" aria-label="Project details"></section>
- <section id="menu" class="panel" aria-label="Select a district stop"></section>
- <div id="gm" class="panel" role="status"></div>
- <div id="gmenu" class="panel" aria-label="Challenges"><button data-g="race" type="button">Checkpoint race</button><button data-g="rush" type="button">Packet rush</button><button data-g="cricket" type="button">Cricket</button></div>
- <div id="ctl" class="panel">WASD / arrows drive · Shift boost · Space jump · B brake · E inspect · M map · T lighting</div>
- <div id="tb"><span>Drag the scene to steer</span><div><button id="bb" type="button">Boost</button><button id="be" type="button">Inspect</button><button id="bm" type="button">Map</button></div></div>
- <div id="tt" class="panel" role="status"></div>
-</div>
-<noscript><div class="intro-card"><h1>Field District</h1><p>The driving world needs JavaScript. <a href="portfolio.html">Read the portfolio instead.</a></p></div></noscript>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151310">
+<meta name="description" content="Anant Arora’s portfolio: an architectural gallery of web applications, browser tools and AI experiments.">
+<title>Anant Arora · Selected Work</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gallery/gallery.css">
+<script defer src="gallery/vendor/three.min.js"></script>
+<script defer src="gallery/gallery.js"></script>
+</head>
+<body>
+<a class="skip" href="#arrival">Skip to the work</a>
+<div class="architecture" aria-hidden="true"><canvas id="gallery-canvas"></canvas></div>
+<header class="masthead">
+ <a class="wordmark" href="#arrival"><span class="monogram" aria-hidden="true">AA</span><span>Anant Arora</span></a>
+ <nav aria-label="Main navigation"><a href="portfolio.html#work">Project index</a><a href="portfolio.html#ask-anant">AI guide</a><a href="#contact" class="nav-contact">Contact</a></nav>
+</header>
+<nav class="chapter-index" aria-label="Gallery chapters">
+ <a href="#arrival" aria-label="Introduction" aria-current="location"><span>Introduction</span></a>
+ <a href="#prepsetu" aria-label="PrepSetu"><span>PrepSetu</span></a>
+ <a href="#sports" aria-label="Sports Arena"><span>Sports Arena</span></a>
+ <a href="#vaultview" aria-label="VaultView"><span>VaultView</span></a>
+ <a href="#contact" aria-label="About and contact"><span>Contact</span></a>
+</nav>
+<main>
+<section id="arrival" class="room arrival">
+ <div class="room-inner">
+  <p class="kicker">DEVELOPER PORTFOLIO</p>
+  <h1>Anant<br><em>Arora.</em></h1>
+  <p class="room-copy">I build web apps and browser tools. I’m a computing student at PolyU, exploring what makes AI feedback useful and trustworthy.</p>
+  <div class="room-links"><a class="primary" href="#prepsetu">Enter the gallery</a><a href="portfolio.html">Read the portfolio</a></div>
+ </div>
+ <div class="scene-footer"><span>DELHI <i></i> HONG KONG</span><span>SCROLL TO EXPLORE</span></div>
+</section>
+<section id="prepsetu" class="room">
+ <div class="room-inner">
+  <p class="kicker">AI · PRODUCT ENGINEERING</p><h2>PrepSetu</h2>
+  <p class="room-copy">Interview practice for engineering students. A curated bank selects the questions; a shared rubric makes feedback more consistent across answers.</p>
+  <div class="room-links"><a class="primary" href="portfolio.html#prepsetu">Read the project</a><a href="https://placement-prep-ai-one.vercel.app/sample-report">View a sample report</a></div>
+ </div>
+</section>
+<section id="sports" class="room">
+ <div class="room-inner">
+  <p class="kicker">WEB APPLICATION</p><h2>Sports<br><em>Arena.</em></h2>
+  <p class="room-copy">One place to register for a tournament, find the next fixture, and check the result. Organizers manage entries and scorecards in the same app.</p>
+  <div class="room-links"><a class="primary" href="portfolio.html#sports">Read the project</a><a href="https://cricket-tournament-snowy.vercel.app/tournaments/">Browse tournaments</a></div>
+ </div>
+</section>
+<section id="vaultview" class="room">
+ <div class="room-inner">
+  <p class="kicker">CHROME EXTENSION</p><h2>VaultView</h2>
+  <p class="room-copy">A read-only dashboard for manual balances, approved sites, and public Ethereum addresses. It doesn’t move funds or sign transactions.</p>
+  <div class="room-links"><a class="primary" href="portfolio.html#vaultview">Read the project</a><a href="https://github.com/anant-x/vaultview">View source</a></div>
+ </div>
+</section>
+<section id="contact" class="room final-room">
+ <div class="room-inner">
+  <p class="kicker">CONTACT</p><h2>Let’s <em>talk.</em></h2>
+  <p class="room-copy">I’m interested in developer tools, thoughtful AI products, and projects that are hard to get right.</p>
+  <div class="room-links"><a class="primary" href="mailto:anantarora1003@gmail.com">Email Anant</a><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a></div>
+ </div>
+ <div class="scene-footer"><span>ANANT ARORA</span><a href="#arrival">BACK TO THE START</a></div>
+</section>
 </main>
-</body></html>
+</body>
+</html>

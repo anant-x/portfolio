@@ -1,41 +1,21 @@
-# Field District
+# Anant Arora · Selected Work
 
-My developer portfolio as a scroll-led 3D district. Visit project stops in a tuk-tuk, or skip straight to the project writeups.
+A developer portfolio presented as an architectural gallery. The scroll-driven WebGL entrance and the plain project index cover the same real projects.
 
-## Run on your Mac
-
-From the repository root, serve the site with Python 3:
+## Local preview
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [localhost:8000](http://localhost:8000/). There is no build step and no package installation. Use `Ctrl+C` to stop the server.
+Open [localhost:8000](http://localhost:8000/). This is static HTML, CSS and JavaScript; no package install or build step is needed.
 
-## Where to make edits
+## Editing
 
-| File | What to edit |
-|---|---|
-| `dist/index.html` | Opening tour, chapter copy, and game controls |
-| `dist/drive/district.js` | 3D world, project locations, driving, game modes |
-| `dist/drive/district.css` | 3D experience and interface styling |
-| `dist/portfolio.html` | Project writeups, profile, and contact links |
-| `dist/style.css` | Reading-mode layout and typography |
-| `dist/portfolio-assistant.js` | The facts and sources the AI guide is given |
-| `dist/portfolio-assistant.css` | AI guide styling |
+- **Opening and project chapters:** `dist/index.html` and `dist/gallery/gallery.css`.
+- **3D rooms and camera path:** `dist/gallery/gallery.js`. The decorative scene uses vendored Three.js with the MIT notice alongside it.
+- **Plain project index:** `dist/portfolio.html` and `dist/style.css`.
+- **Chrome AI guide:** `dist/portfolio-assistant.js` and `dist/portfolio-assistant.css`. The guide only uses the portfolio facts listed in its source. On unsupported browsers it does not pretend to generate replies.
+- **Fallback scene:** `dist/gallery/studio.webp` is an original illustrative concept, not a photograph of a real portfolio studio.
 
-When adding a project stop, update the reading view, the corresponding links in the 3D world, and the AI guide’s fact list together. Keep the vendored Three.js library and its MIT notice together.
-
-The AI guide uses Chrome’s on-device Prompt API on supported desktop Chrome. It does not need an API key or a server. On devices without a compatible model, the reading view remains available.
-
-## Before pushing
-
-Check the tour, start a drive, open a project stop, and check the reading view at a phone width. With Node.js installed, you can also run:
-
-```sh
-node --check dist/main.js
-node --check dist/drive/district.js
-node --check dist/portfolio-assistant.js
-```
-
-The hosted ChatGPT Site is separate from this repository. A push here does not automatically redeploy it.
+When changing a project, check both the gallery and project index. Recheck the work with WebGL unavailable and with reduced motion enabled. The hosted ChatGPT Site is deployed separately; a GitHub commit alone does not publish it.

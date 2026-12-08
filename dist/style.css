@@ -133,3 +133,24 @@ details li{margin:.55rem 0;font-size:1rem}
 .game-launch:hover{border-color:var(--accent);background:#30271e;color:#ffd6b6}
 .mini-game-hint{margin:.65rem 0 0;color:var(--dim);font-size:.86rem}
 @media(max-width:380px){nav{column-gap:.43rem}.brand-sub{display:none}.brand{font-size:.65rem;gap:.25rem}.mark{width:23px;height:23px}.game-launch,.primary{padding-inline:.55rem}}
+
+/* Editorial reading room: the same work, without the WebGL experience. */
+:root{--bg:#151310;--surface:#1d1a16;--ink:#f0e7d7;--muted:#c8bcaa;--dim:#b0a18c;--line:#574a38;--accent:#ddbc84;--light:#e7d9bd;--black:#201a11;--serif:"Baskerville","Iowan Old Style",Palatino,Georgia,serif}
+.brand .mark{font:1rem/1 var(--serif);letter-spacing:-.125em;color:#f3d4a5;background:transparent;border:1px solid #b69563;border-radius:0;display:grid;grid-template-columns:1fr;place-items:center}
+.brand-sub{letter-spacing:.13em}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.062em}
+h1{font-size:clamp(5rem,9vw,8.95rem);letter-spacing:-.08em}
+h1 em{font-style:italic}
+.primary,.project,.project-links a,.contact-links a,.game-launch,.bench,.mast .nav-contact{border-radius:0}
+.primary:hover,.project-links a:hover{border-color:#f3d8aa;background:#f3d8aa;color:#221a0f}
+.studio-plate{margin:0;border:1px solid #71624c;background:#1b1814;padding:9px;position:relative;box-shadow:0 18px 80px #0a080568}
+.studio-plate img{display:block;width:100%;height:auto;aspect-ratio:1.76;object-fit:cover}
+.studio-plate figcaption{min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .42rem .1rem;color:var(--muted);font-size:.87rem}
+.studio-plate figcaption span{font:600 .72rem/1.4 var(--mono);letter-spacing:.16em}
+.studio-plate figcaption a:hover{color:var(--accent)}
+.prep-art{background-color:#815c3a;background-image:repeating-linear-gradient(124deg,transparent 0 41px,#d1aa7140 42px 43px,transparent 44px 68px),radial-gradient(ellipse at 68% 32%,#b58a60,#67503b 77%)}
+.sports-art{background-color:#424b3d}
+.vault-art{background-color:#3e4647;background-image:radial-gradient(ellipse at 72% 15%,#696759,transparent 70%),repeating-linear-gradient(155deg,transparent 0 29px,#cdcabd16 29px 30px)}
+.ledger{background:#282c2a;border-color:#9b9181}.ledger-icon{background:#49483e;color:#e7d9bd}.ledger div{border-color:#645f53}
+.contact .eyebrow{color:#71532c}
+@media(max-width:480px){.studio-plate{padding:6px}.studio-plate figcaption{padding-inline:.25rem;font-size:.76rem}}
