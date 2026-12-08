@@ -73,5 +73,6 @@ export default { async fetch(req,env={}) {
  if(req.method!=='GET'&&req.method!=='HEAD')return err('method_not_allowed',405);
  const asset=assets[path==='/'?'/index.html':path];
  if(!asset)return new Response('Not found',{status:404});
- return new Response(req.method==='HEAD'?null:asset[1],{headers:{'Content-Type':asset[0],'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache'}});
+ const body=req.method==='HEAD'?null:asset[2]?Uint8Array.from(atob(asset[1]),c=>c.charCodeAt(0)):asset[1];
+ return new Response(body,{headers:{'Content-Type':asset[0],'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache'}});
 }};

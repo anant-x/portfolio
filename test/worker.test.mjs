@@ -49,3 +49,14 @@ test('provider details are not exposed on unavailable model',async t=>{
  assert.equal(a.status,502);assert.deepEqual(await a.json(),{error:'model_not_available'});
  db.close();
 });
+
+test('gallery art is served as original WebP bytes and the project-index logo goes home',async()=>{
+ const a=await worker.fetch(new Request(url+'/gallery/studio.webp'));
+ assert.equal(a.status,200);
+ assert.equal(a.headers.get('content-type'),'image/webp');
+ assert.deepEqual(Buffer.from(await a.arrayBuffer()),readFileSync('dist/gallery/studio.webp'));
+ const head=await worker.fetch(new Request(url+'/gallery/studio.webp',{method:'HEAD'}));
+ assert.equal(head.status,200);assert.equal(await head.text(),'');
+ const p=await worker.fetch(new Request(url+'/portfolio.html'));
+ assert.match(await p.text(),/class="brand" href="\.\/" aria-label="Anant Arora, gallery front page"/);
+});

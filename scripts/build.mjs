@@ -1,13 +1,14 @@
 import { readdir, readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import { join, extname } from 'node:path';
-const types = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8' };
+const types = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.webp':'image/webp' };
 const assets={};
 async function scan(dir,root) {
   for(const item of await readdir(dir,{withFileTypes:true})){
     const path=join(dir,item.name);
     if(item.isDirectory()){if(!item.name.startsWith('.')&&item.name!=='server'&&item.name!=='drizzle')await scan(path,root);continue;}
     if(!types[extname(path)])continue;
-    assets['/'+path.slice(root.length+1)]=[types[extname(path)],await readFile(path,'utf-8')];
+    const binary=extname(path)==='.webp';
+    assets['/'+path.slice(root.length+1)]=[types[extname(path)],await readFile(path,binary?'base64':'utf-8'),binary];
   }
 }
 await scan('dist','dist');
