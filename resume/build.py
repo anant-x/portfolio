@@ -1,9 +1,8 @@
-"""Generate dist/resume.pdf with Python 3 and ReportLab."""
+"""Generate the one-page portfolio résumé. Requires Python and ReportLab."""
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfgen import canvas
@@ -11,108 +10,99 @@ from reportlab.platypus import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH, HEIGHT = A4
-MARGIN = 52
-TEXT_WIDTH = WIDTH - 2 * MARGIN
+MARGIN = 48
+TEXT_WIDTH = WIDTH - MARGIN * 2
 
-INK = colors.HexColor("#252320")
-STONE = colors.HexColor("#514a43")
-CHAMPAGNE = colors.HexColor("#9c8158")
-RULE = colors.HexColor("#d9cdbb")
-LINK = "#554028"
+INK = colors.HexColor("#22201e")
+MUTED = colors.HexColor("#5a524a")
+ACCENT = colors.HexColor("#977748")
+RULE = colors.HexColor("#d8cbb5")
+LINK = "#594326"
 
-BODY = ParagraphStyle(
-    "Body", fontName="Helvetica", fontSize=10.6, leading=16.5,
-    textColor=INK, alignment=TA_LEFT,
-)
-CONTACT = ParagraphStyle(
-    "Contact", parent=BODY, fontSize=9.5, leading=15, textColor=STONE,
-)
-META = ParagraphStyle(
-    "Metadata", parent=BODY, fontSize=9.5, leading=15, textColor=STONE,
-)
+BODY = ParagraphStyle("body", fontName="Helvetica", fontSize=10.25, leading=14.15, textColor=INK)
+META = ParagraphStyle("meta", parent=BODY, fontSize=9.3, leading=13, textColor=MUTED)
+PROJECT_HEADING = ParagraphStyle("heading", parent=BODY, fontSize=10.4, leading=14.3)
 
-def link(href, label):
-    return f'<a href="{escape(href)}" color="{LINK}"><u>{escape(label)}</u></a>'
+def link(url, label):
+    return f'<a href="{escape(url)}" color="{LINK}"><u>{escape(label)}</u></a>'
 
-def paragraph(pdf, markup, top, style=BODY):
-    block = Paragraph(markup, style)
-    _, height = block.wrap(TEXT_WIDTH, HEIGHT)
-    block.drawOn(pdf, MARGIN, top - height)
-    return top - height
+def line(pdf, markup, y, style=BODY):
+    text = Paragraph(markup, style)
+    _, height = text.wrap(TEXT_WIDTH, HEIGHT)
+    text.drawOn(pdf, MARGIN, y - height)
+    return y - height
 
-def section(pdf, title, top):
-    pdf.setFont("Helvetica-Bold", 10)
-    pdf.setFillColor(STONE)
-    pdf.drawString(MARGIN, top, title)
-    offset = pdf.stringWidth(title, "Helvetica-Bold", 10) + 12
+def section(pdf, title, y):
+    pdf.setFillColor(MUTED)
+    pdf.setFont("Helvetica-Bold", 9.6)
+    pdf.drawString(MARGIN, y, title)
+    x = MARGIN + pdf.stringWidth(title, "Helvetica-Bold", 9.6) + 12
     pdf.setStrokeColor(RULE)
-    pdf.setLineWidth(0.6)
-    pdf.line(MARGIN + offset, top + 3.5, WIDTH - MARGIN, top + 3.5)
-    return top - 15
+    pdf.setLineWidth(.64)
+    pdf.line(x, y + 3, WIDTH - MARGIN, y + 3)
+    return y - 12
 
-def project(pdf, top, title, technology, summary, url):
-    heading = f'<b>{escape(title)}</b> &nbsp; | &nbsp; {link(url, "GitHub")}'
-    y = paragraph(pdf, heading, top)
-    y = paragraph(pdf, escape(technology), y - 1, META)
-    return paragraph(pdf, escape(summary), y - 3) - 10
+def project(pdf, y, title, stack, description, url=None):
+    heading = f'<b>{escape(title)}</b> &nbsp; <font color="#5a524a">{escape(stack)}</font>'
+    if url:
+        heading += ' &nbsp; | &nbsp; ' + link(url, 'Code')
+    y = line(pdf, heading, y, PROJECT_HEADING)
+    return line(pdf, escape(description), y - 1.4) - 7
 
-def build(destination):
-    pdf = canvas.Canvas(str(destination), pagesize=A4, pageCompression=1, invariant=1)
-    pdf.setTitle("Anant Arora | Resume")
+def build(path):
+    pdf = canvas.Canvas(str(path), pagesize=A4, pageCompression=1, invariant=1)
+    pdf.setTitle("Anant Arora - Resume")
     pdf.setAuthor("Anant Arora")
-    pdf.setSubject("Computing student | Selected software projects")
-
-    top = HEIGHT - 49
-    pdf.setFillColor(CHAMPAGNE)
-    pdf.rect(MARGIN, top, 34, 2, fill=1, stroke=0)
-
+    pdf.setSubject("Software engineering and applied AI internships")
+    top = HEIGHT - 43
+    pdf.setFillColor(ACCENT)
+    pdf.rect(MARGIN, top, 30, 2, fill=1, stroke=0)
     pdf.setFillColor(INK)
-    pdf.setFont("Times-Roman", 43)
-    pdf.drawString(MARGIN, top - 49, "Anant Arora")
-    pdf.setFillColor(STONE)
-    pdf.setFont("Helvetica-Bold", 12)
-    pdf.drawString(MARGIN, top - 73, "Computing student | Hong Kong")
-
-    contact = " &nbsp; | &nbsp; ".join([
+    pdf.setFont("Times-Roman", 42)
+    pdf.drawString(MARGIN, top - 46, "Anant Arora")
+    y = line(pdf, "<b>Computing student</b> &nbsp; | &nbsp; Software engineering and applied AI &nbsp; | &nbsp; Hong Kong", top - 58)
+    y = line(pdf, " &nbsp; | &nbsp; ".join([
         link("mailto:anantarora1003@gmail.com", "anantarora1003@gmail.com"),
         link("https://github.com/anant-x", "github.com/anant-x"),
         link("https://www.linkedin.com/in/anant-arora-b3aab6269", "LinkedIn"),
-    ])
-    y = paragraph(pdf, contact, top - 83, CONTACT)
-    y = paragraph(
-        pdf, "I build full-stack web apps and browser extensions, with an interest "
-             "in practical AI and data science.", y - 10,
-    )
+    ]), y - 4, META)
 
-    y = section(pdf, "Education", y - 27)
-    y = paragraph(pdf, "<b>The Hong Kong Polytechnic University (PolyU)</b>", y)
-    y = paragraph(pdf, "Computing studies | Hong Kong | 2026 - Present", y - 1, META)
+    y = section(pdf, "EDUCATION", y - 23)
+    y = line(pdf, "<b>The Hong Kong Polytechnic University</b> &nbsp; | &nbsp; Aug 2026 - Present", y)
+    y = line(pdf, "Computing studies, Hong Kong", y - 1, META)
+    y = line(pdf, "<b>Silver Line Prestige School</b>, India &nbsp; | &nbsp; Class XII, 2026: 90.25% (best four subjects)", y - 4)
 
-    y = section(pdf, "Selected Projects", y - 27)
-    y = project(
-        pdf, y, "PrepSetu", "TypeScript, Next.js, PostgreSQL",
-        "Interview practice for Indian engineering students. A curated question bank and shared scoring rubric feed session summaries that show students what to practise next.",
-        "https://github.com/anant-x/placement-prep-ai",
-    )
-    y = project(
-        pdf, y, "Sports Arena", "Next.js, PostgreSQL, Razorpay",
-        "Tournament platform that connects player registration and checkout to fixtures, results, and an organizer console for managing entries and scorecards.",
-        "https://github.com/anant-x/sports-arena-tournaments",
-    )
-    y = project(
-        pdf, y, "VaultView", "JavaScript, Chrome Extensions (Manifest V3)",
-        "Read-only net worth dashboard for manual balances, approved sites, and public Ethereum addresses. It does not connect to wallets or sign transactions.",
-        "https://github.com/anant-x/vaultview",
-    )
-    y = project(
-        pdf, y, "TPL Fan Prediction", "JavaScript, Supabase | Built with Mayank",
-        "Ball-by-ball cricket prediction prototype. Fans pick the next outcome while an operator manages the current ball and records results.",
-        "https://github.com/mayank20222/tplfanprediction",
-    )
-    y = section(pdf, "Technical Skills", y - 17)
-    y = paragraph(pdf, "TypeScript, JavaScript, React, Next.js, PostgreSQL, Supabase, Chrome Extensions, Git", y)
-    if y < MARGIN:
-        raise ValueError("Resume content exceeds the supported single-page layout.")
+    y = section(pdf, "LEADERSHIP & PROJECT EXPERIENCE", y - 22)
+    y = line(pdf, "<b>Boundary Battle / TPL 2026</b> &nbsp; | &nbsp; Organizer and Full-Stack Developer", y)
+    y = line(pdf, "Organized a cricket tournament for 40+ participants and generated INR 12,000+ in event revenue. Managed registrations, scheduling, and event operations.", y - 1)
+    y = line(pdf, "Co-built " + link("https://github.com/mayank20222/tplfanprediction", "TPL Fan Prediction") + " with Mayank: fans predict the next ball and a match operator advances play.", y - 2)
+
+    y = section(pdf, "SELECTED PROJECTS", y - 22)
+    y = project(pdf,y,"PrepSetu","TypeScript, Next.js, PostgreSQL",
+        "Interview practice for engineering students with a curated question bank, a 0-5 feedback rubric, and session summaries. Documented a reproducible scoring-fallback limitation.",
+        "https://github.com/anant-x/placement-prep-ai")
+    y = project(pdf,y,"SolverPlug","JavaScript, Chrome Manifest V3",
+        "Chrome extension for supported forms with a local economics calculator that evaluates cost tables. Flags ambiguous results for review and never submits forms.",
+        "https://github.com/anant-x/solverplug")
+    y = project(pdf,y,"Sports Arena","Next.js",
+        "Web app for tournament registration, fixtures, results, and organizer scorecards.",
+        "https://github.com/anant-x/sports-arena-tournaments")
+    y = project(pdf,y,"VaultView","JavaScript, Chrome Manifest V3",
+        "Read-only net-worth dashboard that combines manual balances, approved sites, and public Ethereum addresses without signing transactions.",
+        "https://github.com/anant-x/vaultview")
+    y = project(pdf,y,"Operator","Chrome extension | In development",
+        "Browser-task prototype exploring task graphs, parallel execution, and approval checks for sensitive steps.")
+    y = project(pdf,y,"YouTube Shorts Automation","Python, GitHub Actions",
+        "Pipeline for script and voice generation, vertical video assembly, and OAuth-authenticated YouTube uploads.",
+        "https://github.com/anant-x/youtube-shorts-automation")
+
+    y = section(pdf,"TECHNICAL SKILLS",y - 12)
+    y = line(pdf,"<b>Languages:</b> TypeScript, JavaScript, Python, SQL &nbsp; | &nbsp; <b>Web:</b> React, Next.js, HTML, CSS",y)
+    y = line(pdf,"<b>Data and tools:</b> PostgreSQL, Supabase, Git, GitHub Actions, Vercel, Chrome Extensions",y - 1)
+    y = section(pdf,"ADDITIONAL EXPERIENCE",y - 21)
+    y = line(pdf,"Produced 150+ short-form videos with 15,000+ total views. &nbsp; | &nbsp; Duolingo English Test: 125.",y)
+    if y < 48:
+        raise ValueError(f"Résumé exceeds its single-page layout: bottom={y:.1f}")
     pdf.showPage()
     pdf.save()
 

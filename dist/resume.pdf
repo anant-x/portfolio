@@ -24,54 +24,68 @@ endobj
 <<
 /A <<
 /S /URI /Type /Action /URI (mailto:anantarora1003@gmail.com)
->> /Border [ 0 0 0 ] /Rect [ 52 698.4898 171.9945 709.8898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 48 711.5798 165.4683 722.7398 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/anant-x)
->> /Border [ 0 0 0 ] /Rect [ 190.3105 698.4898 271.0985 709.8898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 183.3987 711.5798 262.4859 722.7398 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://www.linkedin.com/in/anant-arora-b3aab6269)
->> /Border [ 0 0 0 ] /Rect [ 289.4145 698.4898 325.3245 709.8898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 280.4163 711.5798 315.5703 722.7398 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/anant-x/placement-prep-ai)
->> /Border [ 0 0 0 ] /Rect [ 118.9708 539.1698 151.958 551.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/mayank20222/tplfanprediction)
+>> /Border [ 0 0 0 ] /Rect [ 86.16075 536.6898 173.8905 548.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 9 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/anant-x/sports-arena-tournaments)
->> /Border [ 0 0 0 ] /Rect [ 138.9942 460.6698 171.9814 473.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/anant-x/placement-prep-ai)
+>> /Border [ 0 0 0 ] /Rect [ 272.0784 488.3598 296.9344 500.8398 ] /Subtype /Link /Type /Annot
 >>
 endobj
 10 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/anant-x/vaultview)
->> /Border [ 0 0 0 ] /Rect [ 122.5112 382.1698 155.4984 394.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/anant-x/solverplug)
+>> /Border [ 0 0 0 ] /Rect [ 280.1696 437.3598 305.0256 449.8398 ] /Subtype /Link /Type /Annot
 >>
 endobj
 11 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/mayank20222/tplfanprediction)
->> /Border [ 0 0 0 ] /Rect [ 169.0346 303.6698 202.0218 316.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/anant-x/sports-arena-tournaments)
+>> /Border [ 0 0 0 ] /Rect [ 173.8088 386.3598 198.6648 398.8398 ] /Subtype /Link /Type /Annot
 >>
 endobj
 12 0 obj
 <<
-/Annots [ 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R ] /Contents 16 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 15 0 R /Resources <<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anant-x/vaultview)
+>> /Border [ 0 0 0 ] /Rect [ 274.9696 349.5098 299.8256 361.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anant-x/youtube-shorts-automation)
+>> /Border [ 0 0 0 ] /Rect [ 325.2224 261.6598 350.0784 274.1398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/Annots [ 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R ] /Contents 18 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 17 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -79,31 +93,31 @@ endobj
 >> /Type /Page
 >>
 endobj
-13 0 obj
-<<
-/PageMode /UseNone /Pages 15 0 R /Type /Catalog
->>
-endobj
-14 0 obj
-<<
-/Author (Anant Arora) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (Computing student | Selected software projects) /Title (Anant Arora | Resume) /Trapped /False
->>
-endobj
 15 0 obj
 <<
-/Count 1 /Kids [ 12 0 R ] /Type /Pages
+/PageMode /UseNone /Pages 17 0 R /Type /Catalog
 >>
 endobj
 16 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1697
+/Author (Anant Arora) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Software engineering and applied AI internships) /Title (Anant Arora - Resume) /Trapped /False
+>>
+endobj
+17 0 obj
+<<
+/Count 1 /Kids [ 14 0 R ] /Type /Pages
+>>
+endobj
+18 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2542
 >>
 stream
-Gau1.gMYb*&;KZF'Q`LSM(4WKhJHGlD0FAs>._K5%5#sc)bJOW<*U5fq#)Y6P`q40D@AK[7<+("DuLUXjPppGhg%Z_G!^-(#8Ak\bU<b1O="%N0fed`+@tLJ]Z?/^P`a#(aNma>o95Ue7S1V41rTG*M33oWH[XlWlT&:e',KQ[J43o/*pKd\$G!JU"^\jHK(37/OBXO%lSU%)NQu<:><4^sLfZG/6'Kp6>9$t'$$e)nK.P%BQmH1JZb[aOjIV>RgY6tNX/<5'Sl9F:6GhStqP`rU+++O!rc^,"+jRst$@.=E*q0-eaCaa8SAq)5HpF'H$K3XrW1j9(ZODk37S4S/6GQOtoV;@IL3ZnahE8dk0+>_V]S(X%h-Fs';4f$cEa&qr(Bo$"R2_O@'E4F\NJ*5"DugJsTDpdPKIXZ?=+)3_%Qo`,&3$?.]I2='/%b#BDT+QJWO&5;>5:e@2mTrp#=nJ*T=`,Z,M)a%4+ulQMOBB3T-:qD(1bBj+4JU`9fl>j2!`<TXL07eTr"9BBUY5T?-q*bALe53T2sOFdWKn/98!:(8_$i[fihWW@mk37/kS1>llRd3("DA<f"(G@D.sBghn-b6aa,WkL-Z)tFV#Pk(IaYu$ce"tQ*/#fqE/9/qICUfi/HJF*O5]u'O[V/&l]PgCKV:hq_8?9h:VVX0P+Q-Hi>_mPD.d>.UD@\AS&TS<DHn:FXp1em#&N<gl8Mp?QI!-b4qNDISM#0fepjOFe[\j'IDM-U>VL9/>b57`o0:&NdJ95*:K_@/5)C8=hp:$JZJK5LE%W^:FJj52(aGJhMjZXjG6=D"?W97n2!`8'\X9J:<YJ,A$l41Lm%ENCsRRO_il@n#SCsodWYStL\^gP:&1IKa)627*G@;p*]fKb,KI>lNBO+f+WB2J#fa8imG,eQkGptAKIMD][P?o:jAY(#"R9%0j]7sLi3f9%\knJA=jL)"V&<7Xet[</4!P_ds)l[H#Ra?qIFDt8]+>0*g0F@_R;Qb=^>74N-J^i<3gHMLX"%O_lI^fpGZ$2=7VM%@XPS3P8uc0m%`TiQT38>GfTg-Y_m6K!Bb2=%b]0Be2KE\G/cHl_@H\e3f,at`PeMr\g,*8]cjr?g\b$t3F.t`pMop0X9dqWtXOa3.\uqUP\`"81YE<nV>18hJ*l<:Jo,HNY!6s"hgHgNh0s0h8M[MHIE,.6G[JD2o%SnY2l>iEr'j?s76Q#ND8:.q![EO=Rg4LgE,^lOV6=_<?g-(<WpVJIE15arl2Z=.WrWbIE0fu7'r[i$,<[?QSN34F3m.r53r(f;`R;8n<n\]LAZhVV)q*g2#9\8A5RUg,h/75'8CDTnY0Xg=iB_/*q'PQkRED9s8Xj]IFjbCRJS!N8J0'iW[@TS[?$4mPao]U>I0T6>JoP2'lhBBQHALW0p/@B5!'@<pe-^+h\5qZ<+4]<Qp:?_L9N;$^L^?;i\aMiLHI7<UeMC@J<b',H&T-9Gq8*p;3KT<Z69EhHGDgI=c"hX4&5D^,ti^&pXIiVTIhh$iol08]DPm$RH)_g"4_M_'([7(>[\\LR!0a"GeY-.uQb[%5#(CDq]1pW7jeZBhbV-<<KZ89M"F)T5F%;jVA`i[Z1q436pJ)Brpeuo+qZLNo(bEm@b*:M`-edERA]t:NS?#Pg:a*k'0[Xgf3+><QNS`-0H7l9b#O9,(W:+-&DPC[e"~>endstream
+Gb!<PgN)=4&r,lR'Rd;l:1A36n2se<Yr/d!`E"O$2HuFcLkI4;8O=RdH^r6rmgkMCl*EOLSZ9*@;MbH?UAO8k]4$J2r&Wst.>^5>khSaa*(GhoE]hO?`K\B#4j/nSj+h/j!IjO`,3J_Se_+7t?:83A=]#l'jP%PN(3K*FT&mKYLFe5V?Apfj%(oD40m@'eRCi7fp+ElCoFIbLoNAZcU87b*MH>ZFCK^8tB^qK+hs1SumL@4C^^=A+:J-!h=N`&CMY/IOOQ5YR^&.#V@p@1/&+JY$df,@[f<*2rN#L6DU/L.1`^60JqaC'8roWc<?$#@;<*<N6;<qAt8r9b'74qJ!SFe%%,ej'l08#8^MVl%8Z/`Z4/D#es#-.t[oR&cqq0;l`N":8>^)Qp%m5Z?f'=jS_"jJd;EIA3&Kt$*0G&66[GK2G)=e6;:K5j1jq4W4L]mF?#NEP)_V@LS2CFo>Gj(a3em7+7lkh*?@YH6f1@3r39VQa<t`L_^+YSP"f/@M*/0GAffp#DWI50MKV?0VUNR6-DBltG?l?<rG1;VcEIdgLAY]<Fh66HQK[p*f#ge5NCs+!:N+FL[^.SIY't7:'ZF=]Q@EFr92oN[*<-hR<QIY-j2HGWT:S(@.qKanJ,[Kmmuf9tTj(@mOL,I^IRS=ffOnh_^P9N=s@5aqOWRb-+4hjQbml(clIh@Q"U-7'g&RRs99(6io"Y4T=rTGeiZredgSaZ(?m9i,t/#YfQBY.m*@8J?9+($"F7+B7f9f9$6-*iuQLB8orkDn>P8>6bcDD#KE"s.FnV$6%A5SYn13^[\fp-IMRcTrqPo2^p>&'k0Q4da+q^qoD-L=7fT:;q:SR(UBQX,T8h/Ej3sdngF-^+BA"oT*THJs6c_4<*^K-`f`,h4rug&Gjn0(2i(=`9hU,dj2:d3pmB\k6<W3fIWcQ%t[O=Ud`KNqU(0@5lCJd=:R#`L1hkL*T@_LTh'3VcY@=A#<gYM:9*XO9QOucAkKd$[_.UF=i5Y=bBr<'0IXn!`E6V\Tln<p4Cbn]A8:<uce*8!0(jV;2OQriU_<`nu%,WHJ%AmbGCaRVf/AhGS:=-K^Rg(jt("1)f&>?dg@@6JB;f<_4'UdmAL*!#(FLBUH&V+KfR;/G,rH6f]M#K(gu\M.3qH(eQe-5r53][F'Uk)%r32rX"dko,s!(;8\Wja4Ss<C?(i1+>b3-,(d2ntP=t%P#"]<kU*D7\3rV.M8%Hn=0;uh*K9^%dUd$@t$V5,0IsHRs:R?0p`&-g_)Col?A-r_L-^t6(!!iU],%Z?jnLt7\9=fY&V+qMI!F_p^@Gr5Tm]U0S!BZF.q<])L*2UGd/AogoSI7n[MU)F:,cdT+NV1fr1tfo3\CKP4GW!k")B/\bPan?l37_&Y)Fh7"(>YCTu!5I3OWk$k)43b\fJuThB7#1k2qp$d&g<=-q8AZ:@)a#a$aIL=Y`)qUN\Y,FW3X:g/"1[Oc]`FDfL29Nj#b7e,E3>,H/"0;7;u,5(=n(C21j@Zd"f1-5'/%!eeR?Ul,oCF=XfHg5tmCs3E58_mY:U1%*0g"16<'>NNGmZ(>U/;7-or'FHoTA4@<SaGke]7)OA,uJA5%!54U?HZNIJ5>9m[mDFS+Ha`;Q?gmi4sb&S6r^:u6B^=s$R5*M,*EWF4Ws'#_6[a3*&!Y(f#kE%A5-9YApm217?,#nZkBs_6PTgHRdL3J`QX=Sf3r8hRiOp\Ae)t<+Rl+r@]%E$TG&+Vs#SMQ;>W7>\O#l]b,Mko'0Q4t/9Om0S3!U8L?6Y\?0#?l>O*W1B:r0N\LdokjG8K@kmOXal3j=fjgDm]LC3'Dd>et('?<R+!TO,dJT9'dn%=`G(H`_[Wjk?&X3ifa@mqhb<_EbnG.Nf,BL2mU.!a?0@8O"mMX3Tl<6HfU&6`Sk;mL;-"^:%C9"S96jfPb_.;2&&1NFdGKh5FDo-UuJ)P4TH33tR]n?`9GcMAaVl^2pic$uLVV6oQFaqkNf=QJDVFrK*WC3eWkHDGe,M(1qDWDJW6q::8!&BK6]eU5&^YL"2]?k>jG?UW=cJ_qRF_5D6.>+FZZPQ+*j:utb,2O%=Yi$:O9?$F1Q'ZR(bqk/.MG$E_h.-U[UgI8^g1gbC:h^Ve"D9MK^LX0i<0$NrtY"m[s*HoMQS)Dm'#]-u\@$[ubToWoHMiG4a!j8?%DYm2^E.Nt/MAJrkjf+?[&]Wq<\ESN(K3;8#NY`h!;7\C5(qp0"r*boD6/0CU/[3J#qdOqpE]Q3ASC7>ua`RC1Y0CTuLe]l[lIHqsD;/h:\i(pr#8+V4_jMsWZBf-tH2lN*bcnVrk+`BOBX!5mh79L[r/WH;rD/0mg<&?@.8nrKrZ$klj:3rm::>Vq'fS*$.>u7@J(mJ&YO.c3Gp?!:hN,_[qBY>o'\cSMhFMapHOu`uFga"(krCr!kTb&.ppDK'g9r/NH@;(jhh,oqm3.GVYijiaJ^DWJQj@;'i]g87-$5s+rD!LlY/BeA'/\bg,7icP*CU4lE@^\_RA=hf'm[-["cB/NVTcg<"kri,Ob)"/~>endstream
 endobj
 xref
-0 17
+0 19
 0000000000 65535 f 
 0000000061 00000 n 
 0000000112 00000 n 
@@ -113,24 +127,26 @@ xref
 0000000617 00000 n 
 0000000795 00000 n 
 0000000996 00000 n 
-0000001191 00000 n 
-0000001394 00000 n 
-0000001583 00000 n 
-0000001783 00000 n 
-0000002045 00000 n 
-0000002115 00000 n 
-0000002426 00000 n 
-0000002487 00000 n 
+0000001195 00000 n 
+0000001391 00000 n 
+0000001581 00000 n 
+0000001785 00000 n 
+0000001974 00000 n 
+0000002179 00000 n 
+0000002455 00000 n 
+0000002525 00000 n 
+0000002837 00000 n 
+0000002898 00000 n 
 trailer
 <<
 /ID 
-[<98dc3a1ec0f947d21339879a4fe0cc2e><98dc3a1ec0f947d21339879a4fe0cc2e>]
+[<544f1a547b33caf6b2bb3f3224a89f31><544f1a547b33caf6b2bb3f3224a89f31>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 14 0 R
-/Root 13 0 R
-/Size 17
+/Info 16 0 R
+/Root 15 0 R
+/Size 19
 >>
 startxref
-4276
+5532
 %%EOF
