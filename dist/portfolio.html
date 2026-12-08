@@ -15,16 +15,16 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast frame">
   <a class="brand" href="./" aria-label="Anant Arora, gallery front page"><span class="mark" aria-hidden="true">AA</span><span>ANANT ARORA<span class="brand-sub">PROJECT INDEX</span></span></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#ask-anant">Ask AI</a><a class="nav-contact" href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="resume.pdf">Résumé</a><a class="nav-contact" href="#contact">Contact</a></nav>
 </header>
 <main id="main">
   <section id="top" class="hero frame" aria-labelledby="name">
     <div class="intro">
       <div class="eyebrow"><span class="bullet"></span> POLYU · COMPUTING STUDENT</div>
       <h1 id="name">Anant<br><em>Arora.</em></h1>
-      <p class="lede">I build web apps and browser tools.<br class="desktop"> Lately, I’ve been figuring out how to make AI feedback worth trusting.</p>
-      <div class="hero-actions"><a class="primary" href="#work">Explore my work</a><a class="game-launch" href="./">Enter the gallery</a></div>
-      <p class="mini-game-hint">A quick reading view of the full gallery.</p>
+      <p class="lede">I’m a computing student at PolyU in Hong Kong. I build web apps and browser tools, and I’m interested in software engineering and applied AI internships.</p>
+      <div class="hero-actions"><a class="primary" href="#work">Explore my work</a><a class="game-launch" href="https://github.com/anant-x">GitHub</a><a class="game-launch" href="resume.pdf">Résumé (PDF)</a></div>
+      <p class="mini-game-hint">Prefer the immersive version? <a href="./">Explore the gallery</a>.</p>
     </div>
     <figure class="studio-plate">
       <img src="gallery/studio.webp" width="1500" height="844" alt="" fetchpriority="high">
@@ -37,11 +37,11 @@
 
     <article id="prepsetu" class="project feature" aria-labelledby="prep-heading">
       <div class="project-copy">
-        <div class="eyebrow project-label"><span class="bullet"></span> FULL-STACK · AI</div>
+        <div class="eyebrow project-label"><span class="bullet"></span> FULL-STACK · AI · LIVE SAMPLE</div>
         <h3 id="prep-heading">PrepSetu</h3>
         <p>Interview practice for Indian engineering students. Pick a role, answer a set of questions, and get feedback you can use in your next session.</p>
-        <div class="decision"><span class="micro">ENGINEERING NOTE</span><p>A curated bank picks the questions. One shared rubric scores the answers, so feedback has a consistent starting point.</p></div>
-        <div class="project-links"><a href="https://placement-prep-ai-one.vercel.app/sample-report">Sample report</a><a href="https://github.com/anant-x/placement-prep-ai">Source code</a></div>
+        <div class="decision"><span class="micro">ENGINEERING NOTE</span><p>A curated bank picks the questions; one rubric guides scoring. The case study shows a real fallback limitation using synthetic answers.</p></div>
+        <div class="project-links"><a class="project-primary" href="prepsetu.html">Case study</a><a href="https://placement-prep-ai-one.vercel.app/sample-report">Sample report</a><a href="https://github.com/anant-x/placement-prep-ai">Code</a></div>
       </div>
       <div class="project-art prep-art" aria-label="Illustration of the PrepSetu coaching flow: question bank, shared rubric, feedback report">
         <div class="art-cap"><span>INTERVIEW PIPELINE</span><span>ILLUSTRATION</span></div>
@@ -62,10 +62,10 @@
           <div class="fixtures"><div><span class="fixture-dot"></span> Registration</div><div><span class="fixture-dot"></span> Fixtures</div><div><span class="fixture-dot"></span> Results</div></div>
         </div>
         <div class="project-copy">
-          <div class="eyebrow project-label"><span class="bullet"></span> WEB APP</div>
+          <div class="eyebrow project-label"><span class="bullet"></span> WEB APP · LIVE</div>
           <h3 id="sports-heading">Sports Arena</h3>
-          <p>Players find and register for tournaments. Organizers manage entries, fixtures, and scorecards in the same app.</p>
-          <div class="project-links"><a href="https://cricket-tournament-snowy.vercel.app/tournaments/">View tournaments</a><a href="https://github.com/anant-x/sports-arena-tournaments">Source code</a></div>
+          <p>Players find and register for tournaments. Organizers manage entries, fixtures, and scorecards. The live link shows tournament pages; it isn’t an invitation to test payment.</p>
+          <div class="project-links"><a href="https://cricket-tournament-snowy.vercel.app/tournaments/">Demo</a><a href="https://github.com/anant-x/sports-arena-tournaments">Code</a></div>
         </div>
       </article>
       <article id="vaultview" class="project compact" aria-labelledby="vault-heading">
@@ -74,13 +74,18 @@
           <div class="ledger"><div><span class="ledger-icon">+</span> Manual balances</div><div><span class="ledger-icon">⊙</span> Approved sites</div><div><span class="ledger-icon">◇</span> Public wallet data</div></div>
         </div>
         <div class="project-copy">
-          <div class="eyebrow project-label"><span class="bullet"></span> CHROME EXTENSION</div>
+          <div class="eyebrow project-label"><span class="bullet"></span> CHROME EXTENSION · UNPACKED INSTALL</div>
           <h3 id="vault-heading">VaultView</h3>
-          <p>A net-worth dashboard that brings together manual balances, approved sites, and public Ethereum addresses. It doesn’t sign transactions.</p>
-          <div class="project-links"><a href="https://github.com/anant-x/vaultview#install-from-github">Install instructions</a><a href="https://github.com/anant-x/vaultview">Source code</a></div>
+          <p>A net-worth dashboard that brings together manual balances, approved sites, and public Ethereum addresses. The design is read-only: it can display balances, but it doesn’t sign transactions.</p>
+          <div class="project-links"><a href="https://github.com/anant-x/vaultview#install-from-github">Try it</a><a href="https://github.com/anant-x/vaultview">Code</a></div>
         </div>
       </article>
     </div>
+
+    <article id="tpl" class="bench" aria-labelledby="tpl-heading">
+      <div class="bench-status">COLLABORATION</div>
+      <div><h3 id="tpl-heading">TPL Fan Prediction</h3><p>Co-built with Mayank. Fans make a pick for the next cricket delivery while a match operator advances ball-by-ball play.</p><div class="project-links"><a href="https://github.com/mayank20222/tplfanprediction">Shared repo</a></div></div>
+    </article>
 
     <article id="operator" class="bench" aria-labelledby="operator-heading">
       <div class="bench-status"><span class="bullet"></span> IN DEVELOPMENT</div>
@@ -90,7 +95,7 @@
 
   <section id="about" class="about frame" aria-labelledby="about-heading">
     <div><p class="eyebrow">ABOUT</p><h2 id="about-heading">Delhi to<br>Hong Kong.</h2></div>
-    <div class="about-copy"><p>I’m Anant, a computing student at The Hong Kong Polytechnic University. I work mostly with TypeScript, Next.js, and PostgreSQL, and I’m exploring data science and AI.</p><p>I’m drawn to work where “it ran” isn’t the same as “it worked”: interview feedback students can act on, or browser automation that knows when to stop.</p><details><summary>More work</summary><ul><li><a href="https://github.com/mayank20222/tplfanprediction">TPL Fan Prediction</a> · A ball-by-ball cricket prediction prototype built with Mayank.</li><li><a href="https://github.com/anant-x/URL-to-Video-Generator">VideoBlitz</a> · A prototype for turning a product page into a short promo video.</li></ul></details></div>
+    <div class="about-copy"><p>I’m Anant, a computing student at The Hong Kong Polytechnic University. I work mostly with TypeScript, Next.js, and PostgreSQL, and I’m exploring data science and AI.</p><p>I’m drawn to work where “it ran” isn’t the same as “it worked”: interview feedback students can act on, or browser automation that knows when to stop.</p><details><summary>More work</summary><ul><li><a href="https://github.com/anant-x/URL-to-Video-Generator">VideoBlitz</a> · A prototype for turning a product page into a short promo video.</li></ul></details></div>
   </section>
 
 <section id="ask-anant" class="portfolio-ai frame" aria-labelledby="portfolio-ai-title">
@@ -123,7 +128,7 @@
 </section>
 
   <footer id="contact" class="contact">
-    <div class="frame contact-inner"><div><p class="eyebrow">CONTACT</p><h2>Let’s talk.</h2><p>Have an interesting project or a question about something here?</p></div><div class="contact-links"><a href="mailto:anantarora1003@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a></div></div>
+    <div class="frame contact-inner"><div><p class="eyebrow">CONTACT</p><h2>Let’s talk.</h2><p>Have an interesting project or a question about something here?</p></div><div class="contact-links"><a href="mailto:anantarora1003@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="resume.pdf">Résumé</a></div></div>
     <div class="frame footline"><span>ANANT ARORA · PORTFOLIO</span><a href="#top">Back to top</a></div>
   </footer>
 </main>

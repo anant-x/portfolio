@@ -154,3 +154,7 @@ h1 em{font-style:italic}
 .ledger{background:#282c2a;border-color:#9b9181}.ledger-icon{background:#49483e;color:#e7d9bd}.ledger div{border-color:#645f53}
 .contact .eyebrow{color:#71532c}
 @media(max-width:480px){.studio-plate{padding:6px}.studio-plate figcaption{padding-inline:.25rem;font-size:.76rem}}
+
+.project-links .project-primary{color:var(--black);background:var(--accent);border-color:var(--accent)}
+@media(max-width:470px){.mast nav{gap:.55rem}.mast nav a{font-size:.76rem}.brand{font-size:.68rem}.mast .nav-contact{padding:.3rem .38rem}.project-label{font-size:.73rem}}
+.bench .project-links{margin-top:.8rem}

@@ -3,6 +3,9 @@
   const source = {
     profile:{name:'About Anant',url:'#about',fact:'Anant Arora is a computing student at The Hong Kong Polytechnic University. He works mostly with TypeScript, Next.js, and PostgreSQL, and is exploring data science and AI. His story on the portfolio goes from Delhi to Hong Kong.'},
     prepsetu:{name:'PrepSetu project',url:'#prepsetu',fact:'PrepSetu is an interview practice app for Indian engineering students. It uses a curated interview-question bank and a shared scoring rubric. Users choose a role, answer questions, and get feedback. The site links to a sample report and the source code.'},
+    prepsetu_workflow:{name:'PrepSetu · interview workflow',url:'prepsetu.html#prepsetu-workflow',fact:'The PrepSetu workflow is role and topic selection, questions from the curated bank, answer review with a shared rubric, and feedback in a sample report for the next attempt.'},
+    prepsetu_evaluation:{name:'PrepSetu · illustrative evaluation',url:'prepsetu.html#prepsetu-evaluation',fact:'An illustrative local run of PrepSetu’s fallback on a linked-list reversal question scored a correct 19-word answer 2/5 and an incorrect 46-word answer 3/5 because the fallback used length rather than correctness. This is provider-error or invalid-output fallback behavior, not a live model result or an accuracy benchmark. A proposed fix (not shipped) is to mark the score unavailable when the provider fails and test against hand-scored fixtures.'},
+    prepsetu_role:{name:'PrepSetu · Anant’s role and scope',url:'prepsetu.html#prepsetu-role',fact:'Anant features PrepSetu as his full-stack and AI project. The case study describes its product and engineering decisions; do not infer sole ownership or claim a specific individual contribution not documented there.'},
     report:{name:'PrepSetu sample report',url:'https://placement-prep-ai-one.vercel.app/sample-report',fact:'The linked public PrepSetu sample report is an example of the output, not a measured benchmark or actual claimed student result.'},
     sports:{name:'Sports Arena project',url:'#sports',fact:'Sports Arena gives players a place to find tournaments and register. Organizers manage entries, fixtures and scorecards. The portfolio links to the tournament listing and repository. Live payments have not been verified for this portfolio.'},
     vaultview:{name:'VaultView project',url:'#vaultview',fact:'VaultView is a read-only Chrome net-worth extension that brings together manual balances, approved sites and public Ethereum addresses. It does not move money or sign transactions.'},
@@ -23,13 +26,24 @@
   if (!section) return;
   const el={state:get('ai-state'),mode:get('ai-mode'),enable:get('ai-enable'),transcript:get('ai-transcript'),form:get('ai-form'),input:get('ai-question'),send:get('ai-send'),suggestions:get('ai-suggestions'),actions:get('ai-actions'),stop:get('ai-stop'),clear:get('ai-clear'),fallback:get('ai-fallback')};
   const model=globalThis.LanguageModel;
-  let session=null, sessionStart=null, active=null, availability='unknown';
+  let session=null, sessionStart=null, active=null, availability='unknown', hosted=false;
+  // Volatile, per-page context. Never persist it in storage or the URL.
+  const recent=[];
+  const knownSources=ids=>[...new Set(ids)].filter(id=>typeof id==='string'&&Object.hasOwn(source,id)).slice(0,3);
+  function hostedBody(question){
+    const history=recent.slice();
+    // Match the server's byte limit, not JavaScript character count.
+    const encode=()=>JSON.stringify(history.length?{question,history}:{question});
+    let body=encode();
+    while(history.length&&new TextEncoder().encode(body).length>3900){history.shift();body=encode();}
+    return body;
+  }
   const setState=(s)=>{el.state.textContent=s;};
   function showReady(){
     setState('Ready. Ask in English about Anant’s public portfolio.');
     el.enable.hidden=true;
     for(const k of ['transcript','suggestions','form','actions']) el[k].hidden=false;
-    el.mode.textContent='LOCAL MODEL READY';
+    el.mode.textContent=hosted?'GEMINI · HOSTED':'LOCAL MODEL READY';
   }
   function busy(value) {
     el.send.disabled=value;
@@ -44,8 +58,7 @@
     const content=document.createElement('p');content.textContent=text;
     box.append(badge,content);
     const list=document.createElement('ul');
-    for(const id of [...new Set(ids)].slice(0,3)){
-      if(!Object.hasOwn(source,id)) continue;
+    for(const id of knownSources(ids)){
       const link=document.createElement('a');link.href=source[id].url;
       link.textContent=source[id].name;
       const item=document.createElement('li');item.append(link);list.append(item);
@@ -83,6 +96,18 @@
     return sessionStart;
   }
   async function initialise(){
+    try{
+      const r=await fetch('api/portfolio-ai',{signal:AbortSignal.timeout(2500),credentials:'same-origin'});
+      const status=r.ok?await r.json():{};
+      if(status.enabled&&status.signedIn){
+        hosted=true;
+        document.querySelector('.portfolio-ai-privacy').textContent='This mode sends your question and up to two recent exchanges to Google Gemini. Context stays in this tab until you clear or reload it. Please don’t enter private information. Check the linked sources.';
+        showReady(); return;
+      }
+      if(status.enabled&&!status.signedIn){
+        const link=document.createElement('a');link.href='/signin-with-chatgpt?return_to=%2Fportfolio.html%23ask-anant';link.textContent='Sign in to use the hosted guide';el.fallback.append(document.createTextNode(' · '),link);el.fallback.hidden=false;
+      }
+    }catch{}
     if(!model || typeof model.availability!=='function'||typeof model.create!=='function'){
       setState('On-device AI isn’t supported in this browser. Try a recent desktop Chrome, or browse the projects below.');
       el.mode.textContent='BROWSER LIMIT';
@@ -108,20 +133,34 @@
     if(!question||active) return;
     const controller=new AbortController();
     active=controller;busy(true);el.input.value='';
-    turn('You',question);setState('Generating an answer on this device…');
+    turn('You',question);setState(hosted?'Waiting for Gemini…':'Generating an answer on this device…');
     const timer=setTimeout(()=>controller.abort('timeout'),30000);
     try {
-      const s=await startModel(false);
-      if(controller.signal.aborted) throw new Error('Stopped');
-      const output=JSON.parse(await s.prompt(question,{responseConstraint:schema,signal:controller.signal}));
+      let output;
+      if(hosted){
+        const r=await fetch('api/portfolio-ai',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:hostedBody(question),signal:controller.signal});
+        output=await r.json();
+        if(!r.ok){if(r.status===429)throw new Error('quota');if(output.error==='model_not_available')throw new Error('model');throw new Error('hosted');}
+      }else{
+        const s=await startModel(false);
+        if(controller.signal.aborted) throw new Error('Stopped');
+        output=JSON.parse(await s.prompt(question,{responseConstraint:schema,signal:controller.signal}));
+      }
       if(controller.signal.aborted) throw new Error('Stopped');
       if(typeof output.answer!=='string'||!output.answer.trim()||!Array.isArray(output.sources)) throw new Error('Invalid model response.');
       const clean=output.answer.trim().slice(0,1800);
       if(/(?:https?:\/\/|www\.|\S+@\S+\.\S+)/i.test(clean)) throw new Error('Unexpected model link.');
-      turn('On-device AI',clean,output.sources);
+      const sources=knownSources(output.sources);
+      if(hosted){
+        recent.push({question:question.slice(0,300),answer:clean.slice(0,550),sources});
+        if(recent.length>2)recent.shift();
+      }
+      turn(hosted?'Gemini':'On-device AI',clean,sources);
       setState('Ready for another question.');
     }catch(error){
       if(controller.signal.aborted) setState(controller.signal.reason==='timeout'?'That answer timed out. Try a shorter question.':'Stopped. You can ask another question.');
+      else if(error.message==='quota')setState('The daily usage limit has been reached. Try again tomorrow or browse the projects.');
+      else if(error.message==='model')setState('This Gemini model is unavailable for this Site. Browse the projects instead.');
       else setState('The model couldn’t give a usable answer. Try asking about one named project.');
     }finally{
       clearTimeout(timer);active=null;busy(false);
@@ -133,7 +172,7 @@
   el.stop.addEventListener('click',()=>active?.abort('user'));
   el.clear.addEventListener('click',()=>{
     try{session?.destroy();}catch{}
-    session=null;el.transcript.replaceChildren();el.input.value='';setState('Chat cleared. Ask a new question.');
+    session=null;recent.length=0;el.transcript.replaceChildren();el.input.value='';setState('Chat cleared. Ask a new question.');
   });
   initialise();
 })();

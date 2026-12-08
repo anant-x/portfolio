@@ -8,7 +8,6 @@
 <title>Anant Arora · Selected Work</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="gallery/gallery.css">
-<script defer src="gallery/vendor/three.min.js"></script>
 <script defer src="gallery/gallery.js"></script>
 </head>
 <body>
@@ -16,7 +15,8 @@
 <div class="architecture" aria-hidden="true"><canvas id="gallery-canvas"></canvas></div>
 <header class="masthead">
  <a class="wordmark" href="#arrival"><span class="monogram" aria-hidden="true">AA</span><span>Anant Arora</span></a>
- <nav aria-label="Main navigation"><a href="portfolio.html#work">Project index</a><a href="portfolio.html#ask-anant">AI guide</a><a href="#contact" class="nav-contact">Contact</a></nav>
+ <nav class="mast-links" aria-label="Main navigation"><a href="portfolio.html#work">Work</a><a href="portfolio.html#about">About</a><a href="resume.pdf">Résumé</a><a href="#contact" class="nav-contact">Contact</a></nav>
+ <details class="mobile-work"><summary>Work</summary><nav aria-label="Mobile work"><a href="portfolio.html#work">All projects</a><a href="prepsetu.html">PrepSetu case study</a><a href="#sports">Sports Arena</a><a href="#vaultview">VaultView</a><a href="resume.pdf">Résumé (PDF)</a><a href="portfolio.html#about">About</a><a href="#contact">Contact</a></nav></details>
 </header>
 <nav class="chapter-index" aria-label="Gallery chapters">
  <a href="#arrival" aria-label="Introduction" aria-current="location"><span>Introduction</span></a>
@@ -30,8 +30,9 @@
  <div class="room-inner">
   <p class="kicker">DEVELOPER PORTFOLIO</p>
   <h1>Anant<br><em>Arora.</em></h1>
-  <p class="room-copy">I build web apps and browser tools. I’m a computing student at PolyU, exploring what makes AI feedback useful and trustworthy.</p>
-  <div class="room-links"><a class="primary" href="#prepsetu">Enter the gallery</a><a href="portfolio.html">Read the portfolio</a></div>
+  <p class="room-copy">I’m a computing student at PolyU in Hong Kong. I build web apps and browser tools, and I’m interested in software engineering and applied AI internships.</p>
+  <div class="room-links arrival-links"><a class="primary" href="portfolio.html#work">View projects</a><a href="https://github.com/anant-x">GitHub</a><a href="resume.pdf">Résumé <span class="link-meta">(PDF)</span></a></div>
+  <a class="tour-link" href="#prepsetu">Explore the gallery</a>
  </div>
  <div class="scene-footer"><span>DELHI <i></i> HONG KONG</span><span>SCROLL TO EXPLORE</span></div>
 </section>
@@ -39,31 +40,36 @@
  <div class="room-inner">
   <p class="kicker">AI · PRODUCT ENGINEERING</p><h2>PrepSetu</h2>
   <p class="room-copy">Interview practice for engineering students. A curated bank selects the questions; a shared rubric makes feedback more consistent across answers.</p>
-  <div class="room-links"><a class="primary" href="portfolio.html#prepsetu">Read the project</a><a href="https://placement-prep-ai-one.vercel.app/sample-report">View a sample report</a></div>
+  <div class="room-links"><a class="primary" href="prepsetu.html">Read the case study</a><a href="https://placement-prep-ai-one.vercel.app/sample-report">Sample report</a><a href="https://github.com/anant-x/placement-prep-ai">Code</a></div>
  </div>
 </section>
 <section id="sports" class="room">
  <div class="room-inner">
   <p class="kicker">WEB APPLICATION</p><h2>Sports<br><em>Arena.</em></h2>
   <p class="room-copy">One place to register for a tournament, find the next fixture, and check the result. Organizers manage entries and scorecards in the same app.</p>
-  <div class="room-links"><a class="primary" href="portfolio.html#sports">Read the project</a><a href="https://cricket-tournament-snowy.vercel.app/tournaments/">Browse tournaments</a></div>
+  <div class="room-links"><a class="primary" href="portfolio.html#sports">Read the project</a><a href="https://cricket-tournament-snowy.vercel.app/tournaments/">Demo</a><a href="https://github.com/anant-x/sports-arena-tournaments">Code</a></div>
  </div>
 </section>
 <section id="vaultview" class="room">
  <div class="room-inner">
   <p class="kicker">CHROME EXTENSION</p><h2>VaultView</h2>
   <p class="room-copy">A read-only dashboard for manual balances, approved sites, and public Ethereum addresses. It doesn’t move funds or sign transactions.</p>
-  <div class="room-links"><a class="primary" href="portfolio.html#vaultview">Read the project</a><a href="https://github.com/anant-x/vaultview">View source</a></div>
+  <div class="room-links"><a class="primary" href="portfolio.html#vaultview">Read the project</a><a href="https://github.com/anant-x/vaultview#install-from-github">Try it</a><a href="https://github.com/anant-x/vaultview">Code</a></div>
  </div>
 </section>
 <section id="contact" class="room final-room">
  <div class="room-inner">
   <p class="kicker">CONTACT</p><h2>Let’s <em>talk.</em></h2>
   <p class="room-copy">I’m interested in developer tools, thoughtful AI products, and projects that are hard to get right.</p>
-  <div class="room-links"><a class="primary" href="mailto:anantarora1003@gmail.com">Email Anant</a><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a></div>
+  <div class="room-links"><a class="primary" href="mailto:anantarora1003@gmail.com">Email Anant</a><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="portfolio.html#ask-anant">AI guide</a></div>
  </div>
  <div class="scene-footer"><span>ANANT ARORA</span><a href="#arrival">BACK TO THE START</a></div>
 </section>
 </main>
+<script>
+document.querySelector('.mobile-work nav').addEventListener('click', event => {
+ if(event.target.closest('a')) document.querySelector('.mobile-work').open = false;
+});
+</script>
 </body>
 </html>
