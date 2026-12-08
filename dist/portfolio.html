@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#141613">
+  <meta name="description" content="Anant Arora, a computing student at PolyU. Selected work in full-stack software, browser extensions, and AI.">
+  <title>Anant Arora · Field Notes</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="portfolio-assistant.css">
+  <script defer src="portfolio-assistant.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast frame">
+  <a class="brand" href="#top" aria-label="Anant Arora, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>ANANT ARORA<span class="brand-sub">FIELD NOTES</span></span></a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#ask-anant">Ask AI</a><a class="nav-contact" href="#contact">Contact</a></nav>
+</header>
+<main id="main">
+  <section id="top" class="hero frame" aria-labelledby="name">
+    <div class="intro">
+      <div class="eyebrow"><span class="bullet"></span> POLYU · COMPUTING STUDENT</div>
+      <h1 id="name">Anant<br><em>Arora.</em></h1>
+      <p class="lede">I build web apps and browser tools.<br class="desktop"> Lately, I’ve been figuring out how to make AI feedback worth trusting.</p>
+      <div class="hero-actions"><a class="primary" href="#work">Explore my work</a><a class="game-launch" href="./"><span aria-hidden="true">▶</span> Enter the 3D district</a></div>
+      <p class="mini-game-hint">Drive a tuk-tuk through the projects, or browse below.</p>
+    </div>
+    <div class="board">
+      <div class="board-head"><span class="board-title">Project route map</span><span class="micro time">HONG KONG <time id="clock">HKT</time></span></div>
+      <div class="map" aria-label="Project route map">
+        <svg class="tracks" viewBox="0 0 600 325" preserveAspectRatio="none" aria-hidden="true">
+          <defs><pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" fill="none" stroke="#262923" stroke-width="1"/></pattern></defs>
+          <rect width="600" height="325" fill="url(#grid)"/>
+          <path d="M0 271H159L353 77H621M190 325H260L453 132H600M30 0V79L169 218H600M487 -9V66L600 179M0 156H184L335 5" fill="none" stroke="#343930" stroke-width="1.25" stroke-dasharray="4 7"/>
+          <path d="M-12 250H100Q119 250 129 240L232 137Q248 121 269 121H390Q407 121 420 108L469 59Q481 47 499 47H621" class="track-muted" />
+          <path d="M-12 250H100Q119 250 129 240L232 137Q248 121 269 121H390Q407 121 420 108L469 59Q481 47 499 47H621" class="track" />
+          <path d="M147 222L222 297Q233 308 253 308H492Q507 308 516 298L607 207" fill="none" stroke="#686e5a" stroke-width="3"/>
+          <path d="M390 121Q404 121 414 131L469 186Q482 199 504 199H603" fill="none" stroke="#90977d" stroke-width="3" stroke-dasharray="7 7"/>
+          <circle cx="147" cy="222" r="13" fill="#141613" stroke="#f59156" stroke-width="3"/><circle cx="147" cy="222" r="5" fill="#f59156"/>
+          <circle cx="287" cy="121" r="10" fill="#141613" stroke="#f59156" stroke-width="3"/><circle cx="390" cy="121" r="7" fill="#141613" stroke="#f59156" stroke-width="3"/>
+          <circle cx="529" cy="47" r="10" fill="#141613" stroke="#f59156" stroke-width="3"/>
+          <circle cx="287" cy="308" r="10" fill="#141613" stroke="#abb098" stroke-width="3"/>
+          <circle cx="529" cy="199" r="10" fill="#141613" stroke="#abb098" stroke-width="3"/>
+        </svg>
+        <span class="map-origin micro">DELHI</span>
+        <a class="stop s-prep" href="#prepsetu" data-stop="prepsetu">PrepSetu</a>
+        <a class="stop s-sports" href="#sports" data-stop="sports">Sports Arena</a>
+        <a class="stop s-vault" href="#vaultview" data-stop="vaultview">VaultView</a>
+        <a class="stop s-operator" href="#operator" data-stop="operator">Operator</a>
+      </div>
+      <div class="board-foot">
+        <div class="map-legend" aria-hidden="true"><span><i></i> SELECTED WORK</span><span><i class="dashed"></i> IN DEVELOPMENT</span></div>
+        <span class="map-note">Pick a stop to read its project.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work frame" aria-labelledby="work-heading">
+    <div class="section-head"><div><p class="eyebrow">PROJECT INDEX</p><h2 id="work-heading">Selected work</h2></div><p>What each project does,<br> and the decisions behind it.</p></div>
+
+    <article id="prepsetu" class="project feature" aria-labelledby="prep-heading">
+      <div class="project-copy">
+        <div class="eyebrow project-label"><span class="bullet"></span> FULL-STACK · AI</div>
+        <h3 id="prep-heading">PrepSetu</h3>
+        <p>Interview practice for Indian engineering students. Pick a role, answer a set of questions, and get feedback you can use in your next session.</p>
+        <div class="decision"><span class="micro">ENGINEERING NOTE</span><p>A curated bank picks the questions. One shared rubric scores the answers, so feedback has a consistent starting point.</p></div>
+        <div class="project-links"><a href="https://placement-prep-ai-one.vercel.app/sample-report">Sample report</a><a href="https://github.com/anant-x/placement-prep-ai">Source code</a></div>
+      </div>
+      <div class="project-art prep-art" aria-label="Illustration of the PrepSetu coaching flow: question bank, shared rubric, feedback report">
+        <div class="art-cap"><span>INTERVIEW PIPELINE</span><span>ILLUSTRATION</span></div>
+        <div class="receipt" aria-hidden="true">
+          <div class="receipt-title"><span>PrepSetu</span><span class="receipt-icon">✳</span></div>
+          <div class="receipt-line"><span>INPUT</span><strong>Question bank</strong></div>
+          <div class="receipt-line"><span>ASSESS</span><strong>Shared rubric</strong></div>
+          <div class="receipt-line"><span>OUTPUT</span><strong>Practice report</strong></div>
+          <div class="receipt-end"><span>KNOW WHAT TO PRACTISE NEXT</span><b></b></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="subwork">
+      <article id="sports" class="project compact" aria-labelledby="sports-heading">
+        <div class="project-art sports-art" aria-hidden="true">
+          <div class="art-cap"><span>TOURNAMENT FLOW</span><span>ILLUSTRATION</span></div>
+          <div class="fixtures"><div><span class="fixture-dot"></span> Registration</div><div><span class="fixture-dot"></span> Fixtures</div><div><span class="fixture-dot"></span> Results</div></div>
+        </div>
+        <div class="project-copy">
+          <div class="eyebrow project-label"><span class="bullet"></span> WEB APP</div>
+          <h3 id="sports-heading">Sports Arena</h3>
+          <p>Players find and register for tournaments. Organizers manage entries, fixtures, and scorecards in the same app.</p>
+          <div class="project-links"><a href="https://cricket-tournament-snowy.vercel.app/tournaments/">View tournaments</a><a href="https://github.com/anant-x/sports-arena-tournaments">Source code</a></div>
+        </div>
+      </article>
+      <article id="vaultview" class="project compact" aria-labelledby="vault-heading">
+        <div class="project-art vault-art" aria-hidden="true">
+          <div class="art-cap"><span>READ-ONLY DASHBOARD</span><span>ILLUSTRATION</span></div>
+          <div class="ledger"><div><span class="ledger-icon">+</span> Manual balances</div><div><span class="ledger-icon">⊙</span> Approved sites</div><div><span class="ledger-icon">◇</span> Public wallet data</div></div>
+        </div>
+        <div class="project-copy">
+          <div class="eyebrow project-label"><span class="bullet"></span> CHROME EXTENSION</div>
+          <h3 id="vault-heading">VaultView</h3>
+          <p>A net-worth dashboard that brings together manual balances, approved sites, and public Ethereum addresses. It doesn’t sign transactions.</p>
+          <div class="project-links"><a href="https://github.com/anant-x/vaultview#install-from-github">Install instructions</a><a href="https://github.com/anant-x/vaultview">Source code</a></div>
+        </div>
+      </article>
+    </div>
+
+    <article id="operator" class="bench" aria-labelledby="operator-heading">
+      <div class="bench-status"><span class="bullet"></span> IN DEVELOPMENT</div>
+      <div><h3 id="operator-heading">Operator</h3><p>A Chrome extension for browser tasks. I’m working on how it can keep parallel tasks separate and recover when one pauses. It’s a prototype, not a released product.</p></div>
+    </article>
+  </section>
+
+  <section id="about" class="about frame" aria-labelledby="about-heading">
+    <div><p class="eyebrow">ABOUT</p><h2 id="about-heading">Delhi to<br>Hong Kong.</h2></div>
+    <div class="about-copy"><p>I’m Anant, a computing student at The Hong Kong Polytechnic University. I work mostly with TypeScript, Next.js, and PostgreSQL, and I’m exploring data science and AI.</p><p>I’m drawn to work where “it ran” isn’t the same as “it worked”: interview feedback students can act on, or browser automation that knows when to stop.</p><details><summary>More work</summary><ul><li><a href="https://github.com/mayank20222/tplfanprediction">TPL Fan Prediction</a> · A ball-by-ball cricket prediction prototype built with Mayank.</li><li><a href="https://github.com/anant-x/URL-to-Video-Generator">VideoBlitz</a> · A prototype for turning a product page into a short promo video.</li></ul></details></div>
+  </section>
+
+<section id="ask-anant" class="portfolio-ai frame" aria-labelledby="portfolio-ai-title">
+  <div class="portfolio-ai-intro">
+    <p class="eyebrow">PORTFOLIO ASSISTANT</p>
+    <h2 id="portfolio-ai-title">Ask about<br>my work.</h2>
+    <p>Want to compare projects or get into the engineering decisions? Ask a question and get an answer with links back to the work.</p>
+  </div>
+  <div class="portfolio-ai-console">
+    <div class="portfolio-ai-banner"><strong>Ask Anant’s portfolio</strong><span id="ai-mode">ON-DEVICE AI</span></div>
+    <div class="portfolio-ai-body">
+      <p id="ai-state" role="status">Checking for an on-device language model…</p>
+      <button id="ai-enable" type="button" class="portfolio-ai-control" hidden>Enable on-device AI</button>
+      <p class="portfolio-ai-privacy">On supported desktop Chrome, answers are generated on your device. Chrome may need to download its model first. This chat can be wrong; check the linked sources.</p>
+      <div id="ai-transcript" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" tabindex="0" hidden></div>
+      <div id="ai-suggestions" class="portfolio-ai-suggestions" hidden>
+        <button type="button">How does PrepSetu score answers?</button>
+        <button type="button">What can VaultView access?</button>
+        <button type="button">What’s Operator building toward?</button>
+      </div>
+      <form id="ai-form" class="portfolio-ai-form" hidden>
+        <label for="ai-question">Your question</label>
+        <div><input id="ai-question" name="question" maxlength="500" placeholder="Ask about a project…" required autocomplete="off"><button id="ai-send" type="submit">Ask</button></div>
+      </form>
+      <div id="ai-actions" class="portfolio-ai-actions" hidden><button id="ai-stop" type="button" hidden>Stop response</button><button id="ai-clear" type="button">Clear chat</button></div>
+      <noscript><p>JavaScript is required to use the model. The projects are available in <a href="#work">Selected work</a>.</p></noscript>
+      <p id="ai-fallback" class="portfolio-ai-fallback" hidden><a href="#work">Browse selected work</a> · <a href="#contact">Contact Anant</a></p>
+    </div>
+  </div>
+</section>
+
+  <footer id="contact" class="contact">
+    <div class="frame contact-inner"><div><p class="eyebrow">CONTACT</p><h2>Let’s talk.</h2><p>Have an interesting project or a question about something here?</p></div><div class="contact-links"><a href="mailto:anantarora1003@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a></div></div>
+    <div class="frame footline"><span>ANANT ARORA · FIELD NOTES</span><a href="#top">Back to top</a></div>
+  </footer>
+</main>
+</body>
+</html>
