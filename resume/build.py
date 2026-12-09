@@ -90,8 +90,8 @@ def build(path):
     y = project(pdf,y,"VaultView","JavaScript, Chrome Manifest V3",
         "Read-only net-worth dashboard that combines manual balances, approved sites, and public Ethereum addresses without signing transactions.",
         "https://github.com/anant-x/vaultview")
-    y = project(pdf,y,"Operator","Chrome extension | In development",
-        "Browser-task prototype exploring task graphs, parallel execution, and approval checks for sensitive steps.")
+    y = project(pdf,y,"Operator","JavaScript, Chrome Manifest V3 | Private v9.0.1 build",
+        "Runs browser tasks in parallel with separate tabs and progress. Added a regression test for background tasks stealing browser focus.")
     y = project(pdf,y,"YouTube Shorts Automation","Python, GitHub Actions",
         "Pipeline for script and voice generation, vertical video assembly, and OAuth-authenticated YouTube uploads.",
         "https://github.com/anant-x/youtube-shorts-automation")
