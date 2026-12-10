@@ -36,7 +36,8 @@
   addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',readLayout,{passive:true});
   document.fonts?.ready.then(readLayout);
-  if(location.hash==='#work'||location.hash==='#about'||location.hash==='#operator'||location.hash==='#ask-anant') {
+  if(location.hash==='#work')location.replace('#prepsetu');
+  if(location.hash==='#about'||location.hash==='#operator'||location.hash==='#ask-anant') {
     location.replace('portfolio.html'+location.hash);return;
   }
   if(!canvas)return;

@@ -93,8 +93,28 @@ export default { async fetch(req,env={}) {
   return answer(req,env);
  }
  if(req.method!=='GET'&&req.method!=='HEAD')return err('method_not_allowed',405);
- const asset=assets[path==='/'?'/index.html':path];
+ const found=assets[path==='/'?'/index.html':path];
+ const asset=found??assets['/404.html'];
  if(!asset)return new Response('Not found',{status:404});
- const body=req.method==='HEAD'?null:asset[2]?Uint8Array.from(atob(asset[1]),c=>c.charCodeAt(0)):asset[1];
- return new Response(body,{headers:{'Content-Type':asset[0],'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache'}});
+ const status=found&&path!=='/404.html'?200:404;
+ const headers=new Headers({'Content-Type':asset[0],'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache'});
+ const data=asset[2]?Uint8Array.from(atob(asset[1]),c=>c.charCodeAt(0)):asset[1];
+ if(asset[0].startsWith('video/')){
+  const size=data.length;headers.set('Accept-Ranges','bytes');
+  headers.set('Content-Length',String(size));
+  const range=req.method==='GET'?req.headers.get('range'):null;
+  const part=range?.match(/^bytes=(\d*)-(\d*)$/);
+  if(part&&(part[1]||part[2])){
+   const start=part[1]?Number(part[1]):Math.max(0,size-Number(part[2]));
+   const end=part[1]&&part[2]?Math.min(size-1,Number(part[2])):size-1;
+   if(start>=size||end<start){
+    headers.set('Content-Range','bytes */'+size);headers.set('Content-Length','0');
+    return new Response(null,{status:416,headers});
+   }
+   headers.set('Content-Range','bytes '+start+'-'+end+'/'+size);
+   headers.set('Content-Length',String(end-start+1));
+   return new Response(data.subarray(start,end+1),{status:206,headers});
+  }
+ }
+ return new Response(req.method==='HEAD'?null:data,{status,headers});
 }};
