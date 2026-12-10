@@ -158,3 +158,21 @@ h1 em{font-style:italic}
 .project-links .project-primary{color:var(--black);background:var(--accent);border-color:var(--accent)}
 @media(max-width:470px){.mast nav{gap:.55rem}.mast nav a{font-size:.76rem}.brand{font-size:.68rem}.mast .nav-contact{padding:.3rem .38rem}.project-label{font-size:.73rem}}
 .bench .project-links{margin-top:.8rem}
+
+/* Let the project index and engineering notes enter with the reading position. */
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .case-study > section, .work article, .about.frame, .portfolio-ai, .contact {
+      animation:reading-entry linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry min(155px, 65%);
+    }
+    :is(.case-study > section, .work article, .about.frame, .portfolio-ai, .contact):is(:target,:focus-within){
+      animation:none;
+    }
+    @keyframes reading-entry {
+      from { opacity:.22; translate:0 28px }
+      to { opacity:1; translate:0 0 }
+    }
+  }
+}

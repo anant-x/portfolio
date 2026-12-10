@@ -17,6 +17,12 @@
 <title>Anant Arora · Selected Work</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="gallery/vendor/lenis.css">
+<link rel="stylesheet" href="motion.css">
+<script defer src="gallery/vendor/lenis.min.js"></script>
+<script defer src="gallery/vendor/three.min.js"></script>
+<script defer src="sculpture.js"></script>
+<script defer src="motion.js"></script>
 <script defer src="home.js"></script>
 </head>
 <body>
@@ -28,14 +34,17 @@
 </header>
 <main>
 <section class="intro" aria-labelledby="name">
- <img class="art" src="gallery/knot.webp" alt="" fetchpriority="high">
+ <div class="art">
+  <img src="gallery/knot.webp" alt="" fetchpriority="high" draggable="false">
+  <canvas hidden tabindex="0" role="group" aria-label="Gold knot sculpture. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
+ </div>
  <div class="bio">
   <p class="label status">Open to internships</p>
   <h1 id="name">Anant<br> <em>Arora.</em></h1>
   <p class="lead">I study computing at Hong Kong PolyU and build browser tools, web apps, and AI products.</p>
   <div class="actions"><a class="button" href="#work">View my work</a><a class="line" href="#contact">Get in touch</a></div>
  </div>
- <div class="rail"><a class="label" href="#work"><i></i>Scroll to explore</a><span class="label"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="4" ry="8.5"/><path d="M1 10h18"/></svg> Hong Kong <time></time></span></div>
+ <div class="rail"><a class="label" href="#work"><i></i>Scroll to explore</a><button class="pause" hidden aria-label="Pause sculpture motion"><span aria-hidden="true"></span></button><span class="label"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="4" ry="8.5"/><path d="M1 10h18"/></svg> Hong Kong <time></time></span></div>
 </section>
 <section id="work" class="block">
  <div class="heading"><h2>Selected <em>work</em></h2><a class="line" href="gallery.html">Explore in 3D</a></div>
@@ -91,6 +100,7 @@
  </figure>
 </section>
 </section>
+<div class="ribbons" aria-hidden="true"></div>
 <section id="about" class="block split">
  <div><h2>About <em>me</em></h2><a class="line" href="resume.pdf" download>Download résumé</a></div>
  <div><p class="statement">I moved from Delhi to Hong Kong to study computing at The Hong Kong Polytechnic University.</p>
@@ -102,6 +112,7 @@
  <p>My toolkit includes TypeScript, Python, React, Next.js, SQL, PostgreSQL, and Chrome extensions.</p></details></div>
 </section>
 <section id="contact" class="block">
+ <div class="ribbons finale" aria-hidden="true"></div>
  <p class="label status">Open to software engineering and applied AI internships</p>
  <h2>Let’s <em>talk.</em></h2>
  <div class="actions"><a class="line" href="mailto:anantarora1003@gmail.com">anantarora1003@gmail.com</a><button id="copy" hidden aria-live="polite">Copy email</button></div>

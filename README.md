@@ -13,6 +13,7 @@ Open [localhost:8000](http://localhost:8000/). This is static HTML, CSS and Java
 ## Editing
 
 - **Homepage:** `dist/index.html`, `dist/home.css`, and `dist/home.js`.
+- **Motion:** `dist/sculpture.js` builds the Three.js trefoil and handles pointer, touch and keyboard input. `dist/motion.js` and `dist/motion.css` control scrolling, reveals and SVG threads. The static knot remains available without WebGL. Test reduced motion and vertical swipes over the canvas.
 - **Gallery chapters:** `dist/gallery.html` and `dist/gallery/gallery.css`.
 - **3D rooms and camera path:** `dist/gallery/gallery.js`. The decorative scene uses vendored Three.js with the MIT notice alongside it.
 - **Plain project index:** `dist/portfolio.html` and `dist/style.css`.
