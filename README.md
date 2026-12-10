@@ -1,6 +1,20 @@
 # Anant Arora · Selected Work
 
-The homepage introduces Anant, three featured projects, experience, and contact details. Visitors can also explore the WebGL gallery or browse the plain project index.
+[Visit the live portfolio](https://anant-arora-field-notes.aloftscout35.chatgpt.site/)
+
+I study computing at The Hong Kong Polytechnic University and build web apps, browser extensions, and applied AI tools. This site shows the decisions behind three projects.
+
+| Project | What to explore |
+| --- | --- |
+| [PrepSetu](https://anant-arora-field-notes.aloftscout35.chatgpt.site/prepsetu.html) | How an offline scoring fallback ranked a wrong answer higher than a correct one |
+| [Sports Arena](https://anant-arora-field-notes.aloftscout35.chatgpt.site/#sports) | Registration, fixtures, and scorecards for tournament organizers and players |
+| [VaultView](https://anant-arora-field-notes.aloftscout35.chatgpt.site/#vaultview) | A read-only Chrome dashboard and a privacy walkthrough using fictional data |
+
+## Exploring the site
+
+The gold sculpture changes from a knot to a five-lobed loop, an infinity symbol, and a heart as you scroll. Drag it or focus it and use the arrow keys. Home resets the rotation. Reduced motion keeps the sculpture in the opening section. A static image covers devices without WebGL.
+
+Press `/` or choose **Ask AI** to open the guide. It uses Gemini for eligible signed-in visitors or an available Chrome model. When neither is available, local search shows labeled excerpts with links to the source material. Search queries stay in the browser. Escape closes the guide and enlarged project previews.
 
 ## Local preview
 
@@ -13,7 +27,8 @@ Open [localhost:8000](http://localhost:8000/). This is static HTML, CSS and Java
 ## Editing
 
 - **Homepage:** `dist/index.html`, `dist/home.css`, and `dist/home.js`.
-- **Motion:** `dist/sculpture.js` builds the Three.js trefoil and handles pointer, touch and keyboard input. `dist/motion.js` and `dist/motion.css` control scrolling, reveals and SVG threads. The static knot remains available without WebGL. Test reduced motion and vertical swipes over the canvas.
+- **Motion:** `dist/sculpture.js` interpolates between four Three.js tube geometries and handles pointer, touch and keyboard input. `dist/motion.js` and `dist/motion.css` control scrolling, reveals and SVG threads. The static knot remains available without WebGL. Test reduced motion and vertical swipes over the canvas.
+- **Navigation and dialogs:** `dist/journey.js` and `dist/journey.css` manage section progress, the guide, enlarged previews, and project sharing.
 - **Gallery chapters:** `dist/gallery.html` and `dist/gallery/gallery.css`.
 - **3D rooms and camera path:** `dist/gallery/gallery.js`. The decorative scene uses vendored Three.js with the MIT notice alongside it.
 - **Plain project index:** `dist/portfolio.html` and `dist/style.css`.
@@ -23,14 +38,14 @@ Open [localhost:8000](http://localhost:8000/). This is static HTML, CSS and Java
 When changing a project, check the homepage, gallery, and project index. Recheck the work with WebGL unavailable and with reduced motion enabled. The hosted ChatGPT Site is deployed separately; a GitHub commit alone does not publish it.
 ## Hosted Gemini guide
 
-The Site uses the hosted Gemini guide with Chrome on-device fallback. Use Node.js 24 to run `npm test` (local SQLite with simulated Gemini responses). `npm run build` creates a Cloudflare Worker with the portfolio assets embedded and includes the D1 migration for daily quotas.
+The hosted guide uses the Worker in `worker/index.mjs`. Use Node.js 24 to run `npm test` (local SQLite with simulated Gemini responses). `npm run build` creates a Cloudflare Worker with the portfolio assets embedded and includes the D1 migration for daily quotas.
 
 To configure a deployment:
 1. In the ChatGPT Site's settings, add **GEMINI_API_KEY** as a secret. Do not paste it into chat or commit it to a repository.
 2. Set **GEMINI_MODEL** to a model that your Google AI Studio project's quota and pricing allow. The app deliberately has no automatic model choice or fallback. Google lists `gemini-3.5-flash-lite` as the successor to `gemini-2.5-flash`; verify its tier for your project first. Optional: set **GEMINI_DAILY_LIMIT** (defaults to 100, max 1000). The Worker also caps each signed-in visitor at 12 requests per UTC day.
-3. Publish the Worker with its **PORTFOLIO_AI_DB** D1 binding and quota migration. Verify the owner can get a real answer and that incorrect model and quota responses do not leak details. Keep the Site private until that is done. Publishing the Site publicly is a separate decision.
+3. Publish the Worker with its **PORTFOLIO_AI_DB** D1 binding and quota migration. Verify the owner can get a real answer and that incorrect model and quota responses do not leak details. The live portfolio is public. Keep deployment secrets in the hosting settings.
 
-Anyone may read a future public portfolio, but hosted Gemini requires visitors to sign in with ChatGPT. The browser's on-device AI option still works where supported. Gemini receives the submitted question and portfolio facts only; no keys, chat history, or private account data are sent to the browser. No prompt or transcript is written to the site's quota database.
+The site is readable without signing in. Hosted Gemini requires visitors to sign in with ChatGPT. The browser's on-device AI option still works where supported. Gemini receives the question, portfolio facts, and up to two recent successful exchanges. The API key stays on the server. No prompt or transcript is written to the site's quota database.
 
 For a local build the repository carries a hosting template only. At publish time, use the existing Site's own project ID in `.openai/hosting.json` and preserve the D1 binding. Do not commit the Site configuration or the generated worker output to the portfolio repo.
 

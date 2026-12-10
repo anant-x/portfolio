@@ -30,3 +30,4 @@
 #ai-send:hover:not(:disabled){background:#ffb081;color:#1b2018}
 .portfolio-ai-fallback{margin-top:.8rem!important;font-size:.87rem;color:var(--muted,#bbb)}
 @media(max-width:740px){.portfolio-ai{grid-template-columns:1fr}.portfolio-ai-body,.portfolio-ai-banner{padding-inline:.75rem}}
+.hosted-signin{display:inline-block;margin:0 0 .85rem;color:var(--accent,#f59156);text-decoration:underline;text-underline-offset:3px}

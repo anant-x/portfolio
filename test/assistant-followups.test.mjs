@@ -87,3 +87,20 @@ test('hosted browser uses only two successful exchanges and clears context witho
  await submit('fifth');
  assert.deepEqual(sent[5],{question:'fifth'});
 });
+
+test('without a model visitors can search sourced excerpts locally',async()=>{
+ const nodes={},calls=[];
+ const document={getElementById:id=>nodes[id]??=new FakeNode(),createElement:()=>new FakeNode(),querySelector:()=>new FakeNode()};
+ vm.runInNewContext(clientSource,{document,AbortController,AbortSignal,TextEncoder,setTimeout,clearTimeout,fetch:async(url,options)=>{
+  calls.push(options.method||'GET');
+  return Response.json({enabled:false});
+ }});
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(nodes['ai-mode'].textContent,'PORTFOLIO SEARCH');
+ nodes['ai-question'].value='What can VaultView access?';
+ nodes['ai-form'].events.submit({preventDefault(){}});
+ const reply=nodes['ai-transcript'].children.at(-1);
+ assert.match(reply.children[1].textContent,/read-only/);
+ assert.equal(reply.children[2].children[0].children[0].href,'#vaultview');
+ assert.deepEqual(calls,['GET']);
+});

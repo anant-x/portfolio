@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const source = {
+    resume:{name:'Résumé (PDF)',url:'resume.pdf',fact:'Anant studies computing at The Hong Kong Polytechnic University. He is open to software engineering and applied AI internships. His toolkit includes TypeScript, JavaScript, Python, React, Next.js, SQL and PostgreSQL.'},
+    leadership:{name:'Boundary Battle and TPL',url:'#about',fact:'Anant organized a cricket tournament for 40+ participants, handling registrations, scheduling and event operations. He co-built TPL Fan Prediction with Mayank so fans could predict the next ball.'},
     profile:{name:'About Anant',url:'#about',fact:'Anant Arora is a computing student at The Hong Kong Polytechnic University. He works mostly with TypeScript, Next.js, and PostgreSQL, and is exploring data science and AI. His story on the portfolio goes from Delhi to Hong Kong.'},
     prepsetu:{name:'PrepSetu project',url:'#prepsetu',fact:'PrepSetu is an interview practice app for Indian engineering students. It uses a curated interview-question bank and a shared scoring rubric. Users choose a role, answer questions, and get feedback. The site links to a sample report and the source code.'},
     prepsetu_workflow:{name:'PrepSetu · interview workflow',url:'prepsetu.html#prepsetu-workflow',fact:'The PrepSetu workflow is role and topic selection, questions from the curated bank, answer review with a shared rubric, and feedback in a sample report for the next attempt.'},
@@ -40,10 +42,45 @@
     return body;
   }
   const setState=(s)=>{el.state.textContent=s;};
+  let searchOnly=false;
+  function searchMode(){
+    searchOnly=true;
+    el.mode.textContent='PORTFOLIO SEARCH';
+    setState('Search the portfolio by project, skill, or topic.');
+    document.querySelector('.portfolio-ai-privacy').textContent='AI is unavailable here. Search returns excerpts from Anant’s portfolio and résumé, with links. Your search stays in this tab.';
+    for(const k of ['transcript','suggestions','form','actions','fallback']) el[k].hidden=false;
+    el.send.textContent='Search';
+  }
+  function search(question){
+    const topics=[
+      [/vault|wallet|ethereum|balance/i,'vaultview'],
+      [/operator|parallel|background tab/i,'operator'],
+      [/solver|economics|forms/i,'solverplug'],
+      [/sports arena|scorecard|fixture/i,'sports'],
+      [/cricket|leadership|boundary|tpl/i,'leadership'],
+      [/prepsetu|interview|rubric|scor/i,'prepsetu'],
+      [/intern|hire|skill|stack|resume|résumé|python|typescript|experience/i,'resume'],
+      [/email|contact|linkedin|reach/i,'contact'],
+      [/study|student|education|university|polyu|who|about|hong kong/i,'profile'],
+      [/github|repository/i,'github'],
+      [/video/i,'videoblitz']
+    ];
+    let ids=topics.filter(([pattern])=>pattern.test(question)).map(([,id])=>id);
+    if(!ids.length && /project|built|work|extension/i.test(question)) ids=['prepsetu','sports','vaultview'];
+    if(!ids.length){
+      const words=question.toLowerCase().match(/[a-z]{4,}/g)||[];
+      ids=Object.keys(source).filter(id=>words.some(w=>!['what','tell','about','does','that','your','have','anant','arora'].includes(w)&&source[id].fact.toLowerCase().includes(w)));
+    }
+    const matches=ids.slice(0,3);
+    turn('Portfolio search',matches.length?matches.map(id=>source[id].fact).join('\n\n'):'No matching excerpt. Try a project name, internships, skills, or contact.',matches);
+  }
   function showReady(){
+    searchOnly=false;
+    el.send.textContent='Ask';
     setState('Ready. Ask in English about Anant’s public portfolio.');
     el.enable.hidden=true;
     for(const k of ['transcript','suggestions','form','actions']) el[k].hidden=false;
+    if(!hosted) document.querySelector('.portfolio-ai-privacy').textContent='Answers are generated on this device. Verify details with the linked sources.';
     el.mode.textContent=hosted?'GEMINI · HOSTED':'LOCAL MODEL READY';
   }
   function busy(value) {
@@ -106,32 +143,39 @@
         showReady(); return;
       }
       if(status.enabled&&!status.signedIn){
-        const link=document.createElement('a');link.href='/signin-with-chatgpt?return_to=%2Fportfolio.html%23ask-anant';link.textContent='Sign in to use the hosted guide';el.fallback.append(document.createTextNode(' · '),link);el.fallback.hidden=false;
+        const link=document.createElement('a');link.href='/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname+'#ask-anant');link.textContent='Sign in with ChatGPT to ask Gemini';
+        link.className='hosted-signin';
+        el.state.after(link);
+        el.fallback.hidden=false;
       }
     }catch{}
     if(!model || typeof model.availability!=='function'||typeof model.create!=='function'){
-      setState('On-device AI isn’t supported in this browser. Try a recent desktop Chrome, or browse the projects below.');
-      el.mode.textContent='BROWSER LIMIT';
-      el.fallback.hidden=false;
+      searchMode();
       return;
     }
     try{
       availability=await model.availability(modalOptions);
       if(availability==='available'){showReady();return;}
       if(availability==='downloadable'||availability==='downloading'){
-        setState('The model needs a one-time Chrome download. Only enable it if you want to download the model.');
+        searchMode();
+        setState('Search now or enable AI with a one-time Chrome model download.');
         el.enable.hidden=false;
         el.fallback.hidden=false;
         return;
       }
     }catch{}
-    setState('Chrome’s model isn’t available on this device. The portfolio is still available below.');
-    el.mode.textContent='MODEL UNAVAILABLE';
-    el.fallback.hidden=false;
+    searchMode();
   }
   async function ask(raw){
     const question=raw.trim().slice(0,500);
     if(!question||active) return;
+    if(searchOnly){
+      el.input.value='';
+      turn('You',question);
+      search(question);
+      setState('Showing portfolio search results.');
+      return;
+    }
     const controller=new AbortController();
     active=controller;busy(true);el.input.value='';
     turn('You',question);setState(hosted?'Waiting for Gemini…':'Generating an answer on this device…');
@@ -163,6 +207,7 @@
       else if(error.message==='quota')setState('The daily usage limit has been reached. Try again tomorrow or browse the projects.');
       else if(error.message==='model')setState('This Gemini model is unavailable for this Site. Browse the projects instead.');
       else setState('The model couldn’t give a usable answer. Try asking about one named project.');
+      if(!controller.signal.aborted) search(question);
     }finally{
       clearTimeout(timer);active=null;busy(false);
     }

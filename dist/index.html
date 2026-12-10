@@ -21,22 +21,28 @@
 <link rel="stylesheet" href="motion.css">
 <script defer src="gallery/vendor/lenis.min.js"></script>
 <script defer src="gallery/vendor/three.min.js"></script>
-<script defer src="sculpture.js"></script>
-<script defer src="motion.js"></script>
+<script defer src="sculpture.js?v=4"></script>
+<script defer src="motion.js?v=3"></script>
+<link rel="stylesheet" href="portfolio-assistant.css">
+<link rel="stylesheet" href="journey.css?v=3">
 <script defer src="home.js"></script>
+<script defer src="portfolio-assistant.js?v=3"></script>
+<script defer src="journey.js?v=2"></script>
 </head>
 <body>
 <a href="#work" class="skip">Skip to work</a>
 <header id="top">
  <a class="logo" href="#top" aria-label="Anant Arora home"><svg viewBox="0 0 70 42" aria-hidden="true"><path d="M2 39 20 3l18 36M10 26h21M29 39 47 3l18 36M37 26h21M0 39h10m20 0h13m14 0h13" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="currentColor" d="M20 3 39 39h-6L18 7zm27 0 19 36h-6L45 7z"/></svg></a>
  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ <div class="utilities"><button class="ask" aria-haspopup="dialog" aria-controls="guide" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3Q11 12 20 13 11 14 10 23 9 14 0 13 9 12 10 3M19 0Q19 5 24 5 19 6 19 11 18 6 14 5 18 5 19 0"/></svg>Ask AI</button>
  <a class="resume" href="resume.pdf" download aria-label="Download résumé"><span>Résumé</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+</div><div class="reading" aria-hidden="true"></div>
 </header>
 <main>
 <section class="intro" aria-labelledby="name">
  <div class="art">
   <img src="gallery/knot.webp" alt="" fetchpriority="high" draggable="false">
-  <canvas hidden tabindex="0" role="group" aria-label="Gold knot sculpture. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
+  <canvas hidden tabindex="0" role="group" aria-label="Interactive gold sculpture. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
  </div>
  <div class="bio">
   <p class="label status">Open to internships</p>
@@ -47,7 +53,7 @@
  <div class="rail"><a class="label" href="#work"><i></i>Scroll to explore</a><button class="pause" hidden aria-label="Pause sculpture motion"><span aria-hidden="true"></span></button><span class="label"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="4" ry="8.5"/><path d="M1 10h18"/></svg> Hong Kong <time></time></span></div>
 </section>
 <section id="work" class="block">
- <div class="heading"><h2>Selected <em>work</em></h2><a class="line" href="gallery.html">Explore in 3D</a></div>
+ <div class="heading"><div><h2>Selected <em>work</em></h2><a class="line" href="gallery.html">Explore the 3D gallery</a></div><div class="shape-stop" aria-hidden="true"></div></div>
  <div class="tabs" hidden aria-label="Choose a project"><button aria-pressed="true" aria-controls="prepsetu">PrepSetu</button><button aria-pressed="false" aria-controls="sports">Sports Arena</button><button aria-pressed="false" aria-controls="vaultview">VaultView</button></div>
 <section id="prepsetu" class="room project-room prep-room" aria-labelledby="prep-title">
  <div class="room-inner">
@@ -102,22 +108,52 @@
 </section>
 <div class="ribbons" aria-hidden="true"></div>
 <section id="about" class="block split">
- <div><h2>About <em>me</em></h2><a class="line" href="resume.pdf" download>Download résumé</a></div>
+ <div><h2>About <em>me</em></h2><a class="line" href="resume.pdf" download>Download résumé</a><div class="shape-stop" aria-hidden="true"></div></div>
  <div><p class="statement">I moved from Delhi to Hong Kong to study computing at The Hong Kong Polytechnic University.</p>
  <p>I like building things I can watch people use. I organized Boundary Battle, a cricket tournament for 40+ participants, and handled registration, scheduling, and match-day operations. Mayank and I also built <a class="line" href="https://github.com/mayank20222/tplfanprediction">TPL Fan Prediction</a> so fans could predict the next ball as the match unfolded.</p>
- <p>These days I’m working on Operator, a Chrome extension that runs tasks in parallel while you keep working in your current tab.</p>
+ <p id="operator">These days I’m working on Operator, a Chrome extension that runs tasks in parallel while you keep working in your current tab.</p>
  <details><summary>More projects and tools</summary>
- <p><a class="line" href="https://github.com/anant-x/solverplug">SolverPlug</a> calculates economics tables locally and flags ambiguous answers for review.</p>
+ <p id="solverplug"><a class="line" href="https://github.com/anant-x/solverplug">SolverPlug</a> calculates economics tables locally and flags ambiguous answers for review.</p>
  <p><a class="line" href="https://github.com/anant-x/youtube-shorts-automation">Shorts Automation</a> uses Python and GitHub Actions to assemble and upload vertical videos.</p>
  <p>My toolkit includes TypeScript, Python, React, Next.js, SQL, PostgreSQL, and Chrome extensions.</p></details></div>
 </section>
 <section id="contact" class="block">
+ <div class="shape-stop" aria-hidden="true"></div>
  <div class="ribbons finale" aria-hidden="true"></div>
  <p class="label status">Open to software engineering and applied AI internships</p>
  <h2>Let’s <em>talk.</em></h2>
  <div class="actions"><a class="line" href="mailto:anantarora1003@gmail.com">anantarora1003@gmail.com</a><button id="copy" hidden aria-live="polite">Copy email</button></div>
 </section>
 </main>
-<footer><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="portfolio.html#ask-anant">AI guide</a><a href="portfolio.html">Project index</a><a href="#top">Back to top</a></footer>
+<footer><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="portfolio.html#ask-anant" data-guide>AI guide</a><a href="portfolio.html">Project index</a><a href="#top">Back to top</a></footer>
+<dialog id="guide" aria-labelledby="guide-title" data-lenis-prevent>
+ <div class="dialog-top"><h2 id="guide-title">Ask about <em>my work.</em></h2><button class="close" aria-label="Close guide">×</button></div>
+ <section id="ask-anant" class="portfolio-ai">  <div class="portfolio-ai-console">
+    <div class="portfolio-ai-banner"><strong>Portfolio guide</strong><span id="ai-mode">CONNECTING</span></div>
+    <div class="portfolio-ai-body">
+      <p id="ai-state" role="status">Checking available answer modes…</p>
+      <button id="ai-enable" type="button" class="portfolio-ai-control" hidden>Enable on-device AI</button>
+      <p class="portfolio-ai-privacy">On supported desktop Chrome, answers are generated on your device. Chrome may need to download its model first. This chat can be wrong; check the linked sources.</p>
+      <div id="ai-transcript" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" tabindex="0" hidden></div>
+      <div id="ai-suggestions" class="portfolio-ai-suggestions" hidden>
+        <button type="button">How does PrepSetu score answers?</button>
+        <button type="button">What can VaultView access?</button>
+        <button type="button">What changed in Operator 9.0.1?</button>
+      </div>
+      <form id="ai-form" class="portfolio-ai-form" hidden>
+        <label for="ai-question">Your question</label>
+        <div><input id="ai-question" name="question" maxlength="500" placeholder="Ask about a project…" required autocomplete="off"><button id="ai-send" type="submit">Ask</button></div>
+      </form>
+      <div id="ai-actions" class="portfolio-ai-actions" hidden><button id="ai-stop" type="button" hidden>Stop response</button><button id="ai-clear" type="button">Clear chat</button></div>
+      <noscript><p>JavaScript is required to use the model. The projects are available in <a href="#work">Selected work</a>.</p></noscript>
+      <p id="ai-fallback" class="portfolio-ai-fallback" hidden><a href="#work">Browse selected work</a> · <a href="#contact">Contact Anant</a></p>
+    </div>
+  </div>
+</section>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewer-title" data-lenis-prevent>
+ <div class="dialog-top"><h2 id="viewer-title">Project preview</h2><button class="close" aria-label="Close preview">×</button></div>
+ <div class="preview-body"></div>
+</dialog>
 </body>
 </html>

@@ -29,3 +29,15 @@ test('video supports browser range requests and HEAD',async()=>{
  assert.equal((await res.arrayBuffer()).byteLength,100);
  assert.equal((await worker.fetch(new Request(media,{headers:{Range:'bytes=10000000-'}}))).status,416);
 });
+
+test('home includes the 3D journey, accessible guide and preview controls',async()=>{
+ const html=await (await worker.fetch(new Request(url))).text();
+ assert.equal((html.match(/class="shape-stop"/g)||[]).length,3);
+ for(const id of ['guide','viewer','ai-question','ai-transcript','ai-form']){
+  assert.equal(html.split('id="'+id+'"').length,2,id);
+ }
+ for(const match of html.matchAll(/(?:src|href)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"/g)){
+  const resource=await worker.fetch(new Request(new URL(match[1],url)));
+  assert.equal(resource.status,200,match[1]);
+ }
+});

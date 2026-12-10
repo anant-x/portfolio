@@ -1,0 +1,98 @@
+/* The canvas follows document landmarks. Empty landmarks collapse without WebGL. */
+html{scroll-padding-top:var(--head)}
+#top{position:sticky;top:0;z-index:12;background:#0c0c0bf2;backdrop-filter:blur(18px)}
+#top:before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);background:#0c0c0be8;z-index:-1}
+.reading{position:absolute;bottom:-1px;left:0;width:100%;height:1px;transform-origin:left;background:var(--gold);scale:var(--read,0) 1}
+nav a[aria-current]{color:var(--gold)}
+nav a[aria-current]:after{scale:1 1}
+.utilities,.ask,.tools,.dialog-top{display:flex;align-items:center;gap:16px}
+.ask{gap:7px;font-size:.9375rem;padding:10px 5px;color:var(--gold)}
+.ask:hover svg{rotate:24deg}
+.ask svg{transition:rotate .4s}
+canvas.traveler{position:fixed;inset:0 auto auto 0;transform-origin:0 0;z-index:3;cursor:grab;touch-action:pan-y pinch-zoom;will-change:transform}
+canvas.traveler:active{cursor:grabbing}
+.art.ready:before{display:none}
+.traveler:focus-visible{border-radius:50%}
+.heading h2{margin-bottom:24px}
+#work{padding-top:4vw}
+#work .tabs{margin-top:22px}
+#contact .finale{opacity:.5}
+@media(prefers-reduced-motion:no-preference){
+  body:has(.traveler) .shape-stop{aspect-ratio:1;width:min(21vw,320px);flex:none}
+  body:has(.traveler) #about .shape-stop{width:min(32vw,460px);margin-top:26px}
+  body:has(.traveler) #contact .shape-stop{width:min(31vw,450px);position:absolute;right:1%;top:50%;transform:translateY(-50%)}
+}
+.tools{margin-top:16px;gap:20px;flex-wrap:wrap}
+.tools button{color:var(--gold);font-size:.875rem;padding:6px 0}
+.tools button:hover,.tools button:focus-visible{text-decoration:underline}
+dialog{border:1px solid #e7c39240;border-radius:22px;background:#151411;color:var(--ink);padding:26px;width:min(92vw,580px);max-height:88dvh;overscroll-behavior:contain;box-shadow:0 40px 120px #0009;--accent:var(--gold);--line:var(--hair)}
+dialog::backdrop{background:#060504b8;backdrop-filter:blur(10px)}
+.dialog-top{justify-content:space-between;margin-bottom:22px}
+.dialog-top h2{font-size:clamp(32px,4vw,46px);line-height:1.05}
+.close{font-size:25px;width:42px;height:42px;flex:none;border:1px solid var(--hair);border-radius:50%;line-height:1}
+#guide .portfolio-ai{display:block;padding:0;border:0}
+#guide .portfolio-ai-console,#guide #ai-transcript,#guide input{background:#0e0d0b;border-color:#e7c39233}
+#guide .portfolio-ai button:not(#ai-send),#guide .ai-turn{background:#23201c;border-color:#e7c39240}
+#guide .portfolio-ai button:hover:not(#ai-send){border-color:var(--gold)}
+#guide .ai-turn[data-who="You"]{background:#362a1b}
+#guide a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+#guide #ai-transcript{max-height:30dvh}
+#guide .portfolio-ai-privacy{font-size:.875rem;line-height:1.5}
+#guide input{font-size:1rem}
+#viewer{width:min(94vw,1180px)}
+.preview-body :is(video,img){display:block;max-height:70dvh;max-width:100%;margin:auto;border-radius:8px}
+.preview-body img{width:100%;object-fit:contain}
+body:has(dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:dialog-in .4s cubic-bezier(.16,.8,.23,1)}
+ @keyframes dialog-in{from{opacity:0;transform:translateY(24px) scale(.98)}}
+}
+@media(max-width:1000px){
+ #top nav{position:static;transform:none;gap:3vw}
+ .utilities{gap:10px}
+ #contact .actions{gap:12px}
+}
+@media(max-width:900px){
+ body:has(.traveler) #about .shape-stop{margin:16px auto 0;width:min(62vw,320px)}
+ body:has(.traveler) #contact .shape-stop{position:static;transform:none;width:min(52vw,280px);margin:0 auto 26px}
+ #work{padding-top:52px}
+ #about{padding-top:24px}
+ #contact{padding-block:52px 96px}
+ #contact .finale{opacity:.32}
+}
+@media(max-width:700px){
+ .heading{flex-direction:row;align-items:center;gap:0}
+ .heading h2{font-size:clamp(42px,10vw,60px)}
+ .heading .line{font-size:.875rem}
+ body:has(.traveler) .heading .shape-stop{width:34vw}
+ .ask{font-size:.875rem;gap:4px;padding-inline:0}
+ .ask svg{width:15px}
+ #top nav{gap:3vw;font-size:.8125rem}
+ .utilities{gap:12px}
+ dialog{padding:15px}
+ .logo{width:34px}
+ .resume{padding:7px}
+}
+@media(max-width:380px){
+ .ask svg{display:none}
+ .utilities{gap:7px}
+ .logo{width:28px}
+ #top nav{gap:8px}
+}
+/* Keep the interactive layer behind project evidence and reading controls. */
+.project-room,.tabs,.rail,.split p,.split h2,.split a,.split details,#contact>h2,#contact>.actions,#contact>.label{position:relative;z-index:4}
+.project-room,.tabs,.split p,.split details{background:#0c0c0b}
+#contact{isolation:auto}
+#contact .finale{z-index:0}
+#contact .shape-stop{pointer-events:none}
+@media(min-width:901px){
+ #contact{min-height:65svh;display:flex;flex-direction:column;justify-content:center}
+ #contact>.actions{align-self:flex-start}
+ .split>div:first-child{position:relative}
+}
+@media(max-width:700px){
+ #guide .portfolio-ai-suggestions{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;overflow:auto;overscroll-behavior-x:contain;padding:5px 2px}
+ #guide .portfolio-ai-privacy{font-size:.8125rem}
+}
+#contact>h2,#contact>.label{pointer-events:none}
+@media(min-width:901px){#contact>h2,#contact>.label{width:64%}}

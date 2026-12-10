@@ -36,8 +36,6 @@
     const boxes=layers.map(({section})=>section.getBoundingClientRect());
     const active=stages.find(stage=>stage.offsetWidth);
     const bounds=active?.getBoundingClientRect();
-    hero.style.setProperty('--lift',progress*height*.19+'px');
-    hero.style.setProperty('--scale',1+progress*.16);
     hero.style.setProperty('--drift',progress*height*.085+'px');
     hero.style.setProperty('--fade',clamp(1.4-progress*1.8));
     if(bounds && bounds.top<height && bounds.bottom>0){
@@ -72,7 +70,7 @@
           observer.unobserve(entry.target);
         }
       },{rootMargin:'0px 0px -4% 0px'});
-      const selector='.heading,.tabs,.project-room,.split>div:first-child,.split>div+div>*,#contact>:not(.ribbons),footer';
+      const selector='.heading h2,.tabs,.project-room,.split h2,.split>div+div>*,#contact>:not(.ribbons,.shape-stop),footer';
       document.querySelectorAll(selector).forEach(el=>{
         if(el.getBoundingClientRect().top<innerHeight && el.offsetWidth) return;
         if(el.matches('.split p, #contact h2, .tabs')) el.style.setProperty('--delay','.09s');
@@ -90,7 +88,8 @@
     if(!target) return;
     event.preventDefault();
     if(location.hash!==link.hash) history.pushState(null,'',link.hash);
-    smooth.scrollTo(target,{offset:target.id==='top'?-target.offsetTop:0,onComplete:()=>{
+    const destination=target.id==='top'?0:target.getBoundingClientRect().top+scrollY-document.querySelector('#top').offsetHeight;
+    smooth.scrollTo(destination,{onComplete:()=>{
       if(!target.hasAttribute('tabindex')) target.tabIndex=-1;
       target.focus({preventScroll:true});
     }});
