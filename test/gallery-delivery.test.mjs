@@ -5,8 +5,8 @@ const url='https://site.test';
 test('gallery serves the project scenes, OG metadata, and media locally',async()=>{
  const home=await worker.fetch(new Request(url));
  const html=await home.text();
- for(const key of ['id="prepsetu"','id="sports"','id="vaultview"','og:image','Download résumé','gallery/vendor/lenis.min.js'])assert.ok(html.includes(key),key);
- for(const asset of ['gallery/proof/prepsetu.webp','gallery/proof/sports.webp','gallery/proof/vaultview.webp','og.png','gallery/vendor/lenis.min.js']){
+ for(const key of ['id="prepsetu"','id="sports"','id="vaultview"','og:image','Download résumé','gallery.html','gallery/knot.webp','home.css','home.js'])assert.ok(html.includes(key),key);
+ for(const asset of ['gallery/proof/prepsetu.webp','gallery/proof/sports.webp','gallery/proof/vaultview.webp','og.png','gallery.html','gallery/knot.webp','home.css','home.js']){
   assert.equal((await worker.fetch(new Request(url+'/'+asset))).status,200,asset);
  }
 });

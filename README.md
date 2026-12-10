@@ -1,6 +1,6 @@
 # Anant Arora · Selected Work
 
-A developer portfolio presented as an architectural gallery. The scroll-driven WebGL entrance and the plain project index cover the same real projects.
+The homepage introduces Anant, three featured projects, experience, and contact details. Visitors can also explore the WebGL gallery or browse the plain project index.
 
 ## Local preview
 
@@ -12,13 +12,14 @@ Open [localhost:8000](http://localhost:8000/). This is static HTML, CSS and Java
 
 ## Editing
 
-- **Opening and project chapters:** `dist/index.html` and `dist/gallery/gallery.css`.
+- **Homepage:** `dist/index.html`, `dist/home.css`, and `dist/home.js`.
+- **Gallery chapters:** `dist/gallery.html` and `dist/gallery/gallery.css`.
 - **3D rooms and camera path:** `dist/gallery/gallery.js`. The decorative scene uses vendored Three.js with the MIT notice alongside it.
 - **Plain project index:** `dist/portfolio.html` and `dist/style.css`.
 - **Chrome AI guide:** `dist/portfolio-assistant.js` and `dist/portfolio-assistant.css`. The guide only uses the portfolio facts listed in its source. On unsupported browsers it does not pretend to generate replies.
 - **Fallback scene:** `dist/gallery/studio.webp` is an original illustrative concept, not a photograph of a real portfolio studio.
 
-When changing a project, check both the gallery and project index. Recheck the work with WebGL unavailable and with reduced motion enabled. The hosted ChatGPT Site is deployed separately; a GitHub commit alone does not publish it.
+When changing a project, check the homepage, gallery, and project index. Recheck the work with WebGL unavailable and with reduced motion enabled. The hosted ChatGPT Site is deployed separately; a GitHub commit alone does not publish it.
 ## Hosted Gemini guide
 
 The Site uses the hosted Gemini guide with Chrome on-device fallback. Use Node.js 24 to run `npm test` (local SQLite with simulated Gemini responses). `npm run build` creates a Cloudflare Worker with the portfolio assets embedded and includes the D1 migration for daily quotas.

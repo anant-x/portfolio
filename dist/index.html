@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#151310">
+<meta name="theme-color" content="#0c0c0b">
 <meta name="description" content="Anant Arora builds browser tools and web apps, with a focus on making AI feedback worth trusting. Explore three projects and their engineering decisions.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Anant Arora · Selected Work">
@@ -12,65 +12,53 @@
 <meta property="og:image" content="https://anant-arora-field-notes.aloftscout35.chatgpt.site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Anant Arora, Selected Work, in ivory type against a dark architectural backdrop">
+<meta property="og:image:alt" content="Anant Arora, Selected Work, with a gold ribbon sculpture">
 <meta name="twitter:card" content="summary_large_image">
 <title>Anant Arora · Selected Work</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="gallery/gallery.css">
-<link rel="stylesheet" href="gallery/editorial.css">
-<link rel="stylesheet" href="gallery/vendor/lenis.css">
-<script defer src="gallery/vendor/lenis.min.js"></script>
-<script defer src="gallery/gallery.js"></script>
-<script defer src="gallery/editorial.js"></script>
+<link rel="stylesheet" href="home.css">
+<script defer src="home.js"></script>
 </head>
 <body>
-<a class="skip" href="#arrival">Skip to the work</a>
-<div class="architecture" aria-hidden="true"><canvas id="gallery-canvas"></canvas></div>
-<div class="paper-grain" aria-hidden="true"></div>
-<div class="arrival-curtain" aria-hidden="true"></div>
-<div class="pointer-ring" aria-hidden="true"></div>
-<div class="pointer-preview" aria-hidden="true"><img alt="" width="240" height="154"></div>
-<header class="masthead">
- <a class="wordmark" href="#arrival"><span class="monogram" aria-hidden="true">AA</span><span>Anant Arora</span></a>
- <nav class="mast-links" aria-label="Main navigation"><a href="#prepsetu">Work</a><a href="#contact" class="nav-contact">Contact</a></nav>
+<a href="#work" class="skip">Skip to work</a>
+<header id="top">
+ <a class="logo" href="#top" aria-label="Anant Arora home"><svg viewBox="0 0 70 42" aria-hidden="true"><path d="M2 39 20 3l18 36M10 26h21M29 39 47 3l18 36M37 26h21M0 39h10m20 0h13m14 0h13" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="currentColor" d="M20 3 39 39h-6L18 7zm27 0 19 36h-6L45 7z"/></svg></a>
+ <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ <a class="resume" href="resume.pdf" download aria-label="Download résumé"><span>Résumé</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
 </header>
-<nav class="chapter-index" aria-label="Gallery chapters">
- <a href="#arrival" aria-current="location" class="visually-hidden" tabindex="-1">Introduction</a>
- <a href="#prepsetu"><b>01</b><span>PrepSetu</span></a>
- <a href="#sports"><b>02</b><span>Sports Arena</span></a>
- <a href="#vaultview"><b>03</b><span>VaultView</span></a>
- <a href="#contact" class="visually-hidden" tabindex="-1">Contact</a>
-</nav>
 <main>
-<section id="arrival" class="room arrival">
- <div class="room-inner">
-  <p class="kicker">SELECTED WORK / HONG KONG</p>
-  <h1 aria-label="Anant Arora"><span class="title-line"><span>Anant</span></span> <span class="title-line"><em>Arora.</em></span></h1>
-  <p class="positioning">I build browser tools that leave you in control and AI products that show their work.</p>
-  <p class="hero-caption">Computing at PolyU · Open to software engineering and applied AI internships</p>
-  <div class="room-links arrival-links"><a class="primary" href="#prepsetu">Explore the work</a><a class="resume-link" href="resume.pdf" download>Download résumé <span>(PDF)</span></a></div>
+<section class="intro" aria-labelledby="name">
+ <img class="art" src="gallery/knot.webp" alt="" fetchpriority="high">
+ <div class="bio">
+  <p class="label status">Open to internships</p>
+  <h1 id="name">Anant<br> <em>Arora.</em></h1>
+  <p class="lead">I study computing at Hong Kong PolyU and build browser tools, web apps, and AI products.</p>
+  <div class="actions"><a class="button" href="#work">View my work</a><a class="line" href="#contact">Get in touch</a></div>
  </div>
- <div class="scene-footer"><span>DELHI <i></i> HONG KONG</span><span>01—03 / PROJECT ROOMS</span></div>
+ <div class="rail"><a class="label" href="#work"><i></i>Scroll to explore</a><span class="label"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="4" ry="8.5"/><path d="M1 10h18"/></svg> Hong Kong <time></time></span></div>
 </section>
+<section id="work" class="block">
+ <div class="heading"><h2>Selected <em>work</em></h2><a class="line" href="gallery.html">Explore in 3D</a></div>
+ <div class="tabs" hidden aria-label="Choose a project"><button aria-pressed="true" aria-controls="prepsetu">PrepSetu</button><button aria-pressed="false" aria-controls="sports">Sports Arena</button><button aria-pressed="false" aria-controls="vaultview">VaultView</button></div>
 <section id="prepsetu" class="room project-room prep-room" aria-labelledby="prep-title">
  <div class="room-inner">
-  <p class="kicker">01 / APPLIED AI</p>
+  <p class="kicker">Applied AI · Next.js · PostgreSQL</p>
   <h2 id="prep-title"><span class="title-line"><span>PrepSetu</span></span></h2>
-  <p class="room-copy">An interview practice app. Questions come from a curated bank, and feedback follows a shared rubric instead of leaving the model to invent a score from scratch.</p>
-  <div class="proof-note"><strong>6 rubric dimensions</strong><p>The sample report breaks feedback into six dimensions and gives the candidate specific things to improve.</p></div>
-  <p class="build-note">In one offline fallback test, a longer wrong answer outscored a shorter correct one. The case study explains why.</p>
+  <p class="room-copy">I built an interview practice app for engineering students. Each session draws from a curated question bank and uses the same scoring rubric.</p>
+  <div class="proof-note"><strong>When a wrong answer scored higher</strong><p>I traced a scoring problem to the offline fallback and documented how to reproduce it.</p></div>
+  
   <div class="room-links"><a class="primary" href="prepsetu.html">Read the case study</a><a data-preview="gallery/proof/prepsetu.webp" href="https://placement-prep-ai-one.vercel.app/sample-report">Sample report</a><a href="https://github.com/anant-x/placement-prep-ai">Code</a></div>
  </div>
  <figure class="project-visual">
   <a class="device-stage" href="https://placement-prep-ai-one.vercel.app/sample-report" aria-label="Open the illustrative PrepSetu sample report">
    <img src="gallery/proof/prepsetu.webp" width="896" height="578" alt="PrepSetu sample interview report with a 72 out of 100 readiness score and six rubric dimensions" loading="lazy" decoding="async">
   </a>
-  <figcaption><span>01 / FEEDBACK REPORT</span><span>Illustrative sample, not a user result</span></figcaption>
+  <figcaption><span>Feedback report</span><span>Illustrative sample, not a user result</span></figcaption>
  </figure>
 </section>
 <section id="sports" class="room project-room sports-room" aria-labelledby="sports-title">
  <div class="room-inner">
-  <p class="kicker">02 / FULL-STACK WEB APP</p>
+  <p class="kicker">Full-stack web app · Next.js</p>
   <h2 id="sports-title"><span class="title-line"><span>Sports</span></span> <span class="title-line"><em>Arena.</em></span></h2>
   <p class="room-copy">Players can register, find their next fixture, and check results in one app. Organizers use the same system to manage entries and scorecards.</p>
   <div class="proof-note"><strong>7 tournaments across 4 sports</strong><p>The public catalog lists cricket, badminton, tennis, and football. Event cards show dates and registration status.</p></div>
@@ -80,12 +68,12 @@
   <a class="device-stage" href="https://cricket-tournament-snowy.vercel.app/tournaments/" aria-label="Open the Sports Arena demo">
    <img src="gallery/proof/sports.webp" width="1158" height="760" alt="Sports Arena’s public tournament catalog showing cricket and badminton event cards with registration status." loading="lazy" decoding="async">
   </a>
-  <figcaption><span>02 / TOURNAMENTS</span><span>Public tournament catalog</span></figcaption>
+  <figcaption><span>Fixtures & events</span><span>Public tournament catalog</span></figcaption>
  </figure>
 </section>
 <section id="vaultview" class="room project-room vault-room" aria-labelledby="vault-title">
  <div class="room-inner">
-  <p class="kicker">03 / CHROME EXTENSION</p>
+  <p class="kicker">Chrome extension · JavaScript</p>
   <h2 id="vault-title"><span class="title-line"><span>VaultView</span></span></h2>
   <p class="room-copy">A dashboard for manual balances and public Ethereum addresses. You can inspect an address without connecting your wallet.</p>
   <div class="proof-note"><strong>No transaction signing</strong><p>Tracking stays read-only. See the real popup hide example balances with Privacy Blur.</p></div>
@@ -99,20 +87,26 @@
     <img src="gallery/proof/vaultview.webp" alt="VaultView’s actual extension popup showing fictional manual balances">
    </video>
   </div>
-  <figcaption><span>03 / EXTENSION WALKTHROUGH</span><span>Offline demo · Fictional balances</span></figcaption>
+  <figcaption><span>Privacy Blur</span><span>Offline demo · Fictional balances</span></figcaption>
  </figure>
 </section>
-<section id="contact" class="room final-room" aria-labelledby="contact-title">
- <div class="room-inner">
-  <p class="kicker">NOW / HONG KONG</p>
-  <p class="now-line">Working on Operator’s background browser workflows, so it can run tasks without taking over the tab you’re using.</p>
-  <ul class="stack-strip" aria-label="Tools I use"><li>TypeScript</li><li>Python</li><li>React</li><li>Next.js</li><li>PostgreSQL</li><li>Chrome Extensions</li></ul>
-  <h2 id="contact-title"><span class="title-line"><span>Have a hard problem</span></span> <span class="title-line"><em>worth solving?</em></span></h2>
-  <a class="email-link" href="mailto:anantarora1003@gmail.com">Email me <span aria-hidden="true">↗</span></a>
-  <div class="contact-secondary"><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="portfolio.html#ask-anant">AI guide</a><a href="portfolio.html">Plain project index</a></div>
- </div>
- <div class="scene-footer"><span>ANANT ARORA</span><a href="#arrival">BACK TO TOP</a></div>
+</section>
+<section id="about" class="block split">
+ <div><h2>About <em>me</em></h2><a class="line" href="resume.pdf" download>Download résumé</a></div>
+ <div><p class="statement">I moved from Delhi to Hong Kong to study computing at The Hong Kong Polytechnic University.</p>
+ <p>I like building things I can watch people use. I organized Boundary Battle, a cricket tournament for 40+ participants, and handled registration, scheduling, and match-day operations. Mayank and I also built <a class="line" href="https://github.com/mayank20222/tplfanprediction">TPL Fan Prediction</a> so fans could predict the next ball as the match unfolded.</p>
+ <p>These days I’m working on Operator, a Chrome extension that runs tasks in parallel while you keep working in your current tab.</p>
+ <details><summary>More projects and tools</summary>
+ <p><a class="line" href="https://github.com/anant-x/solverplug">SolverPlug</a> calculates economics tables locally and flags ambiguous answers for review.</p>
+ <p><a class="line" href="https://github.com/anant-x/youtube-shorts-automation">Shorts Automation</a> uses Python and GitHub Actions to assemble and upload vertical videos.</p>
+ <p>My toolkit includes TypeScript, Python, React, Next.js, SQL, PostgreSQL, and Chrome extensions.</p></details></div>
+</section>
+<section id="contact" class="block">
+ <p class="label status">Open to software engineering and applied AI internships</p>
+ <h2>Let’s <em>talk.</em></h2>
+ <div class="actions"><a class="line" href="mailto:anantarora1003@gmail.com">anantarora1003@gmail.com</a><button id="copy" hidden aria-live="polite">Copy email</button></div>
 </section>
 </main>
+<footer><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="portfolio.html#ask-anant">AI guide</a><a href="portfolio.html">Project index</a><a href="#top">Back to top</a></footer>
 </body>
 </html>
