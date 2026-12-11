@@ -9,7 +9,7 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portfolio-assistant.css">
-  <script defer src="portfolio-assistant.js?v=3"></script>
+  <script defer src="portfolio-assistant.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
           <div class="eyebrow project-label"><span class="bullet"></span> WEB APP · LIVE</div>
           <h3 id="sports-heading">Sports Arena</h3>
           <p>Players find and register for tournaments. Organizers manage entries, fixtures, and scorecards. The live link shows tournament pages; it isn’t an invitation to test payment.</p>
-          <div class="project-links"><a href="https://cricket-tournament-snowy.vercel.app/tournaments/">Demo</a><a href="https://github.com/anant-x/sports-arena-tournaments">Code</a></div>
+          <div class="project-links"><a href="sports-arena.html">Case study</a><a href="https://cricket-tournament-snowy.vercel.app/tournaments/">Demo</a><a href="https://github.com/anant-x/sports-arena-tournaments">Code</a></div>
         </div>
       </article>
       <article id="vaultview" class="project compact" aria-labelledby="vault-heading">
@@ -77,7 +77,7 @@
           <div class="eyebrow project-label"><span class="bullet"></span> CHROME EXTENSION · UNPACKED INSTALL</div>
           <h3 id="vault-heading">VaultView</h3>
           <p>A net-worth dashboard that brings together manual balances, approved sites, and public Ethereum addresses. The design is read-only: it can display balances, but it doesn’t sign transactions.</p>
-          <div class="project-links"><a href="https://github.com/anant-x/vaultview#install-from-github">Try it</a><a href="https://github.com/anant-x/vaultview">Code</a></div>
+          <div class="project-links"><a href="vaultview.html">Case study</a><a href="https://github.com/anant-x/vaultview#install-from-github">Try it</a><a href="https://github.com/anant-x/vaultview">Code</a></div>
         </div>
       </article>
     </div>
@@ -119,16 +119,16 @@
     <p>Want to compare projects or get into the engineering decisions? Ask a question and get an answer with links back to the work.</p>
   </div>
   <div class="portfolio-ai-console">
-    <div class="portfolio-ai-banner"><strong>Ask Anant’s portfolio</strong><span id="ai-mode">ON-DEVICE AI</span></div>
+    <div class="portfolio-ai-banner"><strong>Ask Anant’s portfolio</strong><span id="ai-mode">CONNECTING</span></div>
     <div class="portfolio-ai-body">
-      <p id="ai-state" role="status">Checking for an on-device language model…</p>
+      <p id="ai-state" role="status">Checking available answer modes…</p>
       <button id="ai-enable" type="button" class="portfolio-ai-control" hidden>Enable on-device AI</button>
       <p class="portfolio-ai-privacy">On supported desktop Chrome, answers are generated on your device. Chrome may need to download its model first. This chat can be wrong; check the linked sources.</p>
       <div id="ai-transcript" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" tabindex="0" hidden></div>
-      <div id="ai-suggestions" class="portfolio-ai-suggestions" hidden>
-        <button type="button">How does PrepSetu score answers?</button>
-        <button type="button">What can VaultView access?</button>
-        <button type="button">What changed in Operator 9.0.1?</button>
+      <div id="ai-suggestions" class="portfolio-ai-suggestions">
+        <button type="button">What roles is Anant looking for?</button>
+        <button type="button">What went wrong with PrepSetu’s scoring?</button>
+        <button type="button">How does VaultView protect balances?</button>
       </div>
       <form id="ai-form" class="portfolio-ai-form" hidden>
         <label for="ai-question">Your question</label>

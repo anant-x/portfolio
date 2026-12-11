@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151310">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0c0b">
 <title>PrepSetu case study · Anant Arora</title>
-<meta name="description" content="How PrepSetu chooses interview questions, scores answers, and what its fallback gets wrong.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css">
-</head><body>
+<meta name="description" content="How a longer, incorrect answer beat a correct one in an offline scoring test.">
+<link rel="canonical" href="https://anant-arora-field-notes.aloftscout35.chatgpt.site/prepsetu.html">
+<meta property="og:type" content="article"><meta property="og:title" content="PrepSetu · Anant Arora">
+<meta property="og:url" content="https://anant-arora-field-notes.aloftscout35.chatgpt.site/prepsetu.html"><meta property="og:description" content="How a longer, incorrect answer beat a correct one in an offline scoring test.">
+<meta property="og:image" content="https://anant-arora-field-notes.aloftscout35.chatgpt.site/gallery/proof/prepsetu-share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PrepSetu project screen and case study title"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="rooms.css">
+</head><body class="case-page case-prepsetu">
 <a class="skip" href="#case-main">Skip to case study</a>
-<header class="mast frame">
- <a class="brand" href="./" aria-label="Anant Arora, gallery front page"><span class="mark" aria-hidden="true">AA</span><span>ANANT ARORA<span class="brand-sub">PROJECT NOTES</span></span></a>
- <nav aria-label="Main"><a href="portfolio.html#work">Work</a><a href="resume.pdf">Résumé</a><a class="nav-contact" href="portfolio.html#contact">Contact</a></nav>
-</header>
+<header class="mast frame"><a class="brand" href="./">Anant Arora</a>
+<nav aria-label="Main"><a href="./#work">Work</a><a href="resume.pdf">Résumé</a><a href="mailto:anantarora1003@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a></nav></header>
 <main id="case-main" class="frame case-study">
  <div class="case-head">
   <p class="eyebrow">CASE STUDY · INTERVIEW PRACTICE</p>
@@ -17,6 +21,7 @@
   <p class="case-intro">A mock interview is only useful if the feedback tells you what to do differently. PrepSetu gives engineering students curated questions, rubric-based feedback, and a summary to practise from.</p>
   <div class="project-links"><a class="project-primary" href="https://placement-prep-ai-one.vercel.app/sample-report">Open the sample report</a><a href="https://github.com/anant-x/placement-prep-ai">View code</a></div>
  </div>
+<figure class="case-figure"><div class="case-screen"><a href="gallery/proof/prepsetu.webp" aria-label="Open full-size PrepSetu screenshot"><img width="896" height="578" src="gallery/proof/prepsetu.webp" alt="A sample report breaks interview feedback into six dimensions. The scores are illustrative."></a></div><figcaption>A sample report breaks interview feedback into six dimensions. The scores are illustrative.</figcaption></figure>
  <nav class="case-nav" aria-label="In this case study"><a href="#prepsetu-role">Project scope</a><a href="#prepsetu-workflow">Engineering decisions</a><a href="#prepsetu-evaluation">What broke</a><a href="#prepsetu-checks">Verification</a></nav>
  <section id="prepsetu-role" class="case-row">
   <div><p class="eyebrow">PROJECT SCOPE</p><h2>What this covers</h2></div>
@@ -41,8 +46,9 @@
  </section>
  <section id="prepsetu-checks" class="case-row">
   <div><p class="eyebrow">VERIFICATION</p><h2>What I’d check next</h2></div>
-  <div><p>The repo’s score tests cover malformed values, rounding, and the 0–5 bounds. Those checks protect the interface; they don’t establish that the grading is fair or accurate.</p><p>My next change would be to mark the score unavailable when the evaluator fails, then compare live model scores against a small set of answers rated by a person. That work isn’t shipped or measured here.</p><p class="case-source"><a href="https://github.com/anant-x/placement-prep-ai/blob/main/tests/interviewScore.test.ts">Score tests</a> <a href="portfolio.html#work">Back to all projects</a></p></div>
+  <div><p>The repo’s score tests cover malformed values, rounding, and the 0–5 bounds. They catch formatting errors. To evaluate fairness or accuracy, I’d need examples graded by people.</p><p>My next change would be to mark the score unavailable when the evaluator fails, then compare live model scores against a small set of answers rated by a person. That work isn’t shipped or measured here.</p><p class="case-source"><a href="https://github.com/anant-x/placement-prep-ai/blob/main/tests/interviewScore.test.ts">Score tests</a> <a href="portfolio.html#work">Back to all projects</a></p></div>
  </section>
+
 </main>
-<footer class="case-footer"><div class="frame footline"><span>ANANT ARORA · SELECTED WORK</span><a href="./">Gallery front page</a></div></footer>
+<footer class="case-footer"><div class="frame footline"><a href="./#work">All projects</a><a href="resume.pdf">Résumé</a><a href="mailto:anantarora1003@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a></div></footer>
 </body></html>

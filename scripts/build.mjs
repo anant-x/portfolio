@@ -1,6 +1,6 @@
 import { readdir, readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import { join, extname } from 'node:path';
-const types = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.webp':'image/webp','.pdf':'application/pdf','.png':'image/png','.webm':'video/webm','.mp4':'video/mp4' };
+const types = { '.vtt':'text/vtt; charset=utf-8', '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.webp':'image/webp','.pdf':'application/pdf','.png':'image/png','.webm':'video/webm','.mp4':'video/mp4' };
 const assets={};
 async function scan(dir,root) {
   for(const item of await readdir(dir,{withFileTypes:true})){

@@ -80,7 +80,7 @@
     const share=document.createElement('button');
     share.textContent='Copy project link';
     share.onclick=async()=>{
-      const url=new URL('#'+panel.id,location.href).href;
+      const url=panel.querySelector('a.primary').href;
       try{
         await navigator.clipboard.writeText(url);
         share.textContent='Link copied';

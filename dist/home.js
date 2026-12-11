@@ -16,6 +16,7 @@ function showProject(index) {
 }
 function syncProject() {
   const index = panels.findIndex(panel => '#' + panel.id === location.hash);
+  if(location.hash==='#work' || !location.hash) showProject(0);
   if (index >= 0) {
     showProject(index);
     document.querySelector('#work').scrollIntoView();
@@ -23,7 +24,8 @@ function syncProject() {
 }
 choices.forEach((choice,i) => choice.addEventListener('click', () => {
   showProject(i);
-  history.replaceState(null,'','#'+panels[i].id);
+  const hash='#'+panels[i].id;
+  if(location.hash!==hash) history.pushState(null,'',hash);
 }));
 tabs.hidden = false;
 showProject(0);

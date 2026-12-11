@@ -7,14 +7,14 @@ I study computing at The Hong Kong Polytechnic University and build web apps, br
 | Project | What to explore |
 | --- | --- |
 | [PrepSetu](https://anant-arora-field-notes.aloftscout35.chatgpt.site/prepsetu.html) | How an offline scoring fallback ranked a wrong answer higher than a correct one |
-| [Sports Arena](https://anant-arora-field-notes.aloftscout35.chatgpt.site/#sports) | Registration, fixtures, and scorecards for tournament organizers and players |
-| [VaultView](https://anant-arora-field-notes.aloftscout35.chatgpt.site/#vaultview) | A read-only Chrome dashboard and a privacy walkthrough using fictional data |
+| [Sports Arena](https://anant-arora-field-notes.aloftscout35.chatgpt.site/sports-arena.html) | Registration, fixtures, and scorecards for tournament organizers and players |
+| [VaultView](https://anant-arora-field-notes.aloftscout35.chatgpt.site/vaultview.html) | A read-only Chrome dashboard and a privacy walkthrough using fictional data |
 
 ## Exploring the site
 
-The gold sculpture changes from a knot to a five-lobed loop, an infinity symbol, and a heart as you scroll. Drag it or focus it and use the arrow keys. Home resets the rotation. Reduced motion keeps the sculpture in the opening section. A static image covers devices without WebGL.
+The gold sculpture changes from a knot to a five-lobed loop, an infinity symbol, and a heart as you scroll. Drag it or focus it and use the arrow keys. Home resets the rotation. Reduced motion, data saving, slow network hints and limited hardware keep the still artwork in place. Supported devices load Three.js after the initial page load.
 
-Press `/` or choose **Ask AI** to open the guide. It uses Gemini for eligible signed-in visitors or an available Chrome model. When neither is available, local search shows labeled excerpts with links to the source material. Search queries stay in the browser. Escape closes the guide and enlarged project previews.
+Press `/` or choose **Ask AI** to open the guide. Custom questions use hosted Gemini without a login. The three prepared answers link directly to evidence and do not use quota. If the hosted service is disabled, an available Chrome model can answer locally. When neither is available, local search shows labeled excerpts with links to the source material. Search queries stay in the browser. Escape closes the guide and enlarged project previews.
 
 ## Local preview
 
@@ -42,15 +42,16 @@ The hosted guide uses the Worker in `worker/index.mjs`. Use Node.js 24 to run `n
 
 To configure a deployment:
 1. In the ChatGPT Site's settings, add **GEMINI_API_KEY** as a secret. Do not paste it into chat or commit it to a repository.
-2. Set **GEMINI_MODEL** to a model that your Google AI Studio project's quota and pricing allow. The app deliberately has no automatic model choice or fallback. Google lists `gemini-3.5-flash-lite` as the successor to `gemini-2.5-flash`; verify its tier for your project first. Optional: set **GEMINI_DAILY_LIMIT** (defaults to 100, max 1000). The Worker also caps each signed-in visitor at 12 requests per UTC day.
-3. Publish the Worker with its **PORTFOLIO_AI_DB** D1 binding and quota migration. Verify the owner can get a real answer and that incorrect model and quota responses do not leak details. The live portfolio is public. Keep deployment secrets in the hosting settings.
+2. Set **GEMINI_MODEL** to a model that your Google AI Studio project's quota and pricing allow. The app deliberately has no automatic model choice or fallback. Google lists `gemini-3.5-flash-lite` as the successor to `gemini-2.5-flash`; verify its tier for your project first. Optional: set **GEMINI_DAILY_LIMIT** (defaults to 100, max 1000). The Worker also caps each anonymous browser ID at 12 requests per UTC day.
+3. Publish the Worker with its **PORTFOLIO_AI_DB** D1 binding and quota migration. Verify a signed-out visitor can get a sourced answer and that incorrect model and quota responses do not leak details. The live portfolio is public. Keep deployment secrets in the hosting settings.
 
-The site is readable without signing in. Hosted Gemini requires visitors to sign in with ChatGPT. The browser's on-device AI option still works where supported. Gemini receives the question, portfolio facts, and up to two recent successful exchanges. The API key stays on the server. No prompt or transcript is written to the site's quota database.
+The site is readable without signing in. Hosted Gemini accepts anonymous same-origin requests. A rotating browser ID helps distribute quota and an atomic site-wide cap bounds total requests. The browser's on-device AI option still works where supported. Gemini receives the question, portfolio facts, and up to two recent successful exchanges. The API key stays on the server. No prompt or transcript is written to the site's quota database.
 
 For a local build the repository carries a hosting template only. At publish time, use the existing Site's own project ID in `.openai/hosting.json` and preserve the D1 binding. Do not commit the Site configuration or the generated worker output to the portfolio repo.
 
 ## Portfolio content
 
+- `dist/sports-arena.html` and `dist/vaultview.html` document the tournament and extension projects. Each case study has a canonical URL and its own 1200 × 630 sharing image.
 - `dist/prepsetu.html`: the PrepSetu case study, including the offline scoring fallback reproduction. The synthetic exercise is not a model accuracy benchmark.
 - `dist/resume.pdf`: one-page résumé. Regenerate it with `python resume/build.py` from this directory (ReportLab required).
 - The hosted guide keeps only two recent successful pairs in the current tab's memory for follow-ups. The site's quota database does not retain transcripts.

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0c0b">
+<title>VaultView case study · Anant Arora</title>
+<meta name="description" content="How a read-only Chrome extension brings manual balances and public Ethereum addresses into one view.">
+<link rel="canonical" href="https://anant-arora-field-notes.aloftscout35.chatgpt.site/vaultview.html">
+<meta property="og:type" content="article"><meta property="og:title" content="VaultView · Anant Arora">
+<meta property="og:url" content="https://anant-arora-field-notes.aloftscout35.chatgpt.site/vaultview.html"><meta property="og:description" content="How a read-only Chrome extension brings manual balances and public Ethereum addresses into one view.">
+<meta property="og:image" content="https://anant-arora-field-notes.aloftscout35.chatgpt.site/gallery/proof/vaultview-share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VaultView project screen and case study title"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="rooms.css">
+</head><body class="case-page case-vaultview">
+<a class="skip" href="#case-main">Skip to case study</a>
+<header class="mast frame"><a class="brand" href="./">Anant Arora</a>
+<nav aria-label="Main"><a href="./#work">Work</a><a href="resume.pdf">Résumé</a><a href="mailto:anantarora1003@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a></nav></header>
+<main id="case-main" class="frame case-study">
+<div class="case-head"><p class="eyebrow">Chrome extension · JavaScript</p><h1>VaultView</h1>
+  <p class="case-intro">I wanted a single view of balances without asking for a wallet connection. VaultView combines manual entries, approved sites and public Ethereum addresses in a Chrome popup.</p>
+  <div class="case-links"><a href="https://github.com/anant-x/vaultview#install-from-github">Installation guide</a><a href="https://github.com/anant-x/vaultview">View code</a></div></div>
+  <figure class="case-figure"><div class="case-screen"><video controls muted playsinline preload="none" poster="gallery/proof/vaultview.webp" aria-label="VaultView walkthrough with fictional balances" width="960" height="700">
+<source src="gallery/proof/vaultview.mp4" type="video/mp4"><source src="gallery/proof/vaultview.webm" type="video/webm"><track default kind="captions" src="gallery/proof/vaultview.vtt" srclang="en" label="English"></video></div><figcaption>In six seconds, the demo moves from manual entries to daily history, then hides fictional amounts with Privacy Blur.</figcaption></figure>
+  <section class="case-row"><div><p class="eyebrow">Data sources</p><h2>Start with one balance.</h2></div><div><p>A manual entry needs a name, amount and currency. Liabilities count against the total. For a public Ethereum address, the extension reads balances without a seed phrase or a transaction signature.</p><p>Approved websites are a separate source. The user chooses which site to include and can review or revoke approvals in settings.</p></div></section>
+  <section class="case-row"><div><p class="eyebrow">Privacy</p><h2>What the blur hides</h2></div><div><p>Privacy Blur masks amounts on screen. The popup PIN limits access to the interface, but neither feature encrypts stored balance history.</p><p>Market and Ethereum data providers can see the tickers or public addresses queried. The <a href="https://github.com/anant-x/vaultview#privacy-and-troubleshooting">privacy notes</a> describe these boundaries.</p></div></section>
+  <section class="case-row"><div><p class="eyebrow">Walkthrough</p><h2>Try it offline.</h2></div><div><p>After installing the extension, enter a fictional asset and a smaller liability. Check the net balance, open history and switch on Privacy Blur. No financial account is needed for that exercise.</p></div></section>
+</main>
+<footer class="case-footer"><div class="frame footline"><a href="./#work">All projects</a><a href="resume.pdf">Résumé</a><a href="mailto:anantarora1003@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a></div></footer>
+</body></html>

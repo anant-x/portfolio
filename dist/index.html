@@ -20,14 +20,14 @@
 <link rel="stylesheet" href="gallery/vendor/lenis.css">
 <link rel="stylesheet" href="motion.css">
 <script defer src="gallery/vendor/lenis.min.js"></script>
-<script defer src="gallery/vendor/three.min.js"></script>
-<script defer src="sculpture.js?v=4"></script>
+<script defer src="scene-loader.js"></script>
 <script defer src="motion.js?v=3"></script>
 <link rel="stylesheet" href="portfolio-assistant.css">
 <link rel="stylesheet" href="journey.css?v=3">
 <script defer src="home.js"></script>
-<script defer src="portfolio-assistant.js?v=3"></script>
+<script defer src="portfolio-assistant.js?v=4"></script>
 <script defer src="journey.js?v=2"></script>
+<link rel="stylesheet" href="rooms.css">
 </head>
 <body>
 <a href="#work" class="skip">Skip to work</a>
@@ -68,7 +68,7 @@
   <a class="device-stage" href="https://placement-prep-ai-one.vercel.app/sample-report" aria-label="Open the illustrative PrepSetu sample report">
    <img src="gallery/proof/prepsetu.webp" width="896" height="578" alt="PrepSetu sample interview report with a 72 out of 100 readiness score and six rubric dimensions" loading="lazy" decoding="async">
   </a>
-  <figcaption><span>Feedback report</span><span>Illustrative sample, not a user result</span></figcaption>
+  <figcaption><span>Interview report</span><span>Six feedback dimensions · Sample data</span></figcaption>
  </figure>
 </section>
 <section id="sports" class="room project-room sports-room" aria-labelledby="sports-title">
@@ -77,13 +77,13 @@
   <h2 id="sports-title"><span class="title-line"><span>Sports</span></span> <span class="title-line"><em>Arena.</em></span></h2>
   <p class="room-copy">Players can register, find their next fixture, and check results in one app. Organizers use the same system to manage entries and scorecards.</p>
   <div class="proof-note"><strong>7 tournaments across 4 sports</strong><p>The public catalog lists cricket, badminton, tennis, and football. Event cards show dates and registration status.</p></div>
-  <div class="room-links"><a class="primary" data-preview="gallery/proof/sports.webp" href="https://cricket-tournament-snowy.vercel.app/tournaments/">Open the demo</a><a href="https://github.com/anant-x/sports-arena-tournaments">Code</a></div>
+  <div class="room-links"><a class="primary" href="sports-arena.html">Read the case study</a><a data-preview="gallery/proof/sports.webp" href="https://cricket-tournament-snowy.vercel.app/tournaments/">Live demo</a><a href="https://github.com/anant-x/sports-arena-tournaments">Code</a></div>
  </div>
  <figure class="project-visual">
   <a class="device-stage" href="https://cricket-tournament-snowy.vercel.app/tournaments/" aria-label="Open the Sports Arena demo">
    <img src="gallery/proof/sports.webp" width="1158" height="760" alt="Sports Arena’s public tournament catalog showing cricket and badminton event cards with registration status." loading="lazy" decoding="async">
   </a>
-  <figcaption><span>Fixtures & events</span><span>Public tournament catalog</span></figcaption>
+  <figcaption><span>Tournament catalog</span><span>Dates and registration status</span></figcaption>
  </figure>
 </section>
 <section id="vaultview" class="room project-room vault-room" aria-labelledby="vault-title">
@@ -92,17 +92,18 @@
   <h2 id="vault-title"><span class="title-line"><span>VaultView</span></span></h2>
   <p class="room-copy">A dashboard for manual balances and public Ethereum addresses. You can inspect an address without connecting your wallet.</p>
   <div class="proof-note"><strong>No transaction signing</strong><p>Tracking stays read-only. See the real popup hide example balances with Privacy Blur.</p></div>
-  <div class="room-links"><a class="primary" data-preview="gallery/proof/vaultview.webp" href="https://github.com/anant-x/vaultview#install-from-github">Install from GitHub</a><a href="https://github.com/anant-x/vaultview">Code</a></div>
+  <div class="room-links"><a class="primary" href="vaultview.html">Read the case study</a><a data-preview="gallery/proof/vaultview.webp" href="https://github.com/anant-x/vaultview#install-from-github">Install</a><a href="https://github.com/anant-x/vaultview">Code</a></div>
  </div>
  <figure class="project-visual">
   <div class="device-stage extension-stage">
-   <video controls muted loop playsinline preload="none" poster="gallery/proof/vaultview.webp" aria-label="VaultView walkthrough using sample data">
+   <video controls muted playsinline preload="none" poster="gallery/proof/vaultview.webp" aria-label="VaultView walkthrough using sample data">
     <source src="gallery/proof/vaultview.mp4" type="video/mp4">
     <source src="gallery/proof/vaultview.webm" type="video/webm">
+    <track default kind="captions" src="gallery/proof/vaultview.vtt" srclang="en" label="English">
     <img src="gallery/proof/vaultview.webp" alt="VaultView’s actual extension popup showing fictional manual balances">
    </video>
   </div>
-  <figcaption><span>Privacy Blur</span><span>Offline demo · Fictional balances</span></figcaption>
+  <figcaption><span>Privacy Blur</span><span>Balances, history and masking · 6 seconds</span></figcaption>
  </figure>
 </section>
 </section>
@@ -115,7 +116,13 @@
  <details><summary>More projects and tools</summary>
  <p id="solverplug"><a class="line" href="https://github.com/anant-x/solverplug">SolverPlug</a> calculates economics tables locally and flags ambiguous answers for review.</p>
  <p><a class="line" href="https://github.com/anant-x/youtube-shorts-automation">Shorts Automation</a> uses Python and GitHub Actions to assemble and upload vertical videos.</p>
- <p>My toolkit includes TypeScript, Python, React, Next.js, SQL, PostgreSQL, and Chrome extensions.</p></details></div>
+ <p>My toolkit includes TypeScript, Python, React, Next.js, SQL, PostgreSQL, and Chrome extensions.</p></details>
+ <div class="build-notes" id="build-notes">
+  <h3>Build Notes</h3>
+  <details><summary>When a longer answer won</summary><p>PrepSetu uses AI to review interview answers. I ran the offline fallback on two answers to the same linked-list question. The correct answer scored 2/5 and the longer, incorrect one scored 3/5. The fallback counted words. I documented both inputs and proposed showing “score unavailable” when evaluation fails. That change is still pending.</p><a href="prepsetu.html#prepsetu-evaluation">See the two answers</a></details>
+  <details><summary>Keeping the sculpture clear of the work</summary><p>In the first AI-assisted layout, the moving sculpture crossed the project screenshot. Checking intermediate scroll positions in Chrome exposed the overlap. The revised path follows the page margin while a report is visible, then crosses on the gold threads. Slower devices get a still image.</p><a href="https://github.com/anant-x/portfolio/blob/main/dist/sculpture.js">Read the rendering code</a></details>
+  <details><summary>Where the guide gets its answers</summary><p>Gemini receives the question, portfolio facts and up to two recent exchanges. The browser builds evidence links from known source IDs. A test supplies an invented ID alongside a valid one and checks that only the real link survives. Questions without supporting evidence get a “Not documented” response.</p><a href="https://github.com/anant-x/portfolio/blob/main/test/worker.test.mjs">Read the guide tests</a></details>
+ </div></div>
 </section>
 <section id="contact" class="block">
  <div class="shape-stop" aria-hidden="true"></div>
@@ -125,7 +132,7 @@
  <div class="actions"><a class="line" href="mailto:anantarora1003@gmail.com">anantarora1003@gmail.com</a><button id="copy" hidden aria-live="polite">Copy email</button></div>
 </section>
 </main>
-<footer><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="portfolio.html#ask-anant" data-guide>AI guide</a><a href="portfolio.html">Project index</a><a href="#top">Back to top</a></footer>
+<footer><a href="resume.pdf">Résumé</a><a href="mailto:anantarora1003@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="portfolio.html#ask-anant" data-guide>AI guide</a><a href="portfolio.html">Project index</a><a href="#top">Back to top</a></footer>
 <dialog id="guide" aria-labelledby="guide-title" data-lenis-prevent>
  <div class="dialog-top"><h2 id="guide-title">Ask about <em>my work.</em></h2><button class="close" aria-label="Close guide">×</button></div>
  <section id="ask-anant" class="portfolio-ai">  <div class="portfolio-ai-console">
@@ -135,10 +142,10 @@
       <button id="ai-enable" type="button" class="portfolio-ai-control" hidden>Enable on-device AI</button>
       <p class="portfolio-ai-privacy">On supported desktop Chrome, answers are generated on your device. Chrome may need to download its model first. This chat can be wrong; check the linked sources.</p>
       <div id="ai-transcript" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" tabindex="0" hidden></div>
-      <div id="ai-suggestions" class="portfolio-ai-suggestions" hidden>
-        <button type="button">How does PrepSetu score answers?</button>
-        <button type="button">What can VaultView access?</button>
-        <button type="button">What changed in Operator 9.0.1?</button>
+      <div id="ai-suggestions" class="portfolio-ai-suggestions">
+        <button type="button">What roles is Anant looking for?</button>
+        <button type="button">What went wrong with PrepSetu’s scoring?</button>
+        <button type="button">How does VaultView protect balances?</button>
       </div>
       <form id="ai-form" class="portfolio-ai-form" hidden>
         <label for="ai-question">Your question</label>

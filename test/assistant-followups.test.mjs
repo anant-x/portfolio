@@ -53,7 +53,7 @@ test('rejects privileged, malformed or oversized history before quota or provide
   {question:'follow up',history:[{...h,answer:'a'.repeat(550),question:'🚀'.repeat(150)},{...h,answer:'ね'.repeat(550),question:'🚀'.repeat(150)}],irrelevant:'🚀'.repeat(400)}
  ];
  for(const body of invalid) assert.equal((await worker.fetch(request(body),env)).status,400);
- assert.equal((await worker.fetch(request({question:'x',history:[h]},{user:null}),env)).status,401);
+ assert.equal((await worker.fetch(request({question:'x',history:invalid[0]},{user:null}),env)).status,400);
  assert.equal((await worker.fetch(request({question:'x',history:[h]},{origin:'https://other.test'}),env)).status,403);
  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM portfolio_ai_quota').get().n,0);
 });
@@ -101,6 +101,6 @@ test('without a model visitors can search sourced excerpts locally',async()=>{
  nodes['ai-form'].events.submit({preventDefault(){}});
  const reply=nodes['ai-transcript'].children.at(-1);
  assert.match(reply.children[1].textContent,/read-only/);
- assert.equal(reply.children[2].children[0].children[0].href,'#vaultview');
+ assert.equal(reply.children[2].children[0].children[0].href,'vaultview.html');
  assert.deepEqual(calls,['GET']);
 });

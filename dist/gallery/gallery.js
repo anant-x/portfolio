@@ -43,7 +43,7 @@
   if(!canvas)return;
 
   const connection=navigator.connection;
-  const canAnimate=()=>!reduced.matches&&!connection?.saveData;
+  const canAnimate=()=>!reduced.matches&&!connection?.saveData&&!(navigator.deviceMemory<=4 || navigator.hardwareConcurrency<=4 || ["slow-2g","2g","3g"].includes(connection?.effectiveType));
   const constrained=()=>narrow.matches||navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4;
   let bootScheduled=false,booting=false,sceneControls=null,failed=false;
   function fallback(){document.documentElement.classList.remove('gallery-ready');}
