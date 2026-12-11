@@ -3,7 +3,11 @@
   const host = document.querySelector('.art');
   const canvas = host.querySelector('canvas');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!window.THREE || navigator.connection?.saveData) return;
+  if (!window.THREE) return;
+  const requested=new URLSearchParams(location.search).get('view')==='3d';
+  const preferStill=()=>reduced.matches && !requested;
+  const lightweight=navigator.hardwareConcurrency<=4 || navigator.deviceMemory<=4;
+
   const T = window.THREE;
   let renderer;
   try {
@@ -20,7 +24,7 @@
     t=>[2.8*sin(t)**3,2.28*cos(t)-.88*cos(2*t)-.35*cos(3*t)-.17*cos(4*t)+.38,.65*sin(2*t)]
   ];
   const radii=[.71,.47,.59,.49];
-  const steps=260, sides=56;
+  const steps=lightweight?180:260, sides=lightweight?32:56;
   const surfaces=shapes.map((shape,index)=>{
     const points=Array.from({length:160},(_,i)=>new T.Vector3(...shape(i*2*PI/160)));
     const curve=new T.CatmullRomCurve3(points,true);
@@ -192,7 +196,7 @@
     scroll=i+t;
   }
   function mount(){
-    if(reduced.matches || lost){
+    if(preferStill() || lost){
       if(canvas.parentNode!==host) host.append(canvas);
       canvas.removeAttribute('style');
       canvas.classList.remove('traveler');
@@ -209,7 +213,7 @@
   let visible=false,frame=0,last=0,phase=0,lost=false;
   const clamp = v => Math.max(-1,Math.min(1,v));
   function resize() {
-    const size = Math.min(1400,Math.round(host.clientWidth*Math.min(2,devicePixelRatio)));
+    const size = Math.min(1400,Math.round(host.clientWidth*Math.min(lightweight?1:2,devicePixelRatio)));
     gold.uniforms.grooves.value = host.clientWidth < 380 ? 44 : 84;
     if(size) renderer.setSize(size,size,false);
     if(canvas.classList.contains('traveler')) canvas.style.width=canvas.style.height=host.clientWidth+'px';
@@ -217,15 +221,15 @@
     request();
   }
   function request() {
-    if (!frame && (visible || !reduced.matches) && !document.hidden && !lost) frame=requestAnimationFrame(draw);
+    if (!frame && (visible || !preferStill()) && !document.hidden && !lost) frame=requestAnimationFrame(draw);
   }
   function draw(now) {
     frame=0;
-    if((!visible && reduced.matches) || document.hidden || lost) return;
-    if(!reduced.matches) travel();
+    if((!visible && preferStill()) || document.hidden || lost) return;
+    if(!preferStill()) travel();
     const dt=Math.min(.05,(now-last)/1000);
     last=now;
-    const auto=!reduced.matches && !paused;
+    const auto=!preferStill() && !paused;
     if(auto && !drag) phase+=dt*.55;
     const ease=auto?1-Math.exp(-dt*(drag?18:6)):1;
     const targetX=pitch+.14+(auto?y*.42+.09*Math.sin(phase)+Math.sin(scroll*PI)*.42:0);

@@ -12,7 +12,7 @@ I study computing at The Hong Kong Polytechnic University and build web apps, br
 
 ## Exploring the site
 
-The gold sculpture changes from a knot to a five-lobed loop, an infinity symbol, and a heart as you scroll. Drag it or focus it and use the arrow keys. Home resets the rotation. Reduced motion, data saving, slow network hints and limited hardware keep the still artwork in place. Supported devices load Three.js after the initial page load.
+The gold sculpture changes from a knot to a five-lobed loop, an infinity symbol, and a heart as you scroll. Drag it or focus it and use the arrow keys. Home resets the rotation. Low-memory and low-core-count devices use lighter geometry and resolution. Reduced motion or data saving starts with still artwork and an explicit 3D control. Supported devices load Three.js after the initial page load.
 
 Press `/` or choose **Ask AI** to open the guide. Custom questions use hosted Gemini without a login. The three prepared answers link directly to evidence and do not use quota. If the hosted service is disabled, an available Chrome model can answer locally. When neither is available, local search shows labeled excerpts with links to the source material. Search queries stay in the browser. Escape closes the guide and enlarged project previews.
 

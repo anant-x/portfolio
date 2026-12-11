@@ -64,3 +64,5 @@ a:focus-visible{outline:2px solid #f0c98b;outline-offset:5px}
  .mobile-work nav a{min-height:41px;padding:.6rem;font-size:.9rem;border-bottom:1px solid #e8d5af24}
  .mobile-work nav a:last-child{border:0}
 }
+
+[data-enable-scene][hidden]{display:none!important}

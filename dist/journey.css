@@ -17,11 +17,9 @@ canvas.traveler:active{cursor:grabbing}
 #work{padding-top:4vw}
 #work .tabs{margin-top:22px}
 #contact .finale{opacity:.5}
-@media(prefers-reduced-motion:no-preference){
-  body:has(.traveler) .shape-stop{aspect-ratio:1;width:min(21vw,320px);flex:none}
+body:has(.traveler) .shape-stop{aspect-ratio:1;width:min(21vw,320px);flex:none}
   body:has(.traveler) #about .shape-stop{width:min(32vw,460px);margin-top:26px}
   body:has(.traveler) #contact .shape-stop{width:min(31vw,450px);position:absolute;right:1%;top:50%;transform:translateY(-50%)}
-}
 .tools{margin-top:16px;gap:20px;flex-wrap:wrap}
 .tools button{color:var(--gold);font-size:.875rem;padding:6px 0}
 .tools button:hover,.tools button:focus-visible{text-decoration:underline}

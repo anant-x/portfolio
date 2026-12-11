@@ -1,9 +1,9 @@
 (() => {
   const connection=navigator.connection;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const constrained=connection?.saveData || /(^|-)2g$|^3g$/.test(connection?.effectiveType)
-    || navigator.deviceMemory<=4 || navigator.hardwareConcurrency<=4;
-  if(constrained) return;
+  const requested=new URLSearchParams(location.search).get('view')==='3d';
+  const enable=document.querySelector('[data-enable-scene]');
+  const preferStill=()=>!requested && (motion.matches || connection?.saveData);
   const load=src=>new Promise((resolve,reject)=>{
     const script=document.createElement('script');
     script.onload=resolve;
@@ -13,7 +13,8 @@
   });
   let started=false;
   async function start(){
-    if(started || document.hidden || motion.matches) return;
+    enable.hidden=!preferStill();
+    if(started || document.hidden || preferStill()) return;
     started=true;
     try{
       await load('gallery/vendor/three.min.js');
@@ -24,7 +25,8 @@
     if('requestIdleCallback' in window) requestIdleCallback(start,{timeout:1200});
     else setTimeout(start,180);
   }
-  window.addEventListener('load',schedule,{once:true});
+  if(document.readyState==='complete') schedule();
+  else window.addEventListener('load',schedule,{once:true});
   document.addEventListener('visibilitychange',schedule);
   motion.addEventListener('change',schedule);
 })();

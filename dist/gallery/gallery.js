@@ -43,7 +43,9 @@
   if(!canvas)return;
 
   const connection=navigator.connection;
-  const canAnimate=()=>!reduced.matches&&!connection?.saveData&&!(navigator.deviceMemory<=4 || navigator.hardwareConcurrency<=4 || ["slow-2g","2g","3g"].includes(connection?.effectiveType));
+  const requested=new URLSearchParams(location.search).get('view')==='3d';
+  const canAnimate=()=>requested || (!reduced.matches && !connection?.saveData);
+  const enable=document.querySelector('[data-enable-scene]');
   const constrained=()=>narrow.matches||navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4;
   let bootScheduled=false,booting=false,sceneControls=null,failed=false;
   function fallback(){document.documentElement.classList.remove('gallery-ready');}
@@ -299,6 +301,7 @@
   }
 
   function scheduleBoot(){
+    enable.hidden=canAnimate();
     if(bootScheduled||booting||sceneControls||failed||document.hidden||!canAnimate())return;
     bootScheduled=true;
     const boot=async()=>{
@@ -323,6 +326,7 @@
   }
 
   function updatePreference(){
+    enable.hidden=canAnimate();
     if(!canAnimate()){sceneControls?.hide();return;}
     if(sceneControls)sceneControls.resume();
     else scheduleBoot();

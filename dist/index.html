@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="gallery/vendor/lenis.css">
 <link rel="stylesheet" href="motion.css">
 <script defer src="gallery/vendor/lenis.min.js"></script>
-<script defer src="scene-loader.js"></script>
+<script defer src="scene-loader.js?v=2"></script>
 <script defer src="motion.js?v=3"></script>
 <link rel="stylesheet" href="portfolio-assistant.css">
 <link rel="stylesheet" href="journey.css?v=3">
@@ -48,7 +48,7 @@
   <p class="label status">Open to internships</p>
   <h1 id="name">Anant<br> <em>Arora.</em></h1>
   <p class="lead">I study computing at Hong Kong PolyU and build browser tools, web apps, and AI products.</p>
-  <div class="actions"><a class="button" href="#work">View my work</a><a class="line" href="#contact">Get in touch</a></div>
+  <div class="actions"><a class="button" href="#work">View my work</a><a class="line" href="gallery.html">Enter 3D gallery</a><a class="line" data-enable-scene href="?view=3d" hidden>Enable 3D sculpture</a></div>
  </div>
  <div class="rail"><a class="label" href="#work"><i></i>Scroll to explore</a><button class="pause" hidden aria-label="Pause sculpture motion"><span aria-hidden="true"></span></button><span class="label"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="4" ry="8.5"/><path d="M1 10h18"/></svg> Hong Kong <time></time></span></div>
 </section>
@@ -120,7 +120,7 @@
  <div class="build-notes" id="build-notes">
   <h3>Build Notes</h3>
   <details><summary>When a longer answer won</summary><p>PrepSetu uses AI to review interview answers. I ran the offline fallback on two answers to the same linked-list question. The correct answer scored 2/5 and the longer, incorrect one scored 3/5. The fallback counted words. I documented both inputs and proposed showing “score unavailable” when evaluation fails. That change is still pending.</p><a href="prepsetu.html#prepsetu-evaluation">See the two answers</a></details>
-  <details><summary>Keeping the sculpture clear of the work</summary><p>In the first AI-assisted layout, the moving sculpture crossed the project screenshot. Checking intermediate scroll positions in Chrome exposed the overlap. The revised path follows the page margin while a report is visible, then crosses on the gold threads. Slower devices get a still image.</p><a href="https://github.com/anant-x/portfolio/blob/main/dist/sculpture.js">Read the rendering code</a></details>
+  <details><summary>Keeping the sculpture clear of the work</summary><p>In the first AI-assisted layout, the moving sculpture crossed the project screenshot. Checking intermediate scroll positions in Chrome exposed the overlap. The revised path follows the page margin while a report is visible, then crosses on the gold threads. Lower-powered devices render the same sculpture at a lighter resolution.</p><a href="https://github.com/anant-x/portfolio/blob/main/dist/sculpture.js">Read the rendering code</a></details>
   <details><summary>Where the guide gets its answers</summary><p>Gemini receives the question, portfolio facts and up to two recent exchanges. The browser builds evidence links from known source IDs. A test supplies an invented ID alongside a valid one and checks that only the real link survives. Questions without supporting evidence get a “Not documented” response.</p><a href="https://github.com/anant-x/portfolio/blob/main/test/worker.test.mjs">Read the guide tests</a></details>
  </div></div>
 </section>
