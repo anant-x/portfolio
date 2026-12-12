@@ -24,12 +24,13 @@
 <script defer src="motion.js?v=3"></script>
 <link rel="stylesheet" href="portfolio-assistant.css">
 <link rel="stylesheet" href="journey.css?v=3">
-<script defer src="home.js"></script>
+<script defer src="home.js?v=2"></script>
 <script defer src="portfolio-assistant.js?v=4"></script>
 <script defer src="journey.js?v=2"></script>
+<script defer src="loupe.js"></script>
 <link rel="stylesheet" href="rooms.css">
 <link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="luxe.css">
+<link rel="stylesheet" href="luxe.css?v=3">
 </head>
 <body>
 <a href="#work" class="skip">Skip to work</a>
@@ -56,18 +57,19 @@
 </section>
 <section id="work" class="block">
  <div class="heading"><div><h2>Selected <em>work</em></h2><a class="line" href="gallery.html">Explore the 3D gallery</a></div><div class="shape-stop" aria-hidden="true"></div></div>
- <div class="tabs" hidden aria-label="Choose a project"><button aria-pressed="true" aria-controls="prepsetu">PrepSetu</button><button aria-pressed="false" aria-controls="sports">Sports Arena</button><button aria-pressed="false" aria-controls="vaultview">VaultView</button></div>
+ <nav class="tabs room-index" aria-label="Projects"><a href="#prepsetu"><b>01</b>PrepSetu</a><a href="#sports"><b>02</b>Sports Arena</a><a href="#vaultview"><b>03</b>VaultView</a><span class="loupe-hint" hidden>Hover a screenshot to inspect it with the loupe</span></nav>
 <section id="prepsetu" class="room project-room prep-room" aria-labelledby="prep-title">
  <div class="room-inner">
   <p class="kicker">Applied AI · Next.js · PostgreSQL</p>
   <h2 id="prep-title"><span class="title-line"><span>PrepSetu</span></span></h2>
   <p class="room-copy">I built an interview practice app for engineering students. Each session draws from a curated question bank and uses the same scoring rubric.</p>
   <div class="proof-note"><strong>When a wrong answer scored higher</strong><p>I traced a scoring problem to the offline fallback and documented how to reproduce it.</p></div>
+  <dl class="spec"><div><dt>Rubric dimensions</dt><dd>6</dd></div><div><dt>Scoring scale</dt><dd>0–5</dd></div><div><dt>Fallback score, right vs wrong answer</dt><dd>2<small> vs </small>3</dd></div></dl>
 
   <div class="room-links"><a class="primary" href="prepsetu.html">Read the case study</a><a data-preview="gallery/proof/prepsetu.webp" href="https://placement-prep-ai-one.vercel.app/sample-report">Sample report</a><a href="https://github.com/anant-x/placement-prep-ai">Code</a></div>
  </div>
  <figure class="project-visual">
-  <a class="device-stage" href="https://placement-prep-ai-one.vercel.app/sample-report" aria-label="Open the illustrative PrepSetu sample report">
+  <a class="device-stage" data-loupe="prepsetu" href="https://placement-prep-ai-one.vercel.app/sample-report" aria-label="Open the illustrative PrepSetu sample report">
    <img src="gallery/proof/prepsetu.webp" width="896" height="578" alt="PrepSetu sample interview report with a 72 out of 100 readiness score and six rubric dimensions" loading="lazy" decoding="async">
   </a>
   <figcaption><span>Interview report</span><span>Six feedback dimensions · Sample data</span></figcaption>
@@ -79,10 +81,11 @@
   <h2 id="sports-title"><span class="title-line"><span>Sports</span></span> <span class="title-line"><em>Arena.</em></span></h2>
   <p class="room-copy">Players can register, find their next fixture, and check results in one app. Organizers use the same system to manage entries and scorecards.</p>
   <div class="proof-note"><strong>7 tournaments across 4 sports</strong><p>The public catalog lists cricket, badminton, tennis, and football. Event cards show dates and registration status.</p></div>
+  <dl class="spec"><div><dt>Tournaments listed</dt><dd>7</dd></div><div><dt>Sports</dt><dd>4</dd></div><div><dt>Players at Boundary Battle</dt><dd>40+</dd></div></dl>
   <div class="room-links"><a class="primary" href="sports-arena.html">Read the case study</a><a data-preview="gallery/proof/sports.webp" href="https://cricket-tournament-snowy.vercel.app/tournaments/">Live demo</a><a href="https://github.com/anant-x/sports-arena-tournaments">Code</a></div>
  </div>
  <figure class="project-visual">
-  <a class="device-stage" href="https://cricket-tournament-snowy.vercel.app/tournaments/" aria-label="Open the Sports Arena demo">
+  <a class="device-stage" data-loupe="sports" href="https://cricket-tournament-snowy.vercel.app/tournaments/" aria-label="Open the Sports Arena demo">
    <img src="gallery/proof/sports.webp" width="1158" height="760" alt="Sports Arena’s public tournament catalog showing cricket and badminton event cards with registration status." loading="lazy" decoding="async">
   </a>
   <figcaption><span>Tournament catalog</span><span>Dates and registration status</span></figcaption>
@@ -94,10 +97,11 @@
   <h2 id="vault-title"><span class="title-line"><span>VaultView</span></span></h2>
   <p class="room-copy">A dashboard for manual balances and public Ethereum addresses. You can inspect an address without connecting your wallet.</p>
   <div class="proof-note"><strong>No transaction signing</strong><p>Tracking stays read-only. See the real popup hide example balances with Privacy Blur.</p></div>
+  <dl class="spec"><div><dt>Transaction signatures</dt><dd>0</dd></div><div><dt>Data sources</dt><dd>3</dd></div><div><dt>Walkthrough</dt><dd>6<small>s</small></dd></div></dl>
   <div class="room-links"><a class="primary" href="vaultview.html">Read the case study</a><a data-preview="gallery/proof/vaultview.webp" href="https://github.com/anant-x/vaultview#install-from-github">Install</a><a href="https://github.com/anant-x/vaultview">Code</a></div>
  </div>
  <figure class="project-visual">
-  <div class="device-stage extension-stage">
+  <div class="device-stage extension-stage" data-loupe="vaultview">
    <video controls muted playsinline preload="none" poster="gallery/proof/vaultview.webp" aria-label="VaultView walkthrough using sample data">
     <source src="gallery/proof/vaultview.mp4" type="video/mp4">
     <source src="gallery/proof/vaultview.webm" type="video/webm">
@@ -126,6 +130,16 @@
   <details><summary>Where the guide gets its answers</summary><p>Gemini receives the question, portfolio facts and up to two recent exchanges. The browser builds evidence links from known source IDs. A test supplies an invented ID alongside a valid one and checks that only the real link survives. Questions without supporting evidence get a “Not documented” response.</p><a href="https://github.com/anant-x/portfolio/blob/main/test/worker.test.mjs">Read the guide tests</a></details>
  </div></div>
 </section>
+<section id="timeline" class="block ledger" aria-labelledby="timeline-title">
+ <div class="ledger-head"><h2 id="timeline-title">So <em>far.</em></h2><p>Dates are each project’s first commit on GitHub.</p></div>
+ <ol class="ledger-list">
+  <li><time datetime="2026-05">May 2026</time><div><h3>Shorts Automation</h3><p>A Python and GitHub Actions pipeline that assembles and uploads vertical videos.</p></div><a class="line" href="https://github.com/anant-x/youtube-shorts-automation">Code</a></li>
+  <li><time datetime="2026-06">Jun 2026</time><div><h3>Sports Arena</h3><p>Registration, fixtures and scorecards for tournament players and organizers.</p></div><a class="line" href="sports-arena.html">Case study</a></li>
+  <li><time datetime="2026-07">Jul 2026</time><div><h3>PrepSetu and TPL Fan Prediction</h3><p>Rubric-based interview feedback, and a ball-by-ball prediction game built with Mayank.</p></div><a class="line" href="prepsetu.html">Case study</a></li>
+  <li><time datetime="2026-12">Dec 2026</time><div><h3>VaultView, SolverPlug and this portfolio</h3><p>A read-only balance dashboard, a local economics-table solver, and the site you’re reading.</p></div><a class="line" href="vaultview.html">Case study</a></li>
+  <li class="now"><time>Now</time><div><h3>Operator</h3><p>A Chrome extension that runs tasks in parallel while you keep working in your current tab.</p></div></li>
+ </ol>
+</section>
 <section id="contact" class="block">
  <div class="shape-stop" aria-hidden="true"></div>
  <div class="ribbons finale" aria-hidden="true"></div>
@@ -134,7 +148,7 @@
  <div class="actions"><a class="line" href="mailto:anantarorax@gmail.com">anantarorax@gmail.com</a><button id="copy" hidden aria-live="polite">Copy email</button></div>
 </section>
 </main>
-<footer><a href="resume.pdf">Résumé</a><a href="mailto:anantarorax@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="portfolio.html#ask-anant" data-guide>AI guide</a><a href="portfolio.html">Project index</a><a href="#top">Back to top</a></footer>
+<footer><a href="resume.pdf">Résumé</a><a href="mailto:anantarorax@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="portfolio.html#ask-anant" data-guide>AI guide</a><a href="portfolio.html">Project index</a><a href="#top">Back to top</a><span class="hallmark" role="img" aria-label="Hallmark: made by Anant Arora in Hong Kong, 2026"><svg viewBox="0 0 120 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M2 4h26v15l-13 8-13-8z"/><rect x="33" y="5" width="28" height="20" rx="10"/><path d="M66 5h30v20H66z"/><path d="M101 15l9-10 9 10-9 10z"/></g><g fill="currentColor" font-family="Bodoni Moda,serif" font-size="10" text-anchor="middle"><text x="15" y="17">AA</text><text x="47" y="18.5">HK</text><text x="81" y="18.5">2026</text><text x="110" y="18.5" font-style="italic">a</text></g></svg></span></footer>
 <dialog id="guide" aria-labelledby="guide-title" data-lenis-prevent>
  <div class="dialog-top"><h2 id="guide-title">Ask about <em>my work.</em></h2><button class="close" aria-label="Close guide">×</button></div>
  <section id="ask-anant" class="portfolio-ai">  <div class="portfolio-ai-console">

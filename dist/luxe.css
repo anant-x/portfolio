@@ -42,7 +42,7 @@ html{background:var(--obsidian);overflow-x:clip}
 body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40}
 body:before{background:url(gallery/grain.svg);opacity:.055;mix-blend-mode:overlay}
 body:after{background:radial-gradient(120% 90% at 50% 40%,transparent 55%,#000000a6 100%);z-index:39}
-main{position:relative;isolation:isolate}
+main{position:relative}
 main:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 calc((100% - 100vw)/2);
  background:
   radial-gradient(42vw 34vw at 78% 6%,#a76f3124,transparent 70%),
@@ -77,7 +77,7 @@ main:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 
 .line:hover{background-size:100% 1px}
 
 /* Project rooms: framed like objects in a vitrine */
-.project-room{padding:clamp(20px,2.6vw,44px);border-radius:28px;background:
+#work .project-room{padding:clamp(20px,2.6vw,44px);border-radius:28px;background:
  linear-gradient(160deg,#ffffff08,#ffffff02 40%,transparent),#0c0b0a!important;
  border:1px solid #ffffff12;box-shadow:inset 0 1px 0 #ffffff0d,0 50px 120px -60px #000}
 .project-room .device-stage,.case-screen{
@@ -120,7 +120,7 @@ dialog{background:linear-gradient(170deg,#1b1915,#11100e);border-color:#e7c39233
 html{scrollbar-color:#5a4632 var(--obsidian)}
 
 @media(max-width:700px){
- .project-room{padding:14px;border-radius:20px;margin-inline:-2%}
+ #work .project-room{padding:14px;border-radius:20px;margin-inline:-2%}
  body:before{opacity:.04}
 }
 @media(prefers-reduced-transparency:reduce){#top{backdrop-filter:none;background:var(--obsidian)}body:before{display:none}}
@@ -128,6 +128,132 @@ html{scrollbar-color:#5a4632 var(--obsidian)}
 
 /* Let the ambient light pass behind reading blocks; the sculpture keeps its own column. */
 @media(min-width:901px){.tabs,.split p,.split details{background:transparent}}
+
+/* ───────── Room index (replaces tabs: every project stays visible) ───────── */
+.room-index{display:flex;align-items:baseline;gap:clamp(18px,3vw,48px);flex-wrap:wrap;margin:22px 0 10px;padding-bottom:16px}
+.room-index a{font-family:var(--display-face);font-size:clamp(1.05rem,1.4vw,1.35rem);color:#cfc8bc;display:inline-flex;align-items:baseline;gap:10px}
+.room-index a b{font:500 .78rem/1 var(--text-face);color:var(--gold);font-variant-numeric:lining-nums tabular-nums;opacity:.8}
+.room-index a:hover{color:var(--gold)}
+.loupe-hint{margin-left:auto;font:italic .95rem var(--display-face);color:#a39d93}
+.loupe-hint:before{content:"";display:inline-block;width:12px;height:12px;border:1px solid var(--gold);border-radius:50%;margin-right:9px;vertical-align:-1px;box-shadow:0 0 10px #e7c39255}
+#work .project-room+.project-room{margin-top:clamp(36px,5vw,72px)}
+
+/* ───────── Specification plate: documented figures, set like a watch spec sheet ───────── */
+.spec{display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0 0;border-block:1px solid #e7c39226}
+.spec div{padding:16px 14px 14px 0}
+.spec div+div{padding-left:16px;border-left:1px solid #e7c39226}
+.spec dt{font-size:.8125rem;line-height:1.35;color:#a39d93;margin-bottom:8px}
+.spec dd{margin:0;font:500 clamp(1.9rem,2.6vw,2.7rem)/1 var(--display-face);color:var(--accent,var(--gold));font-variant-numeric:lining-nums;letter-spacing:-.02em}
+.spec dd small{font-size:.55em;color:#cfc8bc;margin-left:1px}
+@media(max-width:520px){.spec div{padding-right:8px}.spec div+div{padding-left:10px}.spec dt{font-size:.75rem}}
+
+/* ───────── The loupe ───────── */
+.has-loupe{cursor:zoom-in}
+.loupe{position:fixed;left:0;top:0;width:clamp(180px,17vw,250px);aspect-ratio:1;border-radius:50%;overflow:hidden;z-index:60;pointer-events:none;
+ opacity:0;scale:.6;transition:opacity .25s,scale .35s cubic-bezier(.2,.9,.25,1.2);
+ background:#0d0c0a;
+ box-shadow:0 0 0 2px #f0d3a2,0 0 0 7px #8a6236,0 0 0 8px #f6dfb6,0 0 0 9px #3b2a16,0 30px 70px -10px #000e,0 0 60px 10px #e7c3921f}
+.loupe.on{opacity:1;scale:1}
+.loupe-plate{position:absolute;left:0;top:0;transform-origin:0 0}
+.loupe-plate img{display:block;width:100%;height:100%;object-fit:contain}
+.loupe-glint{position:absolute;inset:0;border-radius:50%;background:
+ radial-gradient(60% 40% at 32% 18%,#ffffff2e,transparent 70%),
+ radial-gradient(circle,transparent 62%,#00000059 100%)}
+.loupe .pin,.note-pins b{position:absolute;translate:-50% -50%;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+ font:600 .75rem/1 var(--text-face);color:#17120b;background:radial-gradient(circle at 35% 30%,#fff2d6,#e7c392 45%,#9a6f3c);
+ box-shadow:0 0 0 1px #00000066,0 4px 12px #0009}
+.loupe .pin:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid #e7c392aa;opacity:0}
+.loupe .pin.lit:after{opacity:1;animation:pin-pulse 1.6s ease-out infinite}
+@keyframes pin-pulse{from{scale:.8;opacity:1}to{scale:1.6;opacity:0}}
+.loupe-tag{position:fixed;left:0;top:0;z-index:61;pointer-events:none;width:min(260px,40vw);display:flex;gap:12px;align-items:flex-start;
+ padding:14px 16px;border-radius:4px 16px 16px 16px;border:1px solid #e7c39255;
+ background:linear-gradient(160deg,#1f1b15f2,#12100df2);backdrop-filter:blur(10px);box-shadow:0 20px 50px -12px #000d;
+ opacity:0;transition:opacity .2s}
+.loupe-tag.left{border-radius:16px 4px 16px 16px}
+.loupe-tag.on{opacity:1}
+.loupe-tag b{flex:none;font:400 1.5rem/1 var(--display-face);color:var(--gold)}
+.loupe-tag p{margin:0;font-size:.875rem;line-height:1.45;color:#ece5d8}
+@media(prefers-reduced-motion:reduce){.loupe{transition:opacity .15s;scale:1}.loupe .pin.lit:after{animation:none}}
+
+/* Notes for every input */
+.note-pins{position:absolute;z-index:3;pointer-events:none;display:none}
+.notes-on .note-pins{display:block}
+.note-pins b{width:24px;height:24px}
+@media(prefers-reduced-motion:no-preference){.notes-on .note-pins b{animation:pin-in .5s cubic-bezier(.2,.9,.25,1.3) backwards;animation-delay:calc(var(--i)*70ms)}}
+@keyframes pin-in{from{scale:0}}
+.note-list{margin:14px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:10px}
+.note-list li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.9rem;line-height:1.5;color:#cfc8bc}
+.note-list li:before{content:counter(n);font:400 1.25rem/1.1 var(--display-face);color:var(--accent,var(--gold))}
+.notes-toggle{color:var(--accent,var(--gold))}
+
+/* ───────── Timeline ───────── */
+.ledger-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.ledger-head p{color:#a39d93;font-size:.9375rem;max-width:26em}
+.ledger-list{list-style:none;margin:0;padding:0;position:relative}
+.ledger-list:before{content:"";position:absolute;left:calc(9rem + 4px);top:10px;bottom:10px;width:1px;background:linear-gradient(#e7c39200,#e7c39288 10%,#e7c39288 85%,#e7c39200)}
+.ledger-list li{display:grid;grid-template-columns:9rem 1fr auto;gap:0 44px;align-items:baseline;padding:22px 0;position:relative}
+.ledger-list li+li{border-top:1px solid #ffffff0d}
+.ledger-list li:before{content:"";position:absolute;left:9rem;top:31px;width:9px;height:9px;border-radius:50%;background:#0a0908;border:1px solid var(--gold)}
+.ledger-list li.now:before{background:var(--gold);box-shadow:0 0 0 5px #e7c39218,0 0 16px #e7c39288}
+.ledger-list time{font:italic 400 1.15rem var(--display-face);color:var(--gold);font-variant-numeric:lining-nums}
+.ledger-list h3{margin:0 0 6px;font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.15}
+.ledger-list p{margin:0;color:#c4c0b9;line-height:1.6;max-width:44em}
+.ledger-list a{font-size:.9rem;color:var(--gold);white-space:nowrap}
+@media(max-width:700px){
+ .ledger-list:before{left:4px}
+ .ledger-list li{grid-template-columns:1fr;padding:18px 0 18px 30px;gap:6px}
+ .ledger-list li:before{left:0;top:26px}
+ .ledger-list a{justify-self:start;margin-top:6px}
+}
+
+/* ───────── Hallmark ───────── */
+.hallmark{display:inline-flex;color:#b89668;opacity:.75;transition:opacity .3s,color .3s}
+.hallmark svg{width:132px;height:30px}
+.hallmark:hover{opacity:1;color:var(--gold)}
+footer .hallmark{order:99;margin-left:24px}
+@media(max-width:700px){footer .hallmark{margin:8px auto 0;flex-basis:100%;justify-content:center}}
+footer a[href="#top"]{margin-left:auto}
+.hallmark svg{width:120px}
+/* The travelling sculpture passes behind the timeline, as it does behind the projects. */
+.ledger-head,.ledger-list li{position:relative;z-index:4;background:#0a0908}
+.ledger-list:before{z-index:5}
+@media(max-width:700px){footer a[href="#top"]{margin-left:0}}
+
+/* ───────── Gallery ───────── */
+/* A soft scrim keeps the arrival text legible over the lit architecture. */
+.arrival{position:relative}
+.arrival:before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,#0b0908f2 0%,#0b0908cc 34%,#0b090855 62%,transparent 80%),linear-gradient(0deg,#0b0908cc,transparent 30%)}
+.arrival .room-inner{position:relative;z-index:1}
+.arrival h1,.arrival .positioning{text-shadow:0 2px 30px #000a}
+.arrival .positioning{font-family:var(--display-face);font-weight:400;letter-spacing:-.01em;max-width:28rem}
+@media(max-width:720px){.arrival:before{background:linear-gradient(0deg,#0b0908f5 10%,#0b0908b3 60%,#0b090866)}}
+.room .kicker,.final-room .kicker{text-transform:none}
+
+/* Audio guide */
+.audio-guide{position:fixed;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);z-index:30;max-width:min(360px,calc(100vw - 24px));font-family:var(--text-face)}
+.ag-start{display:flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:40px;color:#17120b;font-weight:600;font-size:.9rem;
+ background:linear-gradient(180deg,#f2d6a8,#c99a5c);box-shadow:inset 0 1px 0 #fff7,inset 0 -1px 0 #0004,0 12px 30px -10px #000c}
+.ag-start:hover{background:linear-gradient(180deg,#fff0d4,#e0b679);color:#17120b}
+.on .ag-start{border-radius:16px 16px 0 0;width:100%}
+.ag-panel{padding:16px 18px 18px;border-radius:0 0 16px 16px;border:1px solid #e7c39244;border-top:0;
+ background:linear-gradient(170deg,#1d1914f5,#110f0cf5);backdrop-filter:blur(14px);box-shadow:0 30px 60px -20px #000e}
+.ag-room{margin:0 0 6px;font:italic 1.05rem var(--display-face);color:#e7c392}
+.ag-caption{margin:0;font-size:.95rem;line-height:1.5;color:#f1eadc;min-height:3em}
+.ag-controls{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}
+.ag-controls button{color:#e7c392;font-size:.85rem;min-height:36px}
+.ag-controls button:hover{color:#fff}
+.ag-wave{position:absolute;right:18px;top:62px;display:flex;gap:3px;align-items:flex-end;height:14px}
+.ag-wave i{width:2px;height:4px;background:#e7c392;border-radius:1px}
+@media(prefers-reduced-motion:no-preference){.speaking .ag-wave i{animation:wave .9s ease-in-out infinite alternate}.ag-wave i:nth-child(2){animation-delay:-.2s}.ag-wave i:nth-child(3){animation-delay:-.5s}.ag-wave i:nth-child(4){animation-delay:-.1s}.ag-wave i:nth-child(5){animation-delay:-.7s}}
+@keyframes wave{to{height:14px}}
+.note-list[hidden],.ag-panel[hidden]{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px}
+.tools button,.ag-controls button,.ag-start{border:0;font-family:var(--text-face);cursor:pointer}
+.tools button,.ag-controls button{background:none;padding:6px 0;color:var(--accent,var(--gold,#e7c392));font-size:.875rem}
+.tools button:hover,.ag-controls button:hover{text-decoration:underline;text-underline-offset:4px}
+.spec dd{font-optical-sizing:none;font-variation-settings:"opsz" 11;font-weight:500}
+@media(max-width:720px){.audio-guide:not(.on) .ag-start span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.audio-guide:not(.on) .ag-start{padding:12px}}
 
 /* Gallery rooms sit in front of a live scene, not inside opaque project cards. */
 .immersive-gallery::before,.immersive-gallery::after,.immersive-gallery main::before{display:none}
@@ -155,4 +281,10 @@ html{scrollbar-color:#5a4632 var(--obsidian)}
 @media(max-width:540px){
  .immersive-gallery .gallery-view-controls{right:50%;transform:translateX(50%);white-space:nowrap}
  .immersive-gallery .scene-footer{bottom:4.8rem}
+}
+
+/* Keep the audio panel clear of the camera buttons at narrow widths. */
+@media(max-width:720px){
+ .gallery-ready .immersive-gallery .audio-guide.on{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.75rem)}
+ .gallery-ready .immersive-gallery .audio-guide:not(.on){bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.5rem)}
 }

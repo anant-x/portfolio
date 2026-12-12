@@ -11,7 +11,8 @@
 <meta property="og:image:alt" content="Sports Arena project screen and case study title"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="rooms.css">
 <link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="luxe.css">
+<link rel="stylesheet" href="luxe.css?v=3">
+<script defer src="loupe.js"></script>
 </head><body class="case-page case-sports">
 <a class="skip" href="#case-main">Skip to case study</a>
 <header class="mast frame"><a class="brand" href="./">Anant Arora</a>
@@ -20,7 +21,7 @@
 <div class="case-head"><p class="eyebrow">Full-stack web app · Next.js and PostgreSQL</p><h1>Sports Arena</h1>
   <p class="case-intro">Before signing up, players need a date, a venue and an open spot. Once they’ve entered, the question changes to “When do we play?” Sports Arena covers both sides of that handoff.</p>
   <div class="case-links"><a href="https://cricket-tournament-snowy.vercel.app/tournaments/">Browse tournaments</a><a href="https://github.com/anant-x/sports-arena-tournaments">View code</a></div></div>
-  <figure class="case-figure"><div class="case-screen"><a href="gallery/proof/sports.webp" aria-label="Open full-size Sports Arena screenshot"><img width="1158" height="760" src="gallery/proof/sports.webp" alt="The catalog puts dates, sport and registration status together so players can compare events."></a></div><figcaption>The catalog puts dates, sport and registration status together so players can compare events.</figcaption></figure>
+  <figure class="case-figure"><div class="case-screen" data-loupe="sports"><a href="gallery/proof/sports.webp" aria-label="Open full-size Sports Arena screenshot"><img width="1158" height="760" src="gallery/proof/sports.webp" alt="The catalog puts dates, sport and registration status together so players can compare events."></a></div><figcaption>The catalog puts dates, sport and registration status together so players can compare events.</figcaption></figure>
   <section class="case-row"><div><p class="eyebrow">Player experience</p><h2>Find a match.</h2></div><div><p>The public catalog lists cricket, badminton, football and tennis. Each tournament has its own rules, fees, registration deadline and available slots. A player can check the details before choosing an individual or team entry.</p><p>After registration, fixtures and scorecards give players a reason to return to the same site.</p></div></section>
   <section class="case-row"><div><p class="eyebrow">Organizer tools</p><h2>Run the event.</h2></div><div><p>Organizers can review registrations, update fixtures and publish scorecards. The admin view also supports CSV exports for working with entries outside the app.</p><p>The project uses Next.js and React for the web interface and PostgreSQL for persistent records. The <a href="https://github.com/anant-x/sports-arena-tournaments#tech-stack">project README</a> documents the stack and local setup.</p></div></section>
   <section class="case-row"><div><p class="eyebrow">Demo scope</p><h2>What to check</h2></div><div><p>Compare two tournament cards, open the details and look for the entry deadline. The project includes a demo payment path. The public catalog alone cannot establish that a live payment was processed.</p></div></section>

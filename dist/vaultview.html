@@ -11,7 +11,8 @@
 <meta property="og:image:alt" content="VaultView project screen and case study title"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="rooms.css">
 <link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="luxe.css">
+<link rel="stylesheet" href="luxe.css?v=3">
+<script defer src="loupe.js"></script>
 </head><body class="case-page case-vaultview">
 <a class="skip" href="#case-main">Skip to case study</a>
 <header class="mast frame"><a class="brand" href="./">Anant Arora</a>
@@ -20,7 +21,7 @@
 <div class="case-head"><p class="eyebrow">Chrome extension · JavaScript</p><h1>VaultView</h1>
   <p class="case-intro">I wanted a single view of balances without asking for a wallet connection. VaultView combines manual entries, approved sites and public Ethereum addresses in a Chrome popup.</p>
   <div class="case-links"><a href="https://github.com/anant-x/vaultview#install-from-github">Installation guide</a><a href="https://github.com/anant-x/vaultview">View code</a></div></div>
-  <figure class="case-figure"><div class="case-screen"><video controls muted playsinline preload="none" poster="gallery/proof/vaultview.webp" aria-label="VaultView walkthrough with fictional balances" width="960" height="700">
+  <figure class="case-figure"><div class="case-screen" data-loupe="vaultview"><video controls muted playsinline preload="none" poster="gallery/proof/vaultview.webp" aria-label="VaultView walkthrough with fictional balances" width="960" height="700">
 <source src="gallery/proof/vaultview.mp4" type="video/mp4"><source src="gallery/proof/vaultview.webm" type="video/webm"><track default kind="captions" src="gallery/proof/vaultview.vtt" srclang="en" label="English"></video></div><figcaption>In six seconds, the demo moves from manual entries to daily history, then hides fictional amounts with Privacy Blur.</figcaption></figure>
   <section class="case-row"><div><p class="eyebrow">Data sources</p><h2>Start with one balance.</h2></div><div><p>A manual entry needs a name, amount and currency. Liabilities count against the total. For a public Ethereum address, the extension reads balances without a seed phrase or a transaction signature.</p><p>Approved websites are a separate source. The user chooses which site to include and can review or revoke approvals in settings.</p></div></section>
   <section class="case-row"><div><p class="eyebrow">Privacy</p><h2>What the blur hides</h2></div><div><p>Privacy Blur masks amounts on screen. The popup PIN limits access to the interface, but neither feature encrypts stored balance history.</p><p>Market and Ethereum data providers can see the tickers or public addresses queried. The <a href="https://github.com/anant-x/vaultview#privacy-and-troubleshooting">privacy notes</a> describe these boundaries.</p></div></section>
