@@ -38,7 +38,7 @@ figcaption{letter-spacing:0}
 
 /* Atmosphere: grain, vignette, ambient light. Fixed layers sit above the
    page but never take input. */
-html{background:var(--obsidian)}
+html{background:var(--obsidian);overflow-x:clip}
 body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40}
 body:before{background:url(gallery/grain.svg);opacity:.055;mix-blend-mode:overlay}
 body:after{background:radial-gradient(120% 90% at 50% 40%,transparent 55%,#000000a6 100%);z-index:39}
