@@ -70,7 +70,7 @@
           observer.unobserve(entry.target);
         }
       },{rootMargin:'0px 0px -4% 0px'});
-      const selector='.heading h2,.tabs,.project-room,.split h2,.split>div+div>*,#contact>:not(.ribbons,.shape-stop),footer';
+      const selector='.heading h2,.tabs,.project-room,.split h2,.split>div+div>*,.ledger-head,.ledger-list li,#contact>:not(.ribbons,.shape-stop),footer';
       document.querySelectorAll(selector).forEach(el=>{
         if(el.getBoundingClientRect().top<innerHeight && el.offsetWidth) return;
         if(el.matches('.split p, #contact h2, .tabs')) el.style.setProperty('--delay','.09s');

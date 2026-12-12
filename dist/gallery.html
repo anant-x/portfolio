@@ -22,6 +22,8 @@
 <script defer src="gallery/vendor/lenis.min.js"></script>
 <script defer src="gallery/gallery.js?v=2"></script>
 <script defer src="gallery/editorial.js"></script>
+<script defer src="loupe.js"></script>
+<script defer src="gallery/audio-guide.js"></script>
 
 <link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="luxe.css">
@@ -47,7 +49,7 @@
 <main>
 <section id="arrival" class="room arrival">
  <div class="room-inner">
-  <p class="kicker">SELECTED WORK / HONG KONG</p>
+  <p class="kicker">Selected work, Hong Kong</p>
   <h1 aria-label="Anant Arora"><span class="title-line"><span>Anant</span></span> <span class="title-line"><em>Arora.</em></span></h1>
   <p class="positioning">I build browser tools that leave you in control and AI products that show their work.</p>
   <p class="hero-caption">Computing at PolyU · Open to software engineering and applied AI internships</p>
@@ -57,7 +59,7 @@
 </section>
 <section id="prepsetu" class="room project-room prep-room" aria-labelledby="prep-title">
  <div class="room-inner">
-  <p class="kicker">01 / APPLIED AI</p>
+  <p class="kicker">Room 01, applied AI</p>
   <h2 id="prep-title"><span class="title-line"><span>PrepSetu</span></span></h2>
   <p class="room-copy">An interview practice app. Questions come from a curated bank, and feedback follows a shared rubric instead of leaving the model to invent a score from scratch.</p>
   <div class="proof-note"><strong>6 rubric dimensions</strong><p>The sample report breaks feedback into six dimensions and gives the candidate specific things to improve.</p></div>
@@ -65,7 +67,7 @@
   <div class="room-links"><a class="primary" href="prepsetu.html">Read the case study</a><a data-preview="gallery/proof/prepsetu.webp" href="https://placement-prep-ai-one.vercel.app/sample-report">Sample report</a><a href="https://github.com/anant-x/placement-prep-ai">Code</a></div>
  </div>
  <figure class="project-visual">
-  <a class="device-stage" href="https://placement-prep-ai-one.vercel.app/sample-report" aria-label="Open the illustrative PrepSetu sample report">
+  <a class="device-stage" data-loupe="prepsetu" href="https://placement-prep-ai-one.vercel.app/sample-report" aria-label="Open the illustrative PrepSetu sample report">
    <img src="gallery/proof/prepsetu.webp" width="896" height="578" alt="PrepSetu sample interview report with a 72 out of 100 readiness score and six rubric dimensions" loading="lazy" decoding="async">
   </a>
   <figcaption><span>Interview report</span><span>Six feedback dimensions · Sample data</span></figcaption>
@@ -73,14 +75,14 @@
 </section>
 <section id="sports" class="room project-room sports-room" aria-labelledby="sports-title">
  <div class="room-inner">
-  <p class="kicker">02 / FULL-STACK WEB APP</p>
+  <p class="kicker">Room 02, full-stack web app</p>
   <h2 id="sports-title"><span class="title-line"><span>Sports</span></span> <span class="title-line"><em>Arena.</em></span></h2>
   <p class="room-copy">Players can register, find their next fixture, and check results in one app. Organizers use the same system to manage entries and scorecards.</p>
   <div class="proof-note"><strong>7 tournaments across 4 sports</strong><p>The public catalog lists cricket, badminton, tennis, and football. Event cards show dates and registration status.</p></div>
   <div class="room-links"><a class="primary" href="sports-arena.html">Read the case study</a><a data-preview="gallery/proof/sports.webp" href="https://cricket-tournament-snowy.vercel.app/tournaments/">Live demo</a><a href="https://github.com/anant-x/sports-arena-tournaments">Code</a></div>
  </div>
  <figure class="project-visual">
-  <a class="device-stage" href="https://cricket-tournament-snowy.vercel.app/tournaments/" aria-label="Open the Sports Arena demo">
+  <a class="device-stage" data-loupe="sports" href="https://cricket-tournament-snowy.vercel.app/tournaments/" aria-label="Open the Sports Arena demo">
    <img src="gallery/proof/sports.webp" width="1158" height="760" alt="Sports Arena’s public tournament catalog showing cricket and badminton event cards with registration status." loading="lazy" decoding="async">
   </a>
   <figcaption><span>Tournament catalog</span><span>Dates and registration status</span></figcaption>
@@ -88,14 +90,14 @@
 </section>
 <section id="vaultview" class="room project-room vault-room" aria-labelledby="vault-title">
  <div class="room-inner">
-  <p class="kicker">03 / CHROME EXTENSION</p>
+  <p class="kicker">Room 03, Chrome extension</p>
   <h2 id="vault-title"><span class="title-line"><span>VaultView</span></span></h2>
   <p class="room-copy">A dashboard for manual balances and public Ethereum addresses. You can inspect an address without connecting your wallet.</p>
   <div class="proof-note"><strong>No transaction signing</strong><p>Tracking stays read-only. See the real popup hide example balances with Privacy Blur.</p></div>
   <div class="room-links"><a class="primary" href="vaultview.html">Read the case study</a><a data-preview="gallery/proof/vaultview.webp" href="https://github.com/anant-x/vaultview#install-from-github">Install</a><a href="https://github.com/anant-x/vaultview">Code</a></div>
  </div>
  <figure class="project-visual">
-  <div class="device-stage extension-stage">
+  <div class="device-stage extension-stage" data-loupe="vaultview">
    <video controls muted playsinline preload="none" poster="gallery/proof/vaultview.webp" aria-label="VaultView walkthrough using sample data">
     <source src="gallery/proof/vaultview.mp4" type="video/mp4">
     <source src="gallery/proof/vaultview.webm" type="video/webm">
@@ -108,7 +110,7 @@
 </section>
 <section id="contact" class="room final-room" aria-labelledby="contact-title">
  <div class="room-inner">
-  <p class="kicker">NOW / HONG KONG</p>
+  <p class="kicker">Now, in Hong Kong</p>
   <p class="now-line">Working on Operator’s background browser workflows, so it can run tasks without taking over the tab you’re using.</p>
   <ul class="stack-strip" aria-label="Tools I use"><li>TypeScript</li><li>Python</li><li>React</li><li>Next.js</li><li>PostgreSQL</li><li>Chrome Extensions</li></ul>
   <h2 id="contact-title"><span class="title-line"><span>Have a hard problem</span></span> <span class="title-line"><em>worth solving?</em></span></h2>

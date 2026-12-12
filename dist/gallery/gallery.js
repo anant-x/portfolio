@@ -184,18 +184,20 @@
     spotlight(1.5,5.8,.25,3,1.25,-4,2.8,0xffc98c);
     box(5.5,.027,.045,3,.499,-2.39,brassLight);
 
-    function label(heading,caption,x,y,z,degree){
+    function label(room,heading,caption,x,y,z,degree){
       const image=document.createElement('canvas');image.width=light?512:1024;image.height=light?315:630;
       const ctx=image.getContext('2d');
       if(light)ctx.scale(.5,.5);
-      const shade=ctx.createLinearGradient(0,0,1024,630);shade.addColorStop(0,'#201a14');shade.addColorStop(1,'#161512');
+      const shade=ctx.createLinearGradient(0,0,1024,630);shade.addColorStop(0,'#1d1812');shade.addColorStop(1,'#110f0c');
       ctx.fillStyle=shade;ctx.fillRect(0,0,1024,630);
-      ctx.lineWidth=2;ctx.strokeStyle='#ad9368';ctx.strokeRect(21,21,982,588);
-      ctx.fillStyle='#c6a97c';ctx.font='24px monospace';ctx.fillText('ANANT ARORA   /   SELECTED WORK',74,107);
-      ctx.fillStyle='#efe2ce';ctx.font='90px Georgia';ctx.fillText(heading,68,257);
-      ctx.fillStyle='#d5c4aa';ctx.font='28px sans-serif';ctx.fillText(caption,72,340);
-      ctx.strokeStyle='#9a815d';ctx.beginPath();ctx.moveTo(72,424);ctx.lineTo(943,424);ctx.stroke();
-      ctx.fillStyle='#b2a184';ctx.font='23px monospace';ctx.fillText('DESIGN DETAIL',72,510);
+      const rim=ctx.createLinearGradient(0,0,1024,0);rim.addColorStop(0,'#8a6236');rim.addColorStop(.5,'#f2d6a8');rim.addColorStop(1,'#8a6236');
+      ctx.lineWidth=3;ctx.strokeStyle=rim;ctx.strokeRect(22,22,980,586);
+      ctx.lineWidth=1;ctx.strokeStyle='#e7c39255';ctx.strokeRect(36,36,952,558);
+      ctx.fillStyle='#d9b783';ctx.font='italic 34px "Bodoni Moda", Georgia, serif';ctx.fillText('Room '+room,74,118);
+      ctx.fillStyle='#f5efe3';ctx.font='400 104px "Bodoni Moda", Georgia, serif';ctx.fillText(heading,68,262);
+      ctx.fillStyle='#d5c8b2';ctx.font='400 30px "Hanken Grotesk", sans-serif';ctx.fillText(caption,74,346);
+      ctx.strokeStyle=rim;ctx.beginPath();ctx.moveTo(74,430);ctx.lineTo(320,430);ctx.stroke();
+      ctx.fillStyle='#b9a585';ctx.font='italic 28px "Bodoni Moda", Georgia, serif';ctx.fillText('Anant Arora, Hong Kong, 2026',74,506);
       const tx=new T.CanvasTexture(image);tx.encoding=T.sRGBEncoding;tx.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),light?2:4);
       const mesh=new T.Mesh(new T.PlaneGeometry(4.75,2.92),new T.MeshBasicMaterial({map:tx}));
       mesh.position.set(x,y,z);mesh.rotation.y=degree;scene.add(mesh);
@@ -204,7 +206,7 @@
     // Three commissioned-looking sculptures explain actual product decisions.
     box(5.48,.3,2.93,3.02,.15,-24.95,limestone,true);
     const panelAngle=-.18;
-    label('PrepSetu','Question bank   ·   Shared scoring rubric',3.4,2.83,-25.1,panelAngle);
+    label('01','PrepSetu','Question bank, shared scoring rubric',3.4,2.83,-25.1,panelAngle);
     for(let i=0;i<4;i++){
       const panel=box(3.8-i*.35,.055,1.65,2.9+i*.11,.38+i*.1,-23.8-i*.29,i%2?bronze:artStone,true);panel.rotation.y=.22+i*.04;
     }
@@ -217,19 +219,51 @@
     for(let i=0;i<12;i++){const a=i*Math.PI/6,c=i%3===0?artStone:frame;
       box(.14,.24,.16,3+Math.sin(a)*2.25,.48,-48.1+Math.cos(a)*2.25,c,true);
     }
-    label('Sports Arena','Registrations   ·   Fixtures   ·   Results',3.2,3.48,-50.07,-.12);
+    label('02','Sports Arena','Registrations, fixtures and results',3.2,3.48,-50.07,-.12);
     spotlight(4.7,5.9,-44,3,.65,-48,2.75,0xffd3a1);
     box(6.05,.34,2.85,3,.17,-71.4,limestone,true);
     for(let i=0;i<3;i++){
       const slab=box(2.18,2.67,.135,2.06+i*.53,1.72+i*.14,-70.5-i*.44,i===2?midnight:glass,true);slab.rotation.y=-.12-i*.1;
       const edge=box(2.18,.028,.15,2.06+i*.53,3.06+i*.14,-70.5-i*.44,bronze);edge.rotation.copy(slab.rotation);
     }
-    label('VaultView','Read-only balances   ·   Public addresses',3.95,3.43,-73.7,-.13);
+    label('03','VaultView','Read-only balances, public addresses',3.95,3.43,-73.7,-.13);
     spotlight(5.3,5.7,-68,3.7,1.4,-72,2.9,0xe0e3cb);
     box(5.44,.31,2.25,3.75,.155,-94.6,limestone,true);
     torus(1.22,.067,3.55,2.25,-94.7,bronze,{yaw:.17});torus(1.66,.075,3.55,2.25,-94.74,bronze,{yaw:.17});
     spotlight(2.2,5.8,-90.5,3.55,1.6,-94.7,2.75,0xffdbad);
 
+
+    // Gallery atmosphere: visible beams under each exhibit light, and gold dust drifting through them.
+    const atmosphere=!light&&!reduced.matches;
+    const dust={material:null};
+    if(atmosphere){
+      const beamMaterial=new T.ShaderMaterial({
+        transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
+        uniforms:{tint:{value:new T.Color(0xffd9a3)}},
+        vertexShader:'varying float vY;varying vec3 vN;varying vec3 vV;void main(){vY=uv.y;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+        fragmentShader:'uniform vec3 tint;varying float vY;varying vec3 vN;varying vec3 vV;void main(){float edge=pow(abs(dot(vN,vV)),1.6);float fall=smoothstep(0.,.85,vY)*(1.-smoothstep(.92,1.,vY));gl_FragColor=vec4(tint,edge*fall*.16);}'
+      });
+      const beams=[[3,1.2,-3.8],[3.3,1,-25],[3,.6,-48],[3.7,1.4,-72],[3.55,1.6,-94.7]];
+      for(const [x,y,z] of beams){
+        const height=6.15-y+.6,cone=new T.Mesh(new T.CylinderGeometry(.18,1.75,height,40,1,true),beamMaterial);
+        cone.position.set(x,y+height/2-.3,z);scene.add(cone);
+      }
+      const count=900,pos=new Float32Array(count*3),seed=new Float32Array(count);
+      for(let i=0;i<count;i++){
+        const [x,y,z]=beams[i%beams.length];
+        const r=Math.sqrt(random())*1.6,a=random()*Math.PI*2;
+        pos[i*3]=x+Math.cos(a)*r;pos[i*3+1]=.3+random()*5.4;pos[i*3+2]=z+Math.sin(a)*r;seed[i]=random();
+      }
+      const g=new T.BufferGeometry();
+      g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('seed',new T.BufferAttribute(seed,1));
+      dust.material=new T.ShaderMaterial({
+        transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+        uniforms:{time:{value:0},scale:{value:1}},
+        vertexShader:'uniform float time;uniform float scale;attribute float seed;varying float vA;void main(){vec3 p=position;p.x+=sin(time*.21+seed*40.)*.22;p.z+=cos(time*.17+seed*31.)*.22;p.y+=sin(time*.13+seed*17.)*.35;vec4 mv=modelViewMatrix*vec4(p,1.);vA=.35+.65*(.5+.5*sin(time*(.6+seed)+seed*90.));gl_PointSize=scale*(1.2+seed*2.4)*(9./-mv.z);gl_Position=projectionMatrix*mv;}',
+        fragmentShader:'varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(1.,.86,.6,a*a*vA*.8);}'
+      });
+      scene.add(new T.Points(g,dust.material));
+    }
     const p=[v(-4.1,2.78,8.3),v(-3.55,2.58,-16),v(-3.5,3.7,-39.2),v(-3.4,2.72,-62.5),v(-3.6,2.7,-85.3)];
     const look=[v(-.6,2.22,-4),v(-.45,2.3,-25.1),v(-.25,1.79,-49),v(-.2,2.1,-73),v(-.5,2.2,-95)];
     const path=new T.CatmullRomCurve3(p);
@@ -262,7 +296,7 @@
       frameId=0;
       if(lost||failed||document.hidden||!canAnimate())return;
       if(renderer.getContext().isContextLost()){fallback();return;}
-      if((light||compact)&&last&&now-last<32){askFrame();return;}
+      if((light||compact||(dust.material&&Math.abs(scrollGoal-shown)<.0004))&&last&&now-last<32){askFrame();return;}
       const dt=last?Math.min(.05,Math.max(.008,(now-last)*.001)):.016;last=now;
       if(Math.abs(scrollGoal-shown)<.0004){shown=scrollGoal;}
       else shown+=(scrollGoal-shown)*(1-Math.exp(-dt*10));
@@ -273,7 +307,8 @@
       try{renderer.render(scene,camera);}
       catch{failed=true;fallback();renderer.dispose();return;}
       if(!rendered){document.documentElement.classList.add('gallery-ready');rendered=true;}
-      if(shown!==scrollGoal)askFrame();
+      if(dust.material){dust.material.uniforms.time.value=now*.001;dust.material.uniforms.scale.value=renderer.getPixelRatio()*height/900;}
+      if(shown!==scrollGoal||dust.material)askFrame();
     }
     addEventListener('scroll',askFrame,{passive:true});
     addEventListener('resize',resize,{passive:true});
@@ -311,6 +346,7 @@
       booting=true;
       try{
         const T=await loadThree();
+        await Promise.race([Promise.all(['104px "Bodoni Moda"','italic 34px "Bodoni Moda"','30px "Hanken Grotesk"'].map(f=>document.fonts?.load(f))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
         // Separate vendor parsing from scene setup and leave room for intervening input.
         await new Promise(resolve=>setTimeout(resolve,0));
         if(!document.hidden&&canAnimate())start(T);

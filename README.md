@@ -12,7 +12,7 @@ I study computing at The Hong Kong Polytechnic University and build web apps, br
 
 ## Exploring the site
 
-The gold sculpture changes from a knot to a five-lobed loop, an infinity symbol, and a heart as you scroll. Drag it or focus it and use the arrow keys. Home resets the rotation. Low-memory and low-core-count devices use lighter geometry and resolution. Reduced motion or data saving starts with still artwork and an explicit 3D control. Supported devices load Three.js after the initial page load.
+Hover a project screenshot to inspect it with the loupe, or choose **Show the notes**. In the 3D gallery, **Audio guide** narrates each room. The gold sculpture changes from a knot to a five-lobed loop, an infinity symbol, and a heart as you scroll. Drag it or focus it and use the arrow keys. Home resets the rotation. Low-memory and low-core-count devices use lighter geometry and resolution. Reduced motion or data saving starts with still artwork and an explicit 3D control. Supported devices load Three.js after the initial page load.
 
 Press `/` or choose **Ask AI** to open the guide. Custom questions use hosted Gemini without a login. The three prepared answers link directly to evidence and do not use quota. If the hosted service is disabled, an available Chrome model can answer locally. When neither is available, local search shows labeled excerpts with links to the source material. Search queries stay in the browser. Escape closes the guide and enlarged project previews.
 
@@ -33,6 +33,11 @@ Open [localhost:8000](http://localhost:8000/). This is static HTML, CSS and Java
 - **3D rooms and camera path:** `dist/gallery/gallery.js`. The decorative scene uses vendored Three.js with the MIT notice alongside it.
 - **Plain project index:** `dist/portfolio.html` and `dist/style.css`.
 - **Chrome AI guide:** `dist/portfolio-assistant.js` and `dist/portfolio-assistant.css`. The guide only uses the portfolio facts listed in its source. On unsupported browsers it does not pretend to generate replies.
+- **Luxe layer:** `dist/luxe.css` loads last on every page. It sets the typefaces (Bodoni Moda and Hanken Grotesk, self-hosted in `dist/fonts/` under the SIL Open Font License), grain, ambient light, gold rules, the spec plates, timeline and hallmark.
+- **The Loupe:** `dist/loupe.js`. Hovering a project screenshot with a mouse shows a magnifying lens with numbered notes pinned to the interface. "Show the notes" gives the same notes to touch, keyboard and screen-reader users. Pin positions and note text live in the `NOTES` object at the top of the file; each note restates a fact from the case studies. Update them when a screenshot changes.
+- **Audio guide:** `dist/gallery/audio-guide.js` narrates each gallery room with the browser's built-in speech voices and shows captions. It is hidden where speech synthesis is unavailable.
+- **Timeline:** the dates in the homepage timeline are each repository's first commit. Edit them in `dist/index.html` (`#timeline`).
+- **Sharing images:** `portfolio-preview.png`, `og.png` and `gallery/proof/*-share.png` are 1200 × 630 renders in the site's typefaces.
 - **Fallback scene:** `dist/gallery/studio.webp` is an original illustrative concept, not a photograph of a real portfolio studio.
 
 When changing a project, check the homepage, gallery, and project index. Recheck the work with WebGL unavailable and with reduced motion enabled. The hosted ChatGPT Site is deployed separately; a GitHub commit alone does not publish it.
