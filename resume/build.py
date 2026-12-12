@@ -62,7 +62,7 @@ def build(path):
     pdf.drawString(MARGIN, top - 46, "Anant Arora")
     y = line(pdf, "<b>Computing student</b> &nbsp; | &nbsp; Software engineering and applied AI &nbsp; | &nbsp; Hong Kong", top - 58)
     y = line(pdf, " &nbsp; | &nbsp; ".join([
-        link("mailto:anantarora1003@gmail.com", "anantarora1003@gmail.com"),
+        link("mailto:anantarorax@gmail.com", "anantarorax@gmail.com"),
         link("https://github.com/anant-x", "github.com/anant-x"),
         link("https://www.linkedin.com/in/anant-arora-b3aab6269", "LinkedIn"),
     ]), y - 4, META)
