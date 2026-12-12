@@ -1,0 +1,130 @@
+/* Luxe layer: typography, atmosphere and finish shared by every page.
+   Loaded last so it refines the existing styles without rewriting them. */
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda-latin-standard-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda-latin-standard-italic.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2")}
+
+:root{
+ --obsidian:#0a0908;
+ --ivory:#f5efe3;
+ --champagne:#e7c392;
+ --bronze:#8a6236;
+ --smoke:#a39d93;
+ --display-face:"Bodoni Moda","Times New Roman",serif;
+ --text-face:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+ --serif:var(--display-face);
+ --sans:var(--text-face);
+ --display:var(--text-face);
+ --gold-rule:linear-gradient(90deg,transparent,#e7c39266 18%,#e7c392aa 50%,#e7c39266 82%,transparent);
+}
+
+/* Type */
+body{font-family:var(--text-face);font-feature-settings:"ss01","kern";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,.statement,.brand,.case-study h1,.case-study h2,.case-study h3,.build-notes h3,.case-page .mast .brand{
+ font-family:var(--display-face);font-optical-sizing:auto;letter-spacing:-.025em;font-weight:400}
+h1{letter-spacing:-.035em;font-variation-settings:"opsz" 96}
+h1 em,h2 em{font-weight:400;letter-spacing:-.03em}
+.statement{letter-spacing:-.015em;line-height:1.16}
+.build-notes h3{font-size:2.1rem}
+.project-room figcaption,.case-figure figcaption{font-family:var(--text-face)}
+
+/* Labels: quiet italic serif instead of tracked capitals */
+.label,.kicker,.status{
+ font-family:var(--display-face);font-style:italic;text-transform:none;letter-spacing:.005em;
+ font-size:clamp(.95rem,1.05vw,1.08rem)}
+.rail .label{letter-spacing:0;color:#c9c3b8}
+figcaption{letter-spacing:0}
+@media(max-width:700px){.label,.kicker{letter-spacing:0}.rail .label{font-size:.85rem}}
+
+/* Atmosphere: grain, vignette, ambient light. Fixed layers sit above the
+   page but never take input. */
+html{background:var(--obsidian)}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40}
+body:before{background:url(gallery/grain.svg);opacity:.055;mix-blend-mode:overlay}
+body:after{background:radial-gradient(120% 90% at 50% 40%,transparent 55%,#000000a6 100%);z-index:39}
+main{position:relative;isolation:isolate}
+main:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 calc((100% - 100vw)/2);
+ background:
+  radial-gradient(42vw 34vw at 78% 6%,#a76f3124,transparent 70%),
+  radial-gradient(38vw 30vw at 10% 38%,#7a542b14,transparent 70%),
+  radial-gradient(44vw 30vw at 88% 72%,#a76f311a,transparent 70%),
+  radial-gradient(40vw 26vw at 20% 96%,#e7c39212,transparent 70%)}
+
+/* Gold hairlines replace flat grey dividers */
+.block,footer{border-top:0;position:relative}
+.block:before,footer:before,#top:after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--gold-rule)}
+.block:before,footer:before{top:0}
+#about:before{display:none}
+#top{border-bottom:0}
+#top:after{bottom:0;opacity:.6}
+#top{background:#0a0908c7;backdrop-filter:blur(22px) saturate(1.3)}
+#top:before{background:#0a0908b3}
+
+/* Hero: a halo behind the sculpture and a gilded name */
+.intro .art:after{content:"";position:absolute;inset:8%;border-radius:50%;z-index:-2;pointer-events:none;
+ background:radial-gradient(circle,#e7c3921f,transparent 66%);filter:blur(10px)}
+.bio h1{color:var(--ivory)}
+.bio h1 em{background:linear-gradient(100deg,#f6dcae 0%,#d9ad6f 38%,#fbe7c2 52%,#b98a4f 78%,#ecc994 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.lead{color:#cfc8bc}
+
+/* Buttons: polished metal */
+.button,.primary:not(.project-room .primary){background:linear-gradient(180deg,#f2d6a8,#d3a86b);color:#17120b;
+ box-shadow:inset 0 1px 0 #fff6,inset 0 -1px 0 #0003,0 10px 30px -12px #e7c39266}
+.button:hover{background:linear-gradient(180deg,#fff1d9,#e7c392)}
+.resume{background:#ffffff06;border-color:#e7c39259;backdrop-filter:blur(6px)}
+.line{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1),color .25s}
+.line:hover{background-size:100% 1px}
+
+/* Project rooms: framed like objects in a vitrine */
+.project-room{padding:clamp(20px,2.6vw,44px);border-radius:28px;background:
+ linear-gradient(160deg,#ffffff08,#ffffff02 40%,transparent),#0c0b0a!important;
+ border:1px solid #ffffff12;box-shadow:inset 0 1px 0 #ffffff0d,0 50px 120px -60px #000}
+.project-room .device-stage,.case-screen{
+ border:1px solid color-mix(in srgb,var(--accent,#e7c392) 30%,transparent);border-radius:20px;
+ background:
+  radial-gradient(90% 70% at 20% 0%,color-mix(in srgb,var(--accent,#e7c392) 22%,transparent),transparent 70%),
+  linear-gradient(132deg,var(--wash,#3a2c1d),#0e0d0b 100%);
+ box-shadow:inset 0 1px 0 #ffffff26,inset 0 0 0 6px #00000026,0 40px 80px -30px #000c,0 0 0 1px #00000080}
+.project-room .device-stage:after,.case-screen:after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 35%,#ffffff1a 48%,transparent 60%);translate:-120% 0}
+.project-room .device-stage :is(img,video),.case-screen :is(img,video){border-radius:10px;box-shadow:0 2px 0 #ffffff14 inset,0 24px 50px -16px #000d}
+@media(prefers-reduced-motion:no-preference){
+ .project-room .device-stage:after,.case-screen:after{transition:translate 1.3s cubic-bezier(.2,.7,.2,1)}
+ .project-room .device-stage:hover:after,.case-screen:hover:after{translate:120% 0}
+}
+.proof-note{border-left:0;padding:16px 20px;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent,#e7c392) 10%,transparent),transparent 80%);
+ box-shadow:inset 1px 0 0 var(--accent,#e7c392)}
+.proof-note strong{font-family:var(--display-face);font-weight:500;font-size:1.15rem;letter-spacing:-.01em}
+.tabs{border-bottom:0;position:relative}
+.tabs:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold-rule);opacity:.6}
+.tabs button{font-family:var(--display-face);font-size:clamp(1.05rem,1.4vw,1.35rem);letter-spacing:-.01em}
+
+/* About + notes */
+details{border-top-color:#e7c39222}
+summary{list-style:none;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"";width:9px;height:9px;flex:none;border:1px solid currentColor;rotate:45deg;transition:rotate .35s,background-color .35s}
+details[open]>summary:before{rotate:225deg;background:currentColor}
+
+/* Contact finale */
+#contact h2{color:var(--ivory)}
+#contact h2 em{background:linear-gradient(100deg,#f6dcae,#cf9f60 45%,#fbe7c2 60%,#b98a4f);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+@media(min-width:901px){#contact{min-height:56svh}}
+
+/* Dialogs */
+dialog{background:linear-gradient(170deg,#1b1915,#11100e);border-color:#e7c39233;box-shadow:inset 0 1px 0 #ffffff12,0 60px 140px #000c}
+
+/* Selection + scrollbar */
+::selection{background:#e7c392;color:#14110d}
+html{scrollbar-color:#5a4632 var(--obsidian)}
+
+@media(max-width:700px){
+ .project-room{padding:14px;border-radius:20px;margin-inline:-2%}
+ body:before{opacity:.04}
+}
+@media(prefers-reduced-transparency:reduce){#top{backdrop-filter:none;background:var(--obsidian)}body:before{display:none}}
+@media(forced-colors:active){.bio h1 em,#contact h2 em{color:CanvasText;background:none}}
+
+/* Let the ambient light pass behind reading blocks; the sculpture keeps its own column. */
+@media(min-width:901px){.tabs,.split p,.split details{background:transparent}}
