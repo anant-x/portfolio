@@ -128,3 +128,31 @@ html{scrollbar-color:#5a4632 var(--obsidian)}
 
 /* Let the ambient light pass behind reading blocks; the sculpture keeps its own column. */
 @media(min-width:901px){.tabs,.split p,.split details{background:transparent}}
+
+/* Gallery rooms sit in front of a live scene, not inside opaque project cards. */
+.immersive-gallery::before,.immersive-gallery::after,.immersive-gallery main::before{display:none}
+.immersive-gallery .project-room{
+ background:none!important;border:0;border-top:1px solid #edcfaa46;border-radius:0;
+ box-shadow:none;margin-inline:auto;padding-inline:var(--room-gutter);
+ padding-block:clamp(6.5rem,15vh,11rem)
+}
+.immersive-gallery .project-room .device-stage{
+ background:#1513104d;border-color:#e7c39245;box-shadow:0 1rem 2.4rem #08060459
+}
+.immersive-gallery .gallery-view-controls{
+ position:fixed;z-index:7;right:clamp(.75rem,3vw,2rem);bottom:max(1rem,env(safe-area-inset-bottom));
+ display:flex;gap:.2rem;padding:.2rem;border:1px solid #e7c39255;border-radius:9px;background:#18140ff2
+}
+.immersive-gallery .gallery-view-controls[hidden]{display:none}
+.gallery-view-controls button{
+ min-height:44px;padding:.35rem .65rem;color:#efe1c7;background:transparent;
+ border:0;border-radius:6px;font:inherit;cursor:pointer
+}
+.gallery-view-controls button[aria-pressed=true]{background:#dec097;color:#23170b}
+.gallery-view-controls button:focus-visible{outline:2px solid #f0c98b;outline-offset:2px}
+@media(min-width:1140px){.immersive-gallery .project-room{padding-right:clamp(8.4rem,12vw,12rem)}}
+@media(max-width:900px){.immersive-gallery .project-room{padding-block:6.2rem}}
+@media(max-width:540px){
+ .immersive-gallery .gallery-view-controls{right:50%;transform:translateX(50%);white-space:nowrap}
+ .immersive-gallery .scene-footer{bottom:4.8rem}
+}

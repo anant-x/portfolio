@@ -20,13 +20,13 @@
 <link rel="stylesheet" href="gallery/editorial.css">
 <link rel="stylesheet" href="gallery/vendor/lenis.css">
 <script defer src="gallery/vendor/lenis.min.js"></script>
-<script defer src="gallery/gallery.js?v=2"></script>
+<script defer src="gallery/gallery.js?v=3"></script>
 <script defer src="gallery/editorial.js"></script>
 
 <link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="luxe.css">
+<link rel="stylesheet" href="luxe.css?v=2">
 </head>
-<body>
+<body class="immersive-gallery">
 <a class="skip" href="#arrival">Skip to the work</a>
 <div class="architecture" aria-hidden="true"><canvas id="gallery-canvas"></canvas></div>
 <div class="paper-grain" aria-hidden="true"></div>
@@ -44,6 +44,11 @@
  <a href="#vaultview"><b>03</b><span>VaultView</span></a>
  <a href="#contact" class="visually-hidden" tabindex="-1">Contact</a>
 </nav>
+<div class="gallery-view-controls" role="group" aria-label="Rotate the gallery view" hidden>
+ <button type="button" data-view-angle="left" aria-pressed="false">Look left</button>
+ <button type="button" data-view-angle="center" aria-pressed="true">Center</button>
+ <button type="button" data-view-angle="right" aria-pressed="false">Look right</button>
+</div>
 <main>
 <section id="arrival" class="room arrival">
  <div class="room-inner">

@@ -6,6 +6,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const narrow=matchMedia('(max-width: 720px)');
   const canvas=document.querySelector('#gallery-canvas');
+  const viewControls=document.querySelector('.gallery-view-controls');
   const vendorUrl=new URL('vendor/three.min.js',document.currentScript?.src||new URL('gallery/gallery.js',document.baseURI)).href;
   let scrollGoal=0,chapterOffsets=[],active=-1;
   function updateProgress(){
@@ -48,7 +49,10 @@
   const enable=document.querySelector('[data-enable-scene]');
   const constrained=()=>narrow.matches||navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4;
   let bootScheduled=false,booting=false,sceneControls=null,failed=false;
-  function fallback(){document.documentElement.classList.remove('gallery-ready');}
+  function fallback(){
+    document.documentElement.classList.remove('gallery-ready');
+    if(viewControls)viewControls.hidden=true;
+  }
 
   function start(T){
     const light=constrained();
@@ -234,7 +238,17 @@
     const look=[v(-.6,2.22,-4),v(-.45,2.3,-25.1),v(-.25,1.79,-49),v(-.2,2.1,-73),v(-.5,2.2,-95)];
     const path=new T.CatmullRomCurve3(p);
     const gaze=new T.CatmullRomCurve3(look);
-    const currentPos=new T.Vector3(),targetPos=new T.Vector3();
+    const currentPos=new T.Vector3(),targetPos=new T.Vector3(),up=new T.Vector3(0,1,0);
+    let yaw=0,yawGoal=0;
+    if(viewControls){
+      const buttons=[...viewControls.querySelectorAll('button[data-view-angle]')];
+      const angles={left:Math.PI/8,center:0,right:-Math.PI/8};
+      for(const button of buttons)button.addEventListener('click',()=>{
+        yawGoal=angles[button.dataset.viewAngle];
+        for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
+        askFrame();
+      });
+    }
     let shown=scrollGoal,last=0,frameId=0,lost=false,rendered=false;
     let width=0,height=0,ratio=0,compact=narrow.matches;
     function resize(){
@@ -269,11 +283,18 @@
       const t=Math.max(0,Math.min(1,shown/4));
       path.getPoint(t,currentPos);gaze.getPoint(t,targetPos);
       if(compact){currentPos.x+=1.65;targetPos.x+=1.35;}
+      if(reduced.matches||Math.abs(yawGoal-yaw)<.001)yaw=yawGoal;
+      else yaw+=(yawGoal-yaw)*(1-Math.exp(-dt*11));
+      targetPos.sub(currentPos).applyAxisAngle(up,yaw).add(currentPos);
       camera.position.copy(currentPos);camera.lookAt(targetPos);
       try{renderer.render(scene,camera);}
       catch{failed=true;fallback();renderer.dispose();return;}
-      if(!rendered){document.documentElement.classList.add('gallery-ready');rendered=true;}
-      if(shown!==scrollGoal)askFrame();
+      if(!rendered){
+        document.documentElement.classList.add('gallery-ready');
+        if(viewControls)viewControls.hidden=false;
+        rendered=true;
+      }
+      if(shown!==scrollGoal||yaw!==yawGoal)askFrame();
     }
     addEventListener('scroll',askFrame,{passive:true});
     addEventListener('resize',resize,{passive:true});
