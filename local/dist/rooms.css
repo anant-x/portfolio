@@ -1,0 +1,69 @@
+.prep-room,.case-prepsetu{--accent:#efc695;--wash:#644328}
+.sports-room,.case-sports{--accent:#9bdfc1;--wash:#205b4c}
+.vault-room,.case-vaultview{--accent:#bcb8ff;--wash:#423763}
+.project-room .kicker,.project-room em,.project-room .proof-note strong,.project-room figcaption span:first-child,.project-room .tools button{color:var(--accent)}
+.project-room .proof-note{border-color:var(--accent)}
+.project-room .primary{background:var(--accent);color:#121110}
+.project-room .primary:hover{background:#fff5e8;color:#121110}
+.project-room .device-stage,.case-screen{
+ display:block;position:relative;overflow:hidden;aspect-ratio:auto;
+ padding:clamp(12px,1.55vw,26px);border:1px solid #ffffff24;border-radius:16px;
+ background:linear-gradient(132deg,var(--wash),#131311 105%);
+ box-shadow:inset 0 1px 0 #ffffff17,0 18px 48px #0003;
+}
+.project-room .device-stage :is(img,video),.case-screen :is(img,video){
+ display:block;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;
+ border-radius:7px;box-shadow:0 9px 25px #0005;transform:none;scale:1;
+}
+.project-room .device-stage video,.case-screen video{aspect-ratio:960/700}
+.project-room .device-stage:hover img{scale:1.012}
+.project-room figcaption,.case-figure figcaption{font:400 .875rem/1.5 "Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;gap:9px}
+.project-room figcaption{display:flex;flex-wrap:wrap;justify-content:space-between}
+.project-room figcaption span:last-child{text-align:left}
+.project-room .room-links{gap:12px 20px}
+.tools button,.room-links a,.case-links a,.case-footer a{min-height:44px;display:inline-flex;align-items:center}
+.project-room .room-links a:not(.primary){padding-bottom:0}
+.case-study h1,.case-study h2,.case-study h3{font-family:"Times New Roman",serif;font-weight:400;letter-spacing:-.045em}
+.case-study .case-head h1{font-size:clamp(3rem,10.5vw,8rem);line-height:1}
+.case-study .case-head{padding-block:clamp(3rem,6vw,5rem) 2rem}
+.case-study .case-row h3{font-size:1.65rem}
+.case-figure{margin:0 0 2.5rem}
+.case-figure figcaption{color:var(--muted);margin-top:14px}
+.case-figure a{display:block}
+.case-links,.case-footer .footline{display:flex;gap:10px 22px;flex-wrap:wrap}
+.case-links a{color:var(--accent)}
+.case-footer .footline{justify-content:flex-start}
+.case-footer a:first-child{margin-right:auto}
+.case-page{background:#0c0c0b;color:#f7f3ea;--muted:#c6c3bc;--line:#ffffff26;--surface:#171613;--bg:#0c0c0b;--ink:#f7f3ea;--display:"Helvetica Neue",Arial,sans-serif}
+.case-page .mast nav{display:flex;flex-wrap:wrap}
+.case-page .mast .brand{font:normal 1.45rem "Times New Roman",serif;letter-spacing:-.04em}
+.case-page .case-row a,.case-figure a{color:var(--accent)}
+.case-page .footline a{color:var(--ink)}
+.case-page .footline a:hover{color:var(--accent)}
+.build-notes details{margin-top:12px;padding:13px 0 0}
+.build-notes h3{font:normal 2.4rem "Times New Roman",serif;letter-spacing:-.04em;margin:32px 0 12px}
+.build-notes summary{min-height:40px}
+.build-notes a{text-decoration:underline;text-underline-offset:4px}
+.build-notes p{margin:6px 0 20px}
+@media(max-width:700px){
+ .case-page .mast{flex-wrap:wrap;gap:.25rem;padding:12px 0}
+ .case-page .mast nav{gap:18px}
+ .case-page .mast nav a{font-size:.875rem}
+ .project-room .device-stage,.case-screen{padding:9px;border-radius:11px}
+ .project-room figcaption{display:block;margin-top:12px}
+ .project-room figcaption span{display:block}
+ .case-study .case-row{grid-template-columns:1fr}
+ .project-room .room-links{font-size:.875rem}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .project-room .device-stage:hover img{scale:1}
+}
+.case-page .case-footer{background:#171612;color:var(--ink);border-top:1px solid var(--line)}
+.case-page .case-row,.case-page .case-evaluation{animation:none}
+.case-page .case-screen a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#guide .portfolio-ai-suggestions{display:flex;flex-wrap:wrap;overflow:visible}
+#guide .portfolio-ai-suggestions button{text-align:left;min-height:44px;line-height:1.4}
+#guide #ai-transcript{max-height:min(34dvh,20rem)}
+#guide .dialog-top{position:sticky;top:-26px;background:#151411;z-index:2;padding-block:10px;margin-bottom:10px}
+@media(max-width:700px){#guide .dialog-top{top:-15px}}
