@@ -20,7 +20,9 @@
     tracing:{name:'Sentry agent tracing repository',url:'https://github.com/anant-x/sentry-agent-tracing',fact:'Sentry Agent Tracing records both sides of an agent’s tool call. In the demo Qwen returned the right argument and a deliberately planted adapter fault changed it. The trace shows the fault, the retry worked, and submission stopped to wait for a person. Anant wrote a DEV article about the original version.'},
     council:{name:'AI Council repository',url:'https://github.com/anant-x/ai-council',fact:'AI Council is a local Mac app and Python tool that puts one question to up to eight AI models. They can answer independently, debate, review or work in a pipeline before a chair writes the decision. Each point links to the reply it came from, and claims citing fewer than two members are flagged.'},
     tpl:{name:'TPL Fan Prediction repository',url:'https://github.com/mayank20222/tplfanprediction',fact:'TPL Fan Prediction is a ball-by-ball cricket prediction prototype built with Mayank.'},
-    videoblitz:{name:'VideoBlitz repository',url:'https://github.com/anant-x/URL-to-Video-Generator',fact:'VideoBlitz is a prototype for turning a product page into a short promo video.'},
+    videoblitz:{name:'URL to Video case study',url:'video.html',fact:'The URL to Video generator (also called VideoBlitz) turns a product or website link into a silent 30-second vertical MP4 in the visitor’s own browser, with no account or API key. Captions come from the page’s own text. More than five websites have asked to publish it on theirs, according to Anant. There is a public demo. The page reader refuses private network addresses. Anant built it with TypeScript, React and Next.js.'},
+    hackathons:{name:'Hackathons and tournaments',url:'./#hackathons',fact:'Anant is preparing BoundaryBench for Future AGI Hacks, best RL environment track; entries close on 15 January 2027. He entered an agent tracing challenge in December 2026 with an article on DEV, and prototyped AgentPay Guard for Stellar Hacks: Full Orbit. He also organized the Boundary Battle cricket tournament. The portfolio does not list any placings or prizes.'},
+    brief:{name:'One-minute brief for hiring managers',url:'brief.html',fact:'The one-minute brief lists five things Anant has built or run, each with a way to check it, four interview topics about things that went wrong, his skills with matching projects, how he uses AI coding agents, and what is not proven yet.'},
     github:{name:'Anant on GitHub',url:'https://github.com/anant-x',fact:'Anant’s public GitHub profile is anant-x.'},
     contact:{name:'Contact links',url:'#contact',fact:'Use the Contact section to reach Anant by email or LinkedIn. The assistant cannot send messages or take actions.'}
   };
@@ -93,7 +95,9 @@
       [/email|contact|linkedin|reach/i,'contact'],
       [/study|student|education|university|polyu|who|about|hong kong/i,'profile'],
       [/github|repository/i,'github'],
-      [/video/i,'videoblitz']
+      [/video|\burl\b/i,'videoblitz'],
+      [/hackathon|competition|contest|prize/i,'hackathons'],
+      [/hire|hiring|recruit|why should/i,'brief']
     ];
     let ids=topics.filter(([pattern])=>pattern.test(question)).map(([,id])=>id);
     if(!ids.length && /project|built|work|extension/i.test(question)) ids=['operator','boundarybench','prepsetu'];
