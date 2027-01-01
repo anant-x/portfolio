@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0c0b">
+<title>URL to Video case study · Anant Arora</title>
+<meta name="description" content="Paste a product link and your browser makes a 30-second vertical video from the page’s own words. No account, no API key.">
+<link rel="canonical" href="https://anantarora.vercel.app/video.html">
+<meta property="og:type" content="article"><meta property="og:title" content="URL to Video case study · Anant Arora">
+<meta property="og:url" content="https://anantarora.vercel.app/video.html"><meta property="og:description" content="Paste a product link and your browser makes a 30-second vertical video from the page’s own words. No account, no API key.">
+<meta property="og:image" content="https://anantarora.vercel.app/gallery/proof/video-share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="URL to Video project title beside a vertical video"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="rooms.css">
+<link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="luxe.css?v=4"><link rel="stylesheet" href="lab.css?v=2">
+<script defer src="film.js"></script>
+</head><body class="case-page case-video">
+<a class="skip" href="#case-main">Skip to content</a>
+<header class="mast frame"><a class="brand" href="./">Anant Arora</a>
+<nav aria-label="Main"><a href="./#work">Work</a><a href="resume.pdf">Résumé</a><a href="mailto:anantarorax@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a></nav></header>
+<main id="case-main" class="frame case-study">
+ <div class="case-head">
+  <p class="kicker">Case study, web app in TypeScript and Next.js</p>
+  <h1>URL to <em>Video</em></h1>
+  <p class="case-intro">Paste a link to a product page. Your browser turns its words and picture into a 30-second vertical video, with no account and no API key.</p>
+  <div class="project-links"><a class="project-primary" href="https://url-to-video-generator-eight.vercel.app/">Make one from your site</a><a href="https://github.com/anant-x/URL-to-Video-Generator">View code</a></div>
+ </div>
+<figure class="case-figure film-pair"><div class="case-screen"><img width="1100" height="722" src="gallery/proof/video-tool.webp" alt="The URL to Video Generator: a field holding the BoundaryBench page address, a Generate Video button, and a finished video ready to download"></div><div class="film-frame"><video src="gallery/proof/video.mp4" poster="gallery/proof/video-poster.webp" width="720" height="1280" muted playsinline loop preload="none" controls data-film aria-label="The finished video: the BoundaryBench page’s title, headings and address, one after another"></video></div><figcaption>A real run of the public demo on 1 January 2027, using my BoundaryBench page. It took about five seconds to make 30 seconds of video.</figcaption></figure>
+<nav class="case-nav" aria-label="In this case study"><a href="#asked">Who asked for it</a><a href="#browser">No key needed</a><a href="#safety">Opening any link</a><a href="#limits">Limits</a></nav>
+ <section id="asked" class="case-row">
+  <div><h2>More than five sites asked.</h2></div>
+  <div><p>More than five websites have asked to publish the generator on theirs.</p><p>The code is public, and the demo is open to anyone. Try it on your own page before you believe me.</p></div>
+ </section>
+ <section id="browser" class="case-row">
+  <div><h2>The browser does the work.</h2></div>
+  <div class="case-steps"><p>The first version needed a script-writing API and a rendering service before it made anything. Most people who open a demo have neither, so I changed what happens by default.</p>
+   <div><h3>720 frames, drawn on the spot</h3><p>The page draws every frame on a canvas and encodes it to H.264 with the browser’s own video encoder. The finished MP4 never touches a server.</p></div>
+   <div><h3>Your words, not invented ones</h3><p>Captions come from the page’s title, headings and description. Nothing makes up a claim about your product to fill a slide.</p></div>
+   <div><h3>More if you want it</h3><p>With API keys on your own server, it can also write a script, add a voice and render through HyperFrames or Remotion.</p></div>
+   <p class="case-source"><a href="https://github.com/anant-x/URL-to-Video-Generator/blob/main/lib/browser-video.ts">Browser renderer</a></p></div>
+ </section>
+ <section id="safety" class="case-row">
+  <div><h2>“Any link” is a risky input.</h2></div>
+  <div class="case-steps"><p>A server that fetches whatever address it’s given can be pointed at private machines. So the page reader is strict.</p>
+   <div><h3>Check, then connect to what was checked</h3><p>It resolves the name, refuses if any address is private, and connects only to the address it checked. Every redirect goes through the same test.</p></div>
+   <div><h3>Small and brief</h3><p>It reads at most 1.5 MB of a page, gives up after 8 seconds and follows up to four redirects.</p></div>
+   <p class="case-source"><a href="https://github.com/anant-x/URL-to-Video-Generator/blob/main/lib/public-page.ts">Page reader</a><a href="https://github.com/anant-x/URL-to-Video-Generator/blob/main/test/generator.test.ts">Tests</a></p></div>
+ </section>
+ <section id="limits" class="case-row">
+  <div><h2>What it doesn’t do yet</h2></div>
+  <div><p>Videos made in the browser are silent, and the browser has to support H.264 encoding. Every video uses the same template.</p><p>It can only use what the page says. Plain headings make a plain video.</p><p class="case-source"><a href="./#hackathons">Hackathons and tournaments</a><a href="boundarybench.html">Next: BoundaryBench</a></p></div>
+ </section>
+</main>
+<footer class="case-footer"><div class="frame footline"><a href="./#work">All projects</a><a href="resume.pdf">Résumé</a><a href="mailto:anantarorax@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a></div></footer>
+</body></html>

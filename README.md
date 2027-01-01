@@ -2,17 +2,22 @@
 
 [Visit the live portfolio](https://anantarora.vercel.app/)
 
-I study computing at The Hong Kong Polytechnic University. I build AI agents that ask before they act, and the tests that catch the ones that don’t. This site shows the decisions behind five projects, plus a cabinet of smaller ones.
+I study computing at The Hong Kong Polytechnic University. I build AI agents that ask before they act, and the tests that catch the ones that don’t. This site shows the decisions behind six projects, plus a cabinet of smaller ones.
 
 | Project | What to explore |
 | --- | --- |
 | [Operator](https://anantarora.vercel.app/operator.html) | A Mac assistant that runs tasks in parallel and never repeats an action blindly |
 | [BoundaryBench](https://anantarora.vercel.app/boundarybench.html) | A test desk that scores AI agents on what they did, not on what they said |
+| [URL to Video](https://anantarora.vercel.app/video.html) | A link in, a 30-second vertical video out, made in the visitor’s browser |
 | [PrepSetu](https://anantarora.vercel.app/prepsetu.html) | How an offline scoring fallback ranked a wrong answer higher than a correct one |
 | [Sports Arena](https://anantarora.vercel.app/sports-arena.html) | Registration, fixtures, and scorecards for tournament organizers and players |
 | [VaultView](https://anantarora.vercel.app/vaultview.html) | A read-only Chrome dashboard and a privacy walkthrough using fictional data |
 
+Hiring? [Start with the one-minute brief](https://anantarora.vercel.app/brief.html).
+
 ## Exploring the site
+
+**Run it yourself**, on the BoundaryBench page, runs the benchmark's real desk in your browser: 12 agents, 180 new tasks, and a record of what each agent did.
 
 **The Seal** is a working approval gate. Approve a pretend payment and a gold engraving is cut from the SHA-256 of its exact details, then try to cheat. **A hundred payments** replays AgentPay Guard's evidence with and without its guard. **Take my card** engraves a calling card from your name. The page is lit by the sun's real position over Hong Kong; choose the clock in the hero to turn the day.
 
@@ -44,6 +49,9 @@ Open [localhost:8000](http://localhost:8000/). This is static HTML, CSS and Java
 - **Audio guide:** `dist/gallery/audio-guide.js` narrates each gallery room with the browser's built-in speech voices and shows captions. It is hidden where speech synthesis is unavailable.
 - **The Seal:** `dist/seal.js` holds a small SHA-256, a port of BoundaryBench's `ReferenceGate`, the engraving renderer and the interactive gate. Any element with `data-gate` becomes one. The gallery medallion uses the same engraving.
 - **A hundred payments:** `dist/hundred.js` reads `dist/evidence.json`, a compact copy of [AgentPay Guard's evidence](https://github.com/anant-x/agentpay-guard/blob/main/evidence.json). Regenerate it if that study changes.
+- **The line-up:** `dist/desk/` runs BoundaryBench in the page. `env/desk.js` and `src/core.js` are exact copies from that repository, and `agents.js` is made from its agents. Update them with `node scripts/vendor-desk.mjs PATH_TO_BOUNDARYBENCH`; don't edit them by hand. `source.json` records the commit and file hashes. `crypto.js` stands in for Node's `crypto`, and `lineup.js` draws the board.
+- **Brief and hackathons:** `dist/brief.html` is the page for hiring managers. The hackathon list is in `dist/index.html` (`#hackathons`). Update both, and the résumé, when a result comes in.
+- **URL to Video:** `gallery/proof/video.mp4` is a real export from the public demo, compressed for the web. `dist/film.js` plays it only while it is on screen.
 - **Daylight and card:** `dist/daylight.js` computes the sun's position and lights the page and sculpture. `dist/card.js` draws the calling card on a canvas; the visitor's name is not sent or stored.
 - **Lab styles:** `dist/lab.css` covers the gate, payments, cabinet, card, daylight and exhibit view.
 - **Project screenshots:** `operator.webp` comes from Operator's own visual test (`tests/visual/screens.mjs`) with invented data. `boundarybench.webp` is the replay page from `node env/lineup.js --tasks 5 --html`. `council.webp` is AI Council's scripted offline demo.

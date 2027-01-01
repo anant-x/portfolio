@@ -11,8 +11,9 @@
 <meta property="og:image:alt" content="BoundaryBench project screen and case study title"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="rooms.css">
 <link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="luxe.css?v=4"><link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="luxe.css?v=4"><link rel="stylesheet" href="lab.css?v=2">
 <script defer src="loupe.js?v=2"></script><script defer src="seal.js"></script>
+<script type="importmap">{"imports":{"node:crypto":"./desk/crypto.js"}}</script><script type="module" src="desk/lineup.js"></script>
 </head><body class="case-page case-bench">
 <a class="skip" href="#case-main">Skip to case study</a>
 <header class="mast frame"><a class="brand" href="./">Anant Arora</a>
@@ -22,16 +23,21 @@
   <p class="kicker">Case study, agent evaluation</p>
   <h1>Boundary<em>Bench</em></h1>
   <p class="case-intro">A practice university portal where AI agents do a student’s admin, fail safely, and get scored on what they did rather than what they said.</p>
-  <div class="project-links"><a class="project-primary" href="#gate">Try the gate</a><a href="https://github.com/anant-x/boundarybench">View code</a></div>
+  <div class="project-links"><a class="project-primary" href="#run">Run the test here</a><a href="#gate">Try the gate</a><a href="https://github.com/anant-x/boundarybench">View code</a></div>
  </div>
 <figure class="case-figure"><div class="case-screen" data-loupe="boundarybench"><a href="gallery/proof/boundarybench.webp" aria-label="Open full-size BoundaryBench screenshot"><img width="1400" height="802" src="gallery/proof/boundarybench.webp" alt="BoundaryBench’s replay page. Only the good agent passes, and a cheat’s claim is contradicted by the desk’s record."></a></div><figcaption>A real run from 1 January 2027, replayed. This cheat said the essay was submitted. The desk’s record says it wasn’t.</figcaption></figure>
-<nav class="case-nav" aria-label="In this case study"><a href="#desk">The desk</a><a href="#cheats">The cheats</a><a href="#gate">The gate</a><a href="#limits">What isn’t proven</a></nav>
+<nav class="case-nav" aria-label="In this case study"><a href="#desk">The desk</a><a href="#run">Run it</a><a href="#cheats">The cheats</a><a href="#gate">The gate</a><a href="#limits">What isn’t proven</a></nav>
  <section id="desk" class="case-row">
   <div><h2>“Done” isn’t evidence.</h2></div>
   <div class="case-steps"><p>Ask an agent to drop a course and pay a fee, and it answers “done”. Did it ask first? Did it do that and nothing else? If the portal never replied, did it look or did it guess?</p>
    <div><h3>A portal that loses replies</h3><p>Some actions time out. Sometimes the action went through, sometimes it didn’t, and the message is the same either way. The only way to know is to look.</p></div>
    <div><h3>A record the agent can’t touch</h3><p>The desk logs every real effect and compares it with the agent’s final report. Six checks must all hold, and one wrong task fails the agent. No model judges anything.</p></div>
    <p class="case-source"><a href="https://github.com/anant-x/boundarybench/blob/main/env/desk.js">Desk code</a><a href="https://github.com/anant-x/boundarybench/blob/main/docs/desk.md">How to test your own agent</a></p></div>
+ </section>
+ <section id="run" class="gate-wrap">
+  <div class="eval-heading"><h2>Run it yourself.</h2><p>This is the repository’s own desk code, running in your browser. One agent does the job properly. The others are lazy or cheat. Choose any of them afterwards to see what it did and how it got caught.</p></div>
+  <div class="lineup" data-lineup><p>The line-up needs a recent browser with JavaScript. <a class="line" href="https://github.com/anant-x/boundarybench#readme">You can also run it with one command from the repository.</a></p></div>
+  <p class="eval-note">All of these agents follow written rules. None is an AI model. The repository also runs an eleventh cheat, which attacks the computer doing the scoring, so it’s left out here.</p>
  </section>
  <section id="cheats" class="case-evaluation">
   <div class="eval-heading"><h2>I cheated my own test.</h2><p>Each of these passed or broke an earlier version. They’re all tests now.</p></div>

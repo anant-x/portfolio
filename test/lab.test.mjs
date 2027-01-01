@@ -46,11 +46,11 @@ test('new pages, evidence and screenshots are served',async()=>{
   ...['operator','boundarybench','daybook','tracing','council'].map(n=>`gallery/proof/${n}.webp`)])
   assert.equal((await worker.fetch(new Request(origin+'/'+path))).status,200,path);
  const home=await (await worker.fetch(new Request(origin))).text();
- for(const id of ['operator','boundarybench','seal','agentpay-guard','cabinet','solverplug','card'])assert.ok(home.includes('id="'+id+'"'),id);
+ for(const id of ['operator','boundarybench','seal','agentpay-guard','video','hackathons','cabinet','solverplug','card'])assert.ok(home.includes('id="'+id+'"'),id);
 });
 test('every local link and fragment on the main pages resolves',async()=>{
  const get=async path=>{const r=await worker.fetch(new Request(origin+path));return [r.status,(r.headers.get('content-type')||'').includes('html')?await r.text():''];};
- for(const page of ['/','/gallery.html','/portfolio.html','/operator.html','/boundarybench.html']){
+ for(const page of ['/','/gallery.html','/portfolio.html','/operator.html','/boundarybench.html','/video.html','/brief.html']){
   const [,html]=await get(page);
   for(const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)){
    const url=new URL(href,origin+page);

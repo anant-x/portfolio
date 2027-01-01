@@ -26,17 +26,18 @@
 <link rel="stylesheet" href="portfolio-assistant.css">
 <link rel="stylesheet" href="journey.css?v=3">
 <script defer src="home.js?v=3"></script>
-<script defer src="portfolio-assistant.js?v=5"></script>
+<script defer src="portfolio-assistant.js?v=6"></script>
 <script defer src="journey.js?v=3"></script>
 <script defer src="loupe.js?v=2"></script>
 <script defer src="daylight.js"></script>
 <script defer src="seal.js"></script>
 <script defer src="hundred.js"></script>
 <script defer src="card.js"></script>
+<script defer src="film.js"></script>
 <link rel="stylesheet" href="rooms.css">
 <link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="luxe.css?v=4">
-<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="lab.css?v=2">
 </head>
 <body>
 <a href="#work" class="skip">Skip to work</a>
@@ -57,13 +58,13 @@
   <p class="label status">Open to internships</p>
   <h1 id="name">Anant<br> <em>Arora.</em></h1>
   <p class="lead">I study computing at Hong Kong PolyU. I build AI agents that ask before they act, and the tests that catch the ones that don’t.</p>
-  <div class="actions"><a class="button" href="#work">View my work</a><a class="line" href="#seal">Cheat my gate</a><a class="line" href="gallery.html">Enter 3D gallery</a><a class="line" data-enable-scene href="?view=3d" hidden>Enable 3D sculpture</a></div>
+  <div class="actions"><a class="button" href="#work">View my work</a><a class="line" href="brief.html">Hiring? Read the one-minute brief</a><a class="line" href="#seal">Cheat my gate</a><a class="line" href="gallery.html">Enter 3D gallery</a><a class="line" data-enable-scene href="?view=3d" hidden>Enable 3D sculpture</a></div>
  </div>
  <div class="rail"><a class="label" href="#work"><i></i>Scroll to explore</a><button class="pause" hidden aria-label="Pause sculpture motion"><span aria-hidden="true"></span></button><span class="label"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="4" ry="8.5"/><path d="M1 10h18"/></svg> Hong Kong <time></time></span></div>
 </section>
 <section id="work" class="block">
  <div class="heading"><div><h2>Selected <em>work</em></h2><a class="line" href="gallery.html">Explore the 3D gallery</a></div><div class="shape-stop" aria-hidden="true"></div></div>
- <nav class="tabs room-index" aria-label="Projects"><a href="#operator">Operator</a><a href="#boundarybench">BoundaryBench</a><a href="#prepsetu">PrepSetu</a><a href="#sports">Sports Arena</a><a href="#vaultview">VaultView</a><a href="#cabinet">The cabinet</a><span class="loupe-hint" hidden>Hover a screenshot to inspect it with the loupe</span></nav>
+ <nav class="tabs room-index" aria-label="Projects"><a href="#operator">Operator</a><a href="#boundarybench">BoundaryBench</a><a href="#prepsetu">PrepSetu</a><a href="#sports">Sports Arena</a><a href="#vaultview">VaultView</a><a href="#video">URL to Video</a><a href="#cabinet">The cabinet</a><span class="loupe-hint" hidden>Hover a screenshot to inspect it with the loupe</span></nav>
 <section id="operator" class="room project-room operator-room" aria-labelledby="operator-title">
  <div class="room-inner">
   <p class="kicker">Mac app and Chrome extension, JavaScript</p>
@@ -87,7 +88,7 @@
   <p class="room-copy">A practice university portal where an AI agent does a student’s admin. The desk keeps its own record, so an agent is scored on what it did and never on what it said.</p>
   <div class="proof-note"><strong>I attacked my own scoring</strong><p>Four cheats fooled or broke earlier versions. One changed its score in memory through the debugger. Each is now a test.</p></div>
   <dl class="spec"><div><dt>Cheating or idle agents</dt><dd>12</dd></div><div><dt>How many of them pass</dt><dd>0</dd></div><div><dt>Attacks the gate blocks</dt><dd>14<small>/14</small></dd></div></dl>
-  <div class="room-links"><a class="primary" href="boundarybench.html">Read the case study</a><a href="#seal">Try the gate</a><a href="https://github.com/anant-x/boundarybench">Code</a></div>
+  <div class="room-links"><a class="primary" href="boundarybench.html">Read the case study</a><a href="boundarybench.html#run">Run the test here</a><a href="https://github.com/anant-x/boundarybench">Code</a></div>
  </div>
  <figure class="project-visual">
   <a class="device-stage" data-loupe="boundarybench" href="boundarybench.html" aria-label="Open the BoundaryBench case study">
@@ -157,6 +158,13 @@
  <div class="hundred-head" id="agentpay-guard"><h3>A hundred payments, one rule apart</h3><p>For <a class="line" href="https://github.com/anant-x/agentpay-guard">AgentPay Guard</a>, a small local Qwen model read 100 made-up payment requests. The proposals stay the same here. Only the last step changes: pay whatever the agent says, or ask a spending policy first.</p></div>
  <div class="hundred" data-hundred><p>Trusting every proposal approved 68 payments that should have been stopped or checked. The guard approved none of those, and missed the same single valid payment.</p></div>
 </section>
+<section id="video" class="lab film" aria-labelledby="video-title">
+ <div class="film-frame"><video src="gallery/proof/video.mp4" poster="gallery/proof/video-poster.webp" width="720" height="1280" muted playsinline loop preload="none" controls data-film aria-label="A 30-second vertical video made from the BoundaryBench page: its title, its headings and the site address, one after another"></video></div>
+ <div class="film-copy"><h2 id="video-title">Paste a link, <em>get a video.</em></h2>
+  <p>Give it a product page and your browser makes a 30-second vertical video from the page’s own words and picture. It needs no account and no API key. This one came from my BoundaryBench page in about five seconds.</p>
+  <p class="film-asked"><strong>More than five</strong> websites have asked to publish it on theirs.</p>
+  <p class="film-links"><a class="button" href="https://url-to-video-generator-eight.vercel.app/">Make one from your site</a><a class="line" href="video.html">How it works</a><a class="line" href="https://github.com/anant-x/URL-to-Video-Generator">Code</a></p></div>
+</section>
 <section id="cabinet" class="lab" aria-labelledby="cabinet-title">
  <div class="lab-head"><h2 id="cabinet-title">The <em>cabinet.</em></h2><div><p>Smaller projects and experiments, one to a drawer.</p></div></div>
  <div class="cabinet">
@@ -165,7 +173,6 @@
   <details name="cabinet"><summary><span>AI Council</span><i>Mac app, Python and SwiftUI</i></summary><div class="tray"><img src="gallery/proof/council.webp" width="1100" height="692" loading="lazy" decoding="async" alt="AI Council’s decision screen in its offline demo, with each claim linked to the member reply behind it"><div><p>Put one question to up to eight AI models. They can answer separately, debate or review each other before a chair writes the decision.</p><p>Each point links to the reply it came from. Claims backed by fewer than two members are flagged. This screen shows the scripted offline demo.</p><p class="tray-links"><a class="line" href="https://github.com/anant-x/ai-council">Code</a></p></div></div></details>
   <details name="cabinet" id="solverplug"><summary><span>SolverPlug</span><i>Chrome extension</i></summary><div class="tray plain"><div><p>Helps review supported forms. Its economics calculator works through cost tables locally, without an AI key, and flags ambiguous answers. You press submit, never the extension.</p><p class="tray-links"><a class="line" href="https://github.com/anant-x/solverplug">Code</a></p></div></div></details>
   <details name="cabinet"><summary><span>TPL Fan Prediction</span><i>Cricket, built with Mayank</i></summary><div class="tray plain"><div><p>Fans predict the next ball while a match operator moves play along.</p><p class="tray-links"><a class="line" href="https://github.com/mayank20222/tplfanprediction">Shared repo</a></p></div></div></details>
-  <details name="cabinet"><summary><span>VideoBlitz</span><i>Prototype</i></summary><div class="tray plain"><div><p>Turns a product page into a short promo video. Reading the page and rendering the video are separate steps.</p><p class="tray-links"><a class="line" href="https://github.com/anant-x/URL-to-Video-Generator">Code</a></p></div></div></details>
   <details name="cabinet"><summary><span>Shorts Automation</span><i>Python, GitHub Actions</i></summary><div class="tray plain"><div><p>Assembles and uploads vertical videos on a schedule.</p><p class="tray-links"><a class="line" href="https://github.com/anant-x/youtube-shorts-automation">Code</a></p></div></div></details>
   <details name="cabinet"><summary><span>This website</span><i>HTML, CSS, Three.js</i></summary><div class="tray plain"><div><p>No framework. The sculpture, the seal and the gallery are drawn live, and the light follows the sun over Hong Kong.</p><p class="tray-links"><a class="line" href="https://github.com/anant-x/portfolio">Code</a><a class="line" href="#build-notes">Build notes</a></p></div></div></details>
  </div>
@@ -195,13 +202,22 @@
   <li class="now"><time datetime="2026-12-30">30 Dec 2026</time><div><h3>BoundaryBench and Daybook</h3><p>A test desk for AI agents and a local study planner. Next for BoundaryBench is scoring its first real AI model.</p></div><a class="line" href="boundarybench.html">Case study</a></li>
  </ol>
 </section>
+<section id="hackathons" class="lab" aria-labelledby="hackathons-title">
+ <div class="lab-head"><h2 id="hackathons-title">Hackathons and <em>tournaments.</em></h2><div><p>What I’ve entered, and the one I ran.</p></div></div>
+ <ol class="fixtures">
+  <li><p class="fixture-state live">In progress</p><div><h3>Future AGI Hacks</h3><p>BoundaryBench, for the best RL environment track. Entries close on 15 January 2027 and the final is on 23 January.</p></div><a class="line" href="boundarybench.html#run">Run the entry</a></li>
+  <li><p class="fixture-state">December 2026</p><div><h3>Agent tracing challenge</h3><p>I traced a student agent with Sentry and wrote up the broken tool call it exposed. Afterwards I rebuilt the demo around a real local model.</p></div><a class="line" href="https://dev.to/anantx/i-traced-my-proof-gated-student-agent-the-trace-caught-a-broken-tool-call-before-it-caught-me-2m1o">Read the article</a></li>
+  <li><p class="fixture-state">December 2026</p><div><h3>Stellar Hacks: Full Orbit</h3><p>The first AgentPay Guard prototype, with two payments on Stellar’s test network. The hundred-payment study came later.</p></div><a class="line" href="https://github.com/anant-x/agentpay-guard">Code and receipts</a></li>
+  <li><p class="fixture-state">Organizer</p><div><h3>Boundary Battle, TPL 2026</h3><p>A cricket tournament for 40+ participants that brought in over INR 12,000. I ran registration, scheduling and match days.</p></div><a class="line" href="https://github.com/mayank20222/tplfanprediction">The fan game we built</a></li>
+ </ol>
+</section>
 <section id="card" class="lab" aria-label="Calling card"><div class="calling-card" data-card><p>Email me at <a class="line" href="mailto:anantarorax@gmail.com">anantarorax@gmail.com</a>.</p></div></section>
 <section id="contact" class="block">
  <div class="shape-stop" aria-hidden="true"></div>
  <div class="ribbons finale" aria-hidden="true"></div>
  <p class="label status">Open to software engineering and applied AI internships</p>
  <h2>Let’s <em>talk.</em></h2>
- <div class="actions"><a class="line" href="mailto:anantarorax@gmail.com">anantarorax@gmail.com</a><button id="copy" hidden aria-live="polite">Copy email</button></div>
+ <div class="actions"><a class="line" href="brief.html">One-minute brief</a><a class="line" href="mailto:anantarorax@gmail.com">anantarorax@gmail.com</a><button id="copy" hidden aria-live="polite">Copy email</button></div>
 </section>
 </main>
 <footer><a href="resume.pdf">Résumé</a><a href="mailto:anantarorax@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a><a href="https://www.linkedin.com/in/anant-arora-b3aab6269">LinkedIn</a><a href="portfolio.html#ask-anant" data-guide>AI guide</a><a href="portfolio.html">Project index</a><a href="#top">Back to top</a><span class="hallmark" role="img" aria-label="Hallmark: made by Anant Arora in Hong Kong, 2026"><svg viewBox="0 0 120 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M2 4h26v15l-13 8-13-8z"/><rect x="33" y="5" width="28" height="20" rx="10"/><path d="M66 5h30v20H66z"/><path d="M101 15l9-10 9 10-9 10z"/></g><g fill="currentColor" font-family="Bodoni Moda,serif" font-size="10" text-anchor="middle"><text x="15" y="17">AA</text><text x="47" y="18.5">HK</text><text x="81" y="18.5">2026</text><text x="110" y="18.5" font-style="italic">a</text></g></svg></span></footer>
