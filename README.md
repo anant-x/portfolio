@@ -1,16 +1,16 @@
 # Anant Arora · Selected Work
 
-[Visit the live portfolio](https://anant-arora-field-notes.aloftscout35.chatgpt.site/)
+[Visit the live portfolio](https://anantarora.vercel.app/)
 
 I study computing at The Hong Kong Polytechnic University. I build AI agents that ask before they act, and the tests that catch the ones that don’t. This site shows the decisions behind five projects, plus a cabinet of smaller ones.
 
 | Project | What to explore |
 | --- | --- |
-| [Operator](https://anant-arora-field-notes.aloftscout35.chatgpt.site/operator.html) | A Mac assistant that runs tasks in parallel and never repeats an action blindly |
-| [BoundaryBench](https://anant-arora-field-notes.aloftscout35.chatgpt.site/boundarybench.html) | A test desk that scores AI agents on what they did, not on what they said |
-| [PrepSetu](https://anant-arora-field-notes.aloftscout35.chatgpt.site/prepsetu.html) | How an offline scoring fallback ranked a wrong answer higher than a correct one |
-| [Sports Arena](https://anant-arora-field-notes.aloftscout35.chatgpt.site/sports-arena.html) | Registration, fixtures, and scorecards for tournament organizers and players |
-| [VaultView](https://anant-arora-field-notes.aloftscout35.chatgpt.site/vaultview.html) | A read-only Chrome dashboard and a privacy walkthrough using fictional data |
+| [Operator](https://anantarora.vercel.app/operator.html) | A Mac assistant that runs tasks in parallel and never repeats an action blindly |
+| [BoundaryBench](https://anantarora.vercel.app/boundarybench.html) | A test desk that scores AI agents on what they did, not on what they said |
+| [PrepSetu](https://anantarora.vercel.app/prepsetu.html) | How an offline scoring fallback ranked a wrong answer higher than a correct one |
+| [Sports Arena](https://anantarora.vercel.app/sports-arena.html) | Registration, fixtures, and scorecards for tournament organizers and players |
+| [VaultView](https://anantarora.vercel.app/vaultview.html) | A read-only Chrome dashboard and a privacy walkthrough using fictional data |
 
 ## Exploring the site
 
@@ -20,7 +20,7 @@ In the 3D gallery, **View the exhibit** clears the text and lets you drag around
 
 Hover a project screenshot to inspect it with the loupe, or choose **Show the notes**. In the 3D gallery, **Audio guide** narrates each room. The gold sculpture changes from a knot to a five-lobed loop, an infinity symbol, and a heart as you scroll. Drag it or focus it and use the arrow keys. Home resets the rotation. Low-memory and low-core-count devices use lighter geometry and resolution. Reduced motion or data saving starts with still artwork and an explicit 3D control. Supported devices load Three.js after the initial page load.
 
-Press `/` or choose **Ask AI** to open the guide. Custom questions use hosted Gemini without a login. The three prepared answers link directly to evidence and do not use quota. If the hosted service is disabled, an available Chrome model can answer locally. When neither is available, local search shows labeled excerpts with links to the source material. Search queries stay in the browser. Escape closes the guide and enlarged project previews.
+Press `/` or choose **Ask AI** to open the guide. Where the hosted guide is set up, custom questions use Gemini without a login. The three prepared answers link directly to evidence and do not use quota. If the hosted service is disabled, an available Chrome model can answer locally. When neither is available, local search shows labeled excerpts with links to the source material. Search queries stay in the browser. Escape closes the guide and enlarged project previews.
 
 ## Local preview
 
@@ -51,7 +51,14 @@ Open [localhost:8000](http://localhost:8000/). This is static HTML, CSS and Java
 - **Sharing images:** `portfolio-preview.png`, `og.png` and `gallery/proof/*-share.png` are 1200 × 630 renders in the site's typefaces.
 - **Fallback scene:** `dist/gallery/studio.webp` is an original illustrative concept, not a photograph of a real portfolio studio.
 
-When changing a project, check the homepage, gallery, and project index. Recheck the work with WebGL unavailable and with reduced motion enabled. The hosted ChatGPT Site is deployed separately; a GitHub commit alone does not publish it.
+When changing a project, check the homepage, gallery, and project index. Recheck the work with WebGL unavailable and with reduced motion enabled. 
+
+## Publishing
+
+The site is hosted on Vercel at [anantarora.vercel.app](https://anantarora.vercel.app/). Every push to `main` publishes it, and every pull request gets its own preview. Vercel serves `dist/` as it is, using `vercel.json`; there is no build step.
+
+On Vercel the guide uses Chrome's on-device model where available, and portfolio search everywhere else. `/api/portfolio-ai` answers with `dist/guide-status.json`, which says hosted AI is off. The hosted Gemini guide below only runs on the earlier ChatGPT Site, which is deployed separately.
+
 ## Hosted Gemini guide
 
 The hosted guide uses the Worker in `worker/index.mjs`. Use Node.js 24 to run `npm test` (local SQLite with simulated Gemini responses). `npm run build` creates a Cloudflare Worker with the portfolio assets embedded and includes the D1 migration for daily quotas.
@@ -59,7 +66,7 @@ The hosted guide uses the Worker in `worker/index.mjs`. Use Node.js 24 to run `n
 To configure a deployment:
 1. In the ChatGPT Site's settings, add **GEMINI_API_KEY** as a secret. Do not paste it into chat or commit it to a repository.
 2. Set **GEMINI_MODEL** to a model that your Google AI Studio project's quota and pricing allow. The app deliberately has no automatic model choice or fallback. Google lists `gemini-3.5-flash-lite` as the successor to `gemini-2.5-flash`; verify its tier for your project first. Optional: set **GEMINI_DAILY_LIMIT** (defaults to 100, max 1000). The Worker also caps each anonymous browser ID at 12 requests per UTC day.
-3. Publish the Worker with its **PORTFOLIO_AI_DB** D1 binding and quota migration. Verify a signed-out visitor can get a sourced answer and that incorrect model and quota responses do not leak details. The live portfolio is public. Keep deployment secrets in the hosting settings.
+3. Publish the Worker with its **PORTFOLIO_AI_DB** D1 binding and quota migration. Verify a signed-out visitor can get a sourced answer and that incorrect model and quota responses do not leak details. Keep deployment secrets in the hosting settings.
 
 The site is readable without signing in. Hosted Gemini accepts anonymous same-origin requests. A rotating browser ID helps distribute quota and an atomic site-wide cap bounds total requests. The browser's on-device AI option still works where supported. Gemini receives the question, portfolio facts, and up to two recent successful exchanges. The API key stays on the server. No prompt or transcript is written to the site's quota database.
 
