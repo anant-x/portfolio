@@ -9,7 +9,7 @@
     arrival: ['Introduction', [
       'Welcome to the gallery.',
       'Anant Arora studies computing at The Hong Kong Polytechnic University, and builds browser tools, web apps and applied AI products.',
-      'Scroll to walk through three rooms. Each one shows a real interface, and a decision behind it.'
+      'Scroll to walk through five rooms, or let the guide walk you. Each one shows a real interface, and a decision behind it.'
     ]],
     prepsetu: ['Room 01, PrepSetu', [
       'Room one. PrepSetu, an interview practice app for engineering students.',
@@ -27,6 +27,16 @@
       'Room three. VaultView, a Chrome extension for manual balances and public Ethereum addresses.',
       'It never asks you to connect a wallet or sign a transaction.',
       'Privacy Blur hides amounts on screen. The walkthrough uses fictional balances.'
+    ]],
+    operator: ['Room 04, Operator', [
+      'Room four. Operator, an assistant that works across your Mac and your own Chrome.',
+      'The open ring is its mark. The gold bead is the moment it stops, and asks you.',
+      'If a reply is lost halfway through an action, it checks what happened or asks. It never repeats the action blindly.'
+    ]],
+    boundarybench: ['Room 05, BoundaryBench', [
+      'Room five. BoundaryBench, a practice university portal for testing AI agents.',
+      'Twelve agents cheat, or do nothing. None of them pass.',
+      'The medallion is engraved from the word BoundaryBench. Change one letter, and the pattern changes with it.'
     ]],
     contact: ['End of the tour', [
       'That is the end of the tour.',
@@ -49,6 +59,7 @@
     <div class="ag-controls">
      <button class="ag-toggle" type="button">Pause</button>
      <button class="ag-replay" type="button">Replay room</button>
+     <button class="ag-walk" type="button" aria-pressed="false">Walk me through</button>
      <button class="ag-stop" type="button">Stop guide</button>
     </div>
     <div class="ag-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -58,6 +69,8 @@
   const room = box.querySelector('.ag-room'), caption = box.querySelector('.ag-caption');
   const toggle = box.querySelector('.ag-toggle');
 
+  const walk = box.querySelector('.ag-walk'), rooms = Object.keys(TOUR);
+  let walking = false;
   let on = false, paused = false, chapter = null, token = 0;
   const voice = () => {
     const voices = synth.getVoices().filter(v => /^en/i.test(v.lang));
@@ -80,7 +93,7 @@
     let i = 0;
     const next = () => {
       if (run !== token || !on) return;
-      if (i >= lines.length) { box.classList.remove('speaking'); return; }
+      if (i >= lines.length) { box.classList.remove('speaking'); if (walking) setTimeout(() => run === token && step(), 900); return; }
       const text = lines[i++];
       caption.textContent = text;
       const u = new SpeechSynthesisUtterance(text);
@@ -92,6 +105,15 @@
     };
     next();
   }
+  // With "Walk me through" on, the guide moves to the next room when it finishes talking.
+  function setWalk(value) { walking = value; walk.setAttribute('aria-pressed', String(value)); walk.textContent = value ? 'Stop walking' : 'Walk me through'; }
+  function step() {
+    const next = rooms[rooms.indexOf(chapter) + 1];
+    if (!next || !on) { setWalk(false); return; }
+    document.getElementById(next).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  walk.onclick = () => { setWalk(!walking); if (walking && !synth.speaking) step(); };
+  for (const type of ['wheel', 'touchmove']) addEventListener(type, () => walking && setWalk(false), { passive: true });
   function open() {
     on = true;
     start.setAttribute('aria-expanded', 'true');
@@ -100,7 +122,7 @@
     narrate(document.body.dataset.chapter || 'arrival');
   }
   function close() {
-    on = false; token++;
+    on = false; token++; setWalk(false);
     synth.cancel();
     start.setAttribute('aria-expanded', 'false');
     panel.hidden = true;

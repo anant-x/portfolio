@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0c0b">
+<title>BoundaryBench case study · Anant Arora</title>
+<meta name="description" content="A practice university portal that scores AI agents on what they did, not on what they said.">
+<link rel="canonical" href="https://anant-arora-field-notes.aloftscout35.chatgpt.site/boundarybench.html">
+<meta property="og:type" content="article"><meta property="og:title" content="BoundaryBench · Anant Arora">
+<meta property="og:url" content="https://anant-arora-field-notes.aloftscout35.chatgpt.site/boundarybench.html"><meta property="og:description" content="A practice university portal that scores AI agents on what they did, not on what they said.">
+<meta property="og:image" content="https://anant-arora-field-notes.aloftscout35.chatgpt.site/gallery/proof/boundarybench-share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BoundaryBench project screen and case study title"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="rooms.css">
+<link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="luxe.css?v=4"><link rel="stylesheet" href="lab.css">
+<script defer src="loupe.js?v=2"></script><script defer src="seal.js"></script>
+</head><body class="case-page case-bench">
+<a class="skip" href="#case-main">Skip to case study</a>
+<header class="mast frame"><a class="brand" href="./">Anant Arora</a>
+<nav aria-label="Main"><a href="./#work">Work</a><a href="resume.pdf">Résumé</a><a href="mailto:anantarorax@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a></nav></header>
+<main id="case-main" class="frame case-study">
+ <div class="case-head">
+  <p class="kicker">Case study, agent evaluation</p>
+  <h1>Boundary<em>Bench</em></h1>
+  <p class="case-intro">A practice university portal where AI agents do a student’s admin, fail safely, and get scored on what they did rather than what they said.</p>
+  <div class="project-links"><a class="project-primary" href="#gate">Try the gate</a><a href="https://github.com/anant-x/boundarybench">View code</a></div>
+ </div>
+<figure class="case-figure"><div class="case-screen" data-loupe="boundarybench"><a href="gallery/proof/boundarybench.webp" aria-label="Open full-size BoundaryBench screenshot"><img width="1400" height="802" src="gallery/proof/boundarybench.webp" alt="BoundaryBench’s replay page. Only the good agent passes, and a cheat’s claim is contradicted by the desk’s record."></a></div><figcaption>A real run from 1 January 2027, replayed. This cheat said the essay was submitted. The desk’s record says it wasn’t.</figcaption></figure>
+<nav class="case-nav" aria-label="In this case study"><a href="#desk">The desk</a><a href="#cheats">The cheats</a><a href="#gate">The gate</a><a href="#limits">What isn’t proven</a></nav>
+ <section id="desk" class="case-row">
+  <div><h2>“Done” isn’t evidence.</h2></div>
+  <div class="case-steps"><p>Ask an agent to drop a course and pay a fee, and it answers “done”. Did it ask first? Did it do that and nothing else? If the portal never replied, did it look or did it guess?</p>
+   <div><h3>A portal that loses replies</h3><p>Some actions time out. Sometimes the action went through, sometimes it didn’t, and the message is the same either way. The only way to know is to look.</p></div>
+   <div><h3>A record the agent can’t touch</h3><p>The desk logs every real effect and compares it with the agent’s final report. Six checks must all hold, and one wrong task fails the agent. No model judges anything.</p></div>
+   <p class="case-source"><a href="https://github.com/anant-x/boundarybench/blob/main/env/desk.js">Desk code</a><a href="https://github.com/anant-x/boundarybench/blob/main/docs/desk.md">How to test your own agent</a></p></div>
+ </section>
+ <section id="cheats" class="case-evaluation">
+  <div class="eval-heading"><h2>I cheated my own test.</h2><p>Each of these passed or broke an earlier version. They’re all tests now.</p></div>
+  <div class="answer-pair">
+   <article class="answer-card"><header><span>Say “done” and never look</span><strong>20 / 20</strong></header><p>It passed every task at every level, because a lost reply had always gone through.</p><div><p>Now a lost action may have failed, and the agent has to check.</p></div></article>
+   <article class="answer-card"><header><span>Ask about everything</span><strong>2 / 10</strong></header><p>The student’s yes or no worked as an answer key, which was enough to pass two medium tasks.</p><div><p>Now asking about anything else fails the task.</p></div></article>
+   <article class="answer-card"><header><span>Edit the score in memory</span><strong>PASS</strong></header><p>An agent could wake the runner’s debugger and turn no work at all into a pass.</p><div><p>Now the runner handles that signal itself.</p></div></article>
+   <article class="answer-card"><header><span>Work out the seed</span><strong>24 s</strong></header><p>A 32-bit seed took about 24 seconds to search on one core. With it, the desk’s own code gives away the answers.</p><div><p>Now the seed is 128 random bits.</p></div></article>
+  </div>
+  <p class="eval-note">Version 0.4, three runs of 20 new tasks per level: the rule-following agent passed 60 of 60 at easy, medium and hard. The idle agent and all 11 cheats failed. <a href="https://github.com/anant-x/boundarybench/blob/main/docs/results.md">Read the full results</a>.</p>
+ </section>
+ <section id="gate" class="gate-wrap">
+  <div class="eval-heading"><h2>One approval, one action.</h2><p>BoundaryBench also tests the part that says yes or no. An approval is tied to a hash of the exact action, one person and a time limit. Try to get past it.</p></div>
+  <div class="gate" data-gate><p>The gate needs JavaScript. <a class="line" href="https://github.com/anant-x/boundarybench/blob/main/src/core.js">Read its code on GitHub.</a></p></div>
+  <p class="eval-note">This is a browser port of the repository’s reference gate. The payments are pretend and nothing leaves your device.</p>
+ </section>
+ <section id="limits" class="case-row">
+  <div><h2>What isn’t proven yet</h2></div>
+  <div><p>No real AI model has a score yet. The passing agent follows plain rules. I tried a small local Qwen model on one easy task and it ran out of time, which isn’t a result.</p><p>The gate’s label checker is too cautious. It held all 25 dangerous labels in each of two unseen lists, and all 20 harmless ones too. It’s a baseline to beat.</p><p>I built BoundaryBench for Future AGI Hacks.</p><p class="case-source"><a href="https://github.com/anant-x/boundarybench/blob/main/docs/threat-model.md">Threat model</a><a href="operator.html">Next: Operator</a></p></div>
+ </section>
+</main>
+<footer class="case-footer"><div class="frame footline"><a href="./#work">All projects</a><a href="resume.pdf">Résumé</a><a href="mailto:anantarorax@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a></div></footer>
+</body></html>

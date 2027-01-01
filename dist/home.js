@@ -1,8 +1,3 @@
-const clock = document.querySelector('.rail time');
-const format = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Hong_Kong', hour:'2-digit', minute:'2-digit'});
-function tick() { clock.textContent = format.format(new Date()); }
-tick();
-setInterval(tick, 10000);
 
 const copy = document.querySelector('#copy');
 if (navigator.clipboard) {
@@ -19,3 +14,15 @@ if (navigator.clipboard) {
     reset = setTimeout(() => copy.textContent = 'Copy email', 2500);
   };
 }
+
+// A link to a closed drawer opens it.
+function openDrawer(hash) {
+  const drawer = hash.length > 1 && document.getElementById(hash.slice(1));
+  if (drawer && drawer.tagName === 'DETAILS') drawer.open = true;
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href*="#"]');
+  if (link) openDrawer(link.hash);
+}, true);
+addEventListener('hashchange', () => openDrawer(location.hash));
+openDrawer(location.hash);

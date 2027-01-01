@@ -18,7 +18,7 @@
     started=true;
     try{
       await load('gallery/vendor/three.min.js');
-      await load('sculpture.js');
+      await load('sculpture.js?v=2');
     }catch{ /* The still artwork remains visible. */ }
   }
   function schedule(){

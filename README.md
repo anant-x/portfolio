@@ -2,15 +2,21 @@
 
 [Visit the live portfolio](https://anant-arora-field-notes.aloftscout35.chatgpt.site/)
 
-I study computing at The Hong Kong Polytechnic University and build web apps, browser extensions, and applied AI tools. This site shows the decisions behind three projects.
+I study computing at The Hong Kong Polytechnic University. I build AI agents that ask before they act, and the tests that catch the ones that don’t. This site shows the decisions behind five projects, plus a cabinet of smaller ones.
 
 | Project | What to explore |
 | --- | --- |
+| [Operator](https://anant-arora-field-notes.aloftscout35.chatgpt.site/operator.html) | A Mac assistant that runs tasks in parallel and never repeats an action blindly |
+| [BoundaryBench](https://anant-arora-field-notes.aloftscout35.chatgpt.site/boundarybench.html) | A test desk that scores AI agents on what they did, not on what they said |
 | [PrepSetu](https://anant-arora-field-notes.aloftscout35.chatgpt.site/prepsetu.html) | How an offline scoring fallback ranked a wrong answer higher than a correct one |
 | [Sports Arena](https://anant-arora-field-notes.aloftscout35.chatgpt.site/sports-arena.html) | Registration, fixtures, and scorecards for tournament organizers and players |
 | [VaultView](https://anant-arora-field-notes.aloftscout35.chatgpt.site/vaultview.html) | A read-only Chrome dashboard and a privacy walkthrough using fictional data |
 
 ## Exploring the site
+
+**The Seal** is a working approval gate. Approve a pretend payment and a gold engraving is cut from the SHA-256 of its exact details, then try to cheat. **A hundred payments** replays AgentPay Guard's evidence with and without its guard. **Take my card** engraves a calling card from your name. The page is lit by the sun's real position over Hong Kong; choose the clock in the hero to turn the day.
+
+In the 3D gallery, **View the exhibit** clears the text and lets you drag around the sculpture (arrow keys work too, Escape returns). **Walk me through**, inside the audio guide, moves from room to room by itself.
 
 Hover a project screenshot to inspect it with the loupe, or choose **Show the notes**. In the 3D gallery, **Audio guide** narrates each room. The gold sculpture changes from a knot to a five-lobed loop, an infinity symbol, and a heart as you scroll. Drag it or focus it and use the arrow keys. Home resets the rotation. Low-memory and low-core-count devices use lighter geometry and resolution. Reduced motion or data saving starts with still artwork and an explicit 3D control. Supported devices load Three.js after the initial page load.
 
@@ -36,6 +42,11 @@ Open [localhost:8000](http://localhost:8000/). This is static HTML, CSS and Java
 - **Luxe layer:** `dist/luxe.css` loads last on every page. It sets the typefaces (Bodoni Moda and Hanken Grotesk, self-hosted in `dist/fonts/` under the SIL Open Font License), grain, ambient light, gold rules, the spec plates, timeline and hallmark.
 - **The Loupe:** `dist/loupe.js`. Hovering a project screenshot with a mouse shows a magnifying lens with numbered notes pinned to the interface. "Show the notes" gives the same notes to touch, keyboard and screen-reader users. Pin positions and note text live in the `NOTES` object at the top of the file; each note restates a fact from the case studies. Update them when a screenshot changes.
 - **Audio guide:** `dist/gallery/audio-guide.js` narrates each gallery room with the browser's built-in speech voices and shows captions. It is hidden where speech synthesis is unavailable.
+- **The Seal:** `dist/seal.js` holds a small SHA-256, a port of BoundaryBench's `ReferenceGate`, the engraving renderer and the interactive gate. Any element with `data-gate` becomes one. The gallery medallion uses the same engraving.
+- **A hundred payments:** `dist/hundred.js` reads `dist/evidence.json`, a compact copy of [AgentPay Guard's evidence](https://github.com/anant-x/agentpay-guard/blob/main/evidence.json). Regenerate it if that study changes.
+- **Daylight and card:** `dist/daylight.js` computes the sun's position and lights the page and sculpture. `dist/card.js` draws the calling card on a canvas; the visitor's name is not sent or stored.
+- **Lab styles:** `dist/lab.css` covers the gate, payments, cabinet, card, daylight and exhibit view.
+- **Project screenshots:** `operator.webp` comes from Operator's own visual test (`tests/visual/screens.mjs`) with invented data. `boundarybench.webp` is the replay page from `node env/lineup.js --tasks 5 --html`. `council.webp` is AI Council's scripted offline demo.
 - **Timeline:** the dates in the homepage timeline are each repository's first commit. Edit them in `dist/index.html` (`#timeline`).
 - **Sharing images:** `portfolio-preview.png`, `og.png` and `gallery/proof/*-share.png` are 1200 × 630 renders in the site's typefaces.
 - **Fallback scene:** `dist/gallery/studio.webp` is an original illustrative concept, not a photograph of a real portfolio studio.

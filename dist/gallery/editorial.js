@@ -33,7 +33,7 @@
     if(frame)return;
     frame=requestAnimationFrame(()=>{
       frame=0;
-      const start=rooms[1].offsetTop,end=rooms[3].offsetTop;
+      const start=rooms[1].offsetTop,end=rooms[rooms.length-2].offsetTop;
       const focus=scrollY+Math.min(innerHeight*.28,210);
       const p=Math.min(100,Math.max(0,(focus-start)/(end-start)*100));
       index.style.setProperty('--progress',p.toFixed(2)+'%');

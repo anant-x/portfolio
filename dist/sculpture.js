@@ -64,7 +64,7 @@
   selectPair(0);
   const gold=new T.ShaderMaterial({
     side:T.DoubleSide,
-    uniforms:{grooves:{value:84},blend:{value:0}},
+    uniforms:{grooves:{value:84},blend:{value:0},sunlight:{value:new T.Vector3(1,1,1)},side:{value:-.55}},
     vertexShader:`
       uniform float grooves, blend;
       attribute vec3 along, next_along, next_position, next_normal;
@@ -80,6 +80,8 @@
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
       }`,
     fragmentShader:`
+      uniform vec3 sunlight;
+      uniform float side;
       varying vec3 N, T;
       varying float ribs, ao;
       float band(float x,float width){return exp(-x*x/(width*width));}
@@ -90,7 +92,7 @@
         vec3 micro=normalize(n+b*.135*sin(ribs)*detail);
         vec3 r=reflect(vec3(0.,0.,-1.),micro);
         // Softbox reflections, dark flags and narrow rim strips.
-        float key=dot(r,normalize(vec3(-.55,.72,.44)));
+        float key=dot(r,normalize(vec3(side,.72,.44)));
         float edge=dot(r,normalize(vec3(.9,-.2,.32)));
         float light=.15+.31*max(0.,micro.y)+.18*max(0.,-micro.x);
         light+=1.4*band(1.-key,.24)+1.15*band(1.-edge,.15);
@@ -100,9 +102,17 @@
         light*=mix(1.,.69+.31*cos(ribs),detail)*ao;
         vec3 bronze=vec3(.99,.72,.43)*light;
         vec3 color=mix(bronze,vec3(1.,.967,.87),smoothstep(.76,1.88,light));
-        gl_FragColor=vec4(color,1.);
+        gl_FragColor=vec4(color*sunlight,1.);
       }`
   });
+  // daylight.js reports the sun over Hong Kong; the metal takes its colour and direction.
+  const sunTo=new T.Vector3(1,1,1);let sideTo=-.55;
+  function daylight(){
+    if(!window.hkLight) return;
+    sunTo.fromArray(window.hkLight.metal);
+    sideTo=window.hkLight.side*.85;
+    if(typeof request==='function') request();
+  }
   const mesh = new T.Mesh(tube,gold);
   mesh.frustumCulled=false;
   const scene = new T.Scene();
@@ -238,6 +248,8 @@
     mesh.rotation.x+=(targetX-mesh.rotation.x)*ease;
     mesh.rotation.y+=(targetY-mesh.rotation.y)*ease;
     mesh.rotation.z+=(targetZ-mesh.rotation.z)*ease;
+    gold.uniforms.sunlight.value.lerp(sunTo,ease);
+    gold.uniforms.side.value+=(sideTo-gold.uniforms.side.value)*ease;
     renderer.render(scene,camera);
     if (canvas.hidden) {
       if(renderer.info.programs.some(p=>p.diagnostics?.runnable===false)) return;
@@ -286,5 +298,7 @@
     else return;
     e.preventDefault();request();
   });
+  window.addEventListener('hk-light',daylight);
+  daylight();
   resize();
 })();

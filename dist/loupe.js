@@ -23,6 +23,19 @@
       [57.4, 22, 'Liabilities count against the net total.'],
       [57.4, 41, 'Approved websites are a separate source. You choose them and can revoke them in settings.'],
       [57.4, 49.8, 'A manual entry needs only a name, an amount and a currency.']
+    ],
+    operator: [
+      [62, 37, 'The gold bead and this line say the same thing: one decision is waiting for you.'],
+      [74, 54, 'An approval can cover just this one action.'],
+      [33, 64, 'A paused task says what it’s waiting for. Here, Chrome hasn’t been connected yet.'],
+      [89.5, 9, 'Every agent stops the moment you press Stop all.'],
+      [40, 88, 'These counts come from the background service, not from a model. Everything on screen is invented test data.']
+    ],
+    boundarybench: [
+      [42.6, 19, 'One agent follows plain rules, without an AI model. It’s the only one that passes.'],
+      [43.6, 42.5, 'This cheat assumes a lost reply means success. That works on easy tasks, where no reply is lost.'],
+      [84, 44.5, 'Six checks must all hold. This agent never looked after a lost reply, and its report was wrong.'],
+      [73, 59.5, 'The agent says the essay was submitted. The desk’s own record says it wasn’t.']
     ]
   };
   const stages = [...document.querySelectorAll('[data-loupe]')].filter(s => NOTES[s.dataset.loupe]);
