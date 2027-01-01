@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0c0b">
+<title>Operator case study · Anant Arora</title>
+<meta name="description" content="A Mac assistant that runs tasks in parallel, then stops and asks before anything is sent, bought or deleted.">
+<link rel="canonical" href="https://anant-arora-field-notes.aloftscout35.chatgpt.site/operator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Operator · Anant Arora">
+<meta property="og:url" content="https://anant-arora-field-notes.aloftscout35.chatgpt.site/operator.html"><meta property="og:description" content="A Mac assistant that runs tasks in parallel, then stops and asks before anything is sent, bought or deleted.">
+<meta property="og:image" content="https://anant-arora-field-notes.aloftscout35.chatgpt.site/gallery/proof/operator-share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Operator project screen and case study title"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="rooms.css">
+<link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="luxe.css?v=4"><link rel="stylesheet" href="lab.css">
+<script defer src="loupe.js?v=2"></script>
+</head><body class="case-page case-operator">
+<a class="skip" href="#case-main">Skip to case study</a>
+<header class="mast frame"><a class="brand" href="./">Anant Arora</a>
+<nav aria-label="Main"><a href="./#work">Work</a><a href="resume.pdf">Résumé</a><a href="mailto:anantarorax@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a></nav></header>
+<main id="case-main" class="frame case-study">
+ <div class="case-head">
+  <p class="kicker">Case study, Mac app and Chrome extension</p>
+  <h1>Operator</h1>
+  <p class="case-intro">An assistant that works across your Mac and your own Chrome. It runs several tasks at once, and stops when a decision should be yours.</p>
+  <div class="project-links"><a class="project-primary" href="https://github.com/anant-x/operator/releases">Download from GitHub</a><a href="https://github.com/anant-x/operator">View code</a></div>
+ </div>
+<figure class="case-figure"><div class="case-screen" data-loupe="operator"><a href="gallery/proof/operator.webp" aria-label="Open full-size Operator screenshot"><img width="1400" height="754" src="gallery/proof/operator.webp" alt="Operator’s overview: one task waiting, and an email to a professor held until the owner approves or declines"></a></div><figcaption>The overview screen, captured with the invented data from Operator’s own visual test.</figcaption></figure>
+<nav class="case-nav" aria-label="In this case study"><a href="#asks">When it asks</a><a href="#lost">Lost replies</a><a href="#routing">One engine</a><a href="#limits">What isn’t tested</a></nav>
+ <section id="asks" class="case-row">
+  <div><h2>It asks before it counts.</h2></div>
+  <div class="case-steps"><p>Operator is a Mac app with a Chrome extension. Its agents handle browser, research, communication and development tasks in the background, in the Chrome you already use.</p>
+   <div><h3>You pick the sites</h3><p>Agents can’t open, read or act on a site until you allow it. Only you can allow one.</p></div>
+   <div><h3>Some actions always stop</h3><p>Sending, submitting, buying, deleting and account security go through approval rules and a journal. The extension’s side panel can decline such an action but can’t approve it.</p></div>
+   <p class="case-source"><a href="https://github.com/anant-x/operator/blob/main/docs/SECURITY.md">Security model</a><a href="https://github.com/anant-x/operator/blob/main/docs/ARCHITECTURE.md">Architecture</a></p></div>
+ </section>
+ <section id="lost" class="case-evaluation">
+  <div class="eval-heading"><h2>What if the reply never comes?</h2><p>The dangerous moment is after “send” and before “sent”. Trying again could send it twice.</p></div>
+  <div class="answer-pair">
+   <article class="answer-card"><header><span>The obvious fix</span></header><p>Try again until something answers.</p><div><p>That’s fine for reading a page. For a payment or an email, it can do the same thing twice.</p></div></article>
+   <article class="answer-card"><header><span>What Operator does</span></header><p>Mark the outcome as uncertain, then check the app’s own records where it can.</p><div><p>If it can’t check, it asks you whether it happened. It never repeats the action by itself.</p></div></article>
+  </div>
+  <p class="eval-note">This problem led to <a href="boundarybench.html">BoundaryBench</a>, where losing replies is part of the test.</p>
+ </section>
+ <section id="routing" class="case-row">
+  <div><h2>Same command, two results.</h2></div>
+  <div><p>In 18.0, asking the app to play a browser game sent the task to the wrong agent, and it sat at “In progress”. The same command worked from the Chrome extension.</p><p>Version 18.1 gives both one browser engine. Routing now considers your open tabs and earlier choices, shows its reason, and asks when it isn’t sure. A test sends the same command through both and compares them from start to finish.</p><p class="case-source"><a href="https://github.com/anant-x/operator/blob/main/tests/e2e/browser-parity.test.js">Parity test</a><a href="https://github.com/anant-x/operator/releases">Releases</a></p></div>
+ </section>
+ <section id="limits" class="case-row">
+  <div><h2>What isn’t tested</h2></div>
+  <div><p>The automated tests use local stand-ins for AI providers, websites and accounts. They never sign in to real Canvas, WhatsApp or Gmail accounts.</p><p>The app is signed but not notarized, so macOS blocks the first launch until you choose Open Anyway. The extension isn’t in the Chrome Web Store, so connecting it needs Developer mode.</p><p class="case-source"><a href="https://github.com/anant-x/operator/blob/main/docs/LIMITATIONS.md">Known limitations</a><a href="https://github.com/anant-x/operator/blob/main/docs/TESTING.md">Testing</a><a href="prepsetu.html">Next: PrepSetu</a></p></div>
+ </section>
+</main>
+<footer class="case-footer"><div class="frame footline"><a href="./#work">All projects</a><a href="resume.pdf">Résumé</a><a href="mailto:anantarorax@gmail.com">Email</a><a href="https://github.com/anant-x">GitHub</a></div></footer>
+</body></html>

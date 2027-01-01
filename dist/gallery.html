@@ -20,13 +20,15 @@
 <link rel="stylesheet" href="gallery/editorial.css">
 <link rel="stylesheet" href="gallery/vendor/lenis.css">
 <script defer src="gallery/vendor/lenis.min.js"></script>
-<script defer src="gallery/gallery.js?v=4"></script>
-<script defer src="gallery/editorial.js"></script>
-<script defer src="loupe.js"></script>
-<script defer src="gallery/audio-guide.js"></script>
+<script defer src="seal.js"></script>
+<script defer src="gallery/gallery.js?v=5"></script>
+<script defer src="gallery/editorial.js?v=2"></script>
+<script defer src="loupe.js?v=2"></script>
+<script defer src="gallery/audio-guide.js?v=2"></script>
 
 <link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="luxe.css?v=3">
+<link rel="stylesheet" href="luxe.css?v=4">
+<link rel="stylesheet" href="lab.css">
 </head>
 <body class="immersive-gallery">
 <a class="skip" href="#arrival">Skip to the work</a>
@@ -44,23 +46,26 @@
  <a href="#prepsetu"><b>01</b><span>PrepSetu</span></a>
  <a href="#sports"><b>02</b><span>Sports Arena</span></a>
  <a href="#vaultview"><b>03</b><span>VaultView</span></a>
+ <a href="#operator"><b>04</b><span>Operator</span></a>
+ <a href="#boundarybench"><b>05</b><span>BoundaryBench</span></a>
  <a href="#contact" class="visually-hidden" tabindex="-1">Contact</a>
 </nav>
 <div class="gallery-view-controls" role="group" aria-label="Rotate the gallery view" hidden>
  <button type="button" data-view-angle="left" aria-pressed="false">Look left</button>
  <button type="button" data-view-angle="center" aria-pressed="true">Center</button>
  <button type="button" data-view-angle="right" aria-pressed="false">Look right</button>
+ <button type="button" data-exhibit aria-pressed="false">View the exhibit</button>
 </div>
 <main>
 <section id="arrival" class="room arrival">
  <div class="room-inner">
   <p class="kicker">Selected work, Hong Kong</p>
   <h1 aria-label="Anant Arora"><span class="title-line"><span>Anant</span></span> <span class="title-line"><em>Arora.</em></span></h1>
-  <p class="positioning">I build browser tools that leave you in control and AI products that show their work.</p>
+  <p class="positioning">I build AI agents that ask before they act, and the tests that catch the ones that don’t.</p>
   <p class="hero-caption">Computing at PolyU · Open to software engineering and applied AI internships</p>
   <div class="room-links arrival-links"><a class="primary" href="#prepsetu">Explore the work</a><a data-enable-scene href="?view=3d" hidden>Enable 3D gallery</a><a class="resume-link" href="resume.pdf" download>Download résumé <span>(PDF)</span></a></div>
  </div>
- <div class="scene-footer"><span>DELHI <i></i> HONG KONG</span><span>01—03 / PROJECT ROOMS</span></div>
+ <div class="scene-footer"><span>DELHI <i></i> HONG KONG</span><span>Five project rooms</span></div>
 </section>
 <section id="prepsetu" class="room project-room prep-room" aria-labelledby="prep-title">
  <div class="room-inner">
@@ -113,10 +118,40 @@
   <figcaption><span>Privacy Blur</span><span>Balances, history and masking · 6 seconds</span></figcaption>
  </figure>
 </section>
+<section id="operator" class="room project-room operator-room" aria-labelledby="operator-title">
+ <div class="room-inner">
+  <p class="kicker">Room 04, Mac app and Chrome extension</p>
+  <h2 id="operator-title"><span class="title-line"><span>Operator</span></span></h2>
+  <p class="room-copy">An assistant that works across your Mac and your own Chrome, with several agents running at once. The ring beside you is its mark. The gold bead is the moment it stops and asks you.</p>
+  <div class="proof-note"><strong>It never repeats an action blindly</strong><p>If a reply is lost halfway through, Operator checks what happened or asks you.</p></div>
+  <div class="room-links"><a class="primary" href="operator.html">Read the case study</a><a href="https://github.com/anant-x/operator/releases">Download</a><a href="https://github.com/anant-x/operator">Code</a></div>
+ </div>
+ <figure class="project-visual">
+  <a class="device-stage" data-loupe="operator" href="operator.html" aria-label="Open the case study">
+   <img src="gallery/proof/operator.webp" width="1400" height="754" alt="Operator’s overview screen with an email held until the owner presses Approve or Decline" loading="lazy" decoding="async">
+  </a>
+  <figcaption><span>Overview</span><span>The real app with invented data</span></figcaption>
+ </figure>
+</section>
+<section id="boundarybench" class="room project-room bench-room" aria-labelledby="boundarybench-title">
+ <div class="room-inner">
+  <p class="kicker">Room 05, agent evaluation</p>
+  <h2 id="boundarybench-title"><span class="title-line"><span>Boundary</span></span> <span class="title-line"><em>Bench.</em></span></h2>
+  <p class="room-copy">A practice university portal where AI agents do a student’s admin. The desk keeps its own record, so an agent is scored on what it did.</p>
+  <div class="proof-note"><strong>12 cheating or idle agents, and none pass</strong><p>The medallion is engraved from the word BoundaryBench. On the homepage you can cut one from a payment, then try to cheat it.</p></div>
+  <div class="room-links"><a class="primary" href="boundarybench.html">Read the case study</a><a href="./#seal">Try the gate</a><a href="https://github.com/anant-x/boundarybench">Code</a></div>
+ </div>
+ <figure class="project-visual">
+  <a class="device-stage" data-loupe="boundarybench" href="boundarybench.html" aria-label="Open the case study">
+   <img src="gallery/proof/boundarybench.webp" width="1400" height="802" alt="BoundaryBench results: only the good agent passes, and a cheat’s claim is contradicted by the desk’s record" loading="lazy" decoding="async">
+  </a>
+  <figcaption><span>Replay page</span><span>A real run, 1 January 2027</span></figcaption>
+ </figure>
+</section>
 <section id="contact" class="room final-room" aria-labelledby="contact-title">
  <div class="room-inner">
   <p class="kicker">Now, in Hong Kong</p>
-  <p class="now-line">Working on Operator’s background browser workflows, so it can run tasks without taking over the tab you’re using.</p>
+  <p class="now-line">Working on agents you can trust to act for you. Next, BoundaryBench scores its first real AI model.</p>
   <ul class="stack-strip" aria-label="Tools I use"><li>TypeScript</li><li>Python</li><li>React</li><li>Next.js</li><li>PostgreSQL</li><li>Chrome Extensions</li></ul>
   <h2 id="contact-title"><span class="title-line"><span>Have a hard problem</span></span> <span class="title-line"><em>worth solving?</em></span></h2>
   <a class="email-link" href="mailto:anantarorax@gmail.com">Email me <span aria-hidden="true">↗</span></a>

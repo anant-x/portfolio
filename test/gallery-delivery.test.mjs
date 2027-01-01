@@ -44,7 +44,7 @@ test('home includes the 3D journey, accessible guide and preview controls',async
 });
 test('project pages share distinct images, navigation and captioned video',async()=>{
  const images=new Set();
- for(const slug of ['prepsetu','sports-arena','vaultview']){
+ for(const slug of ['prepsetu','sports-arena','vaultview','operator','boundarybench']){
   const html=await (await worker.fetch(new Request(url+'/'+slug+'.html'))).text();
   for(const link of ['resume.pdf','mailto:','github.com/anant-x','rel="canonical"'])assert.ok(html.includes(link));
   const image=new URL(html.match(/property="og:image" content="([^"]+)"/)[1]).pathname;
@@ -55,7 +55,7 @@ test('project pages share distinct images, navigation and captioned video',async
   assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
   if(slug==='vaultview')assert.match(html,/kind="captions"/);
  }
- assert.equal(images.size,3);
+ assert.equal(images.size,5);
  const track=await worker.fetch(new Request(url+'/gallery/proof/vaultview.vtt'));
  assert.match(track.headers.get('content-type'),/^text\/vtt/);
  assert.match(await track.text(),/Privacy Blur/);

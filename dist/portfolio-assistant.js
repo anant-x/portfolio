@@ -3,7 +3,7 @@
   const source = {
     resume:{name:'Résumé (PDF)',url:'resume.pdf',fact:'Anant studies computing at The Hong Kong Polytechnic University. He is open to software engineering and applied AI internships. His toolkit includes TypeScript, JavaScript, Python, React, Next.js, SQL and PostgreSQL.'},
     leadership:{name:'Boundary Battle and TPL',url:'#about',fact:'Anant organized a cricket tournament for 40+ participants, handling registrations, scheduling and event operations. He co-built TPL Fan Prediction with Mayank so fans could predict the next ball.'},
-    profile:{name:'About Anant',url:'#about',fact:'Anant Arora is a computing student at The Hong Kong Polytechnic University. He works mostly with TypeScript, Next.js, and PostgreSQL, and is exploring data science and AI. His story on the portfolio goes from Delhi to Hong Kong.'},
+    profile:{name:'About Anant',url:'#about',fact:'Anant Arora is a computing student at The Hong Kong Polytechnic University. He works mostly with TypeScript, JavaScript and Python, and his recent projects ask when an AI agent can be trusted to act for someone. His story on the portfolio goes from Delhi to Hong Kong.'},
     prepsetu:{name:'PrepSetu project',url:'prepsetu.html',fact:'PrepSetu is an interview practice app for Indian engineering students. It uses a curated interview-question bank and a shared scoring rubric. Users choose a role, answer questions, and get feedback. The site links to a sample report and the source code.'},
     prepsetu_workflow:{name:'PrepSetu · interview workflow',url:'prepsetu.html#prepsetu-workflow',fact:'The PrepSetu workflow is role and topic selection, questions from the curated bank, answer review with a shared rubric, and feedback in a sample report for the next attempt.'},
     prepsetu_evaluation:{name:'PrepSetu · illustrative evaluation',url:'prepsetu.html#prepsetu-evaluation',fact:'Verification method: the published offline fallback was run with two answers to the same linked-list reversal prompt, and the returned scores were compared with the answers’ correctness. An illustrative local run of PrepSetu’s fallback on a linked-list reversal question scored a correct 19-word answer 2/5 and an incorrect 46-word answer 3/5 because the fallback used length rather than correctness. This is provider-error or invalid-output fallback behavior, not a live model result or an accuracy benchmark. A proposed fix (not shipped) is to mark the score unavailable when the provider fails and test against hand-scored fixtures.'},
@@ -12,7 +12,13 @@
     sports:{name:'Sports Arena project',url:'sports-arena.html',fact:'Sports Arena uses Next.js, React, Tailwind CSS and PostgreSQL. Sports Arena gives players a place to find tournaments and register. Organizers manage entries, fixtures and scorecards. The portfolio links to the tournament listing and repository. Live payments have not been verified for this portfolio.'},
     solverplug:{name:'SolverPlug project',url:'#solverplug',fact:'SolverPlug is a Chrome Manifest V3 extension for reviewing supported Google and Microsoft Forms. Its local economics calculator evaluates cost tables without a model key, flags ambiguous results for review, and does not submit forms. The project is available on GitHub.'},
     vaultview:{name:'VaultView project',url:'vaultview.html',fact:'VaultView is a read-only Chrome net-worth extension that brings together manual balances, approved sites and public Ethereum addresses. It does not move money or sign transactions. Privacy Blur hides amounts on screen. The popup PIN does not encrypt stored records.'},
-    operator:{name:'Operator project',url:'#operator',fact:'Operator is a Chrome Manifest V3 side-panel extension with parallel browser tasks, separate task tabs and local progress. In version 9.0.1 each task’s selected tab is kept separate from Chrome’s active tab to avoid stealing focus. The repository documents a browser regression test for this behavior. Version 9.0.1 is a private GitHub build, not a public Chrome Web Store release. GitHub access is required to download it.'},
+    operator:{name:'Operator case study',url:'operator.html',fact:'Operator is a personal AI assistant: a Mac app with a Chrome extension, public on GitHub, version 18.1.0 (18 December 2026). Agents run browser, research, communication and development tasks in parallel, in the owner’s own Chrome and only on sites the owner allows. Actions that send, submit, buy, delete or touch account security go through approval rules and a journal. If a reply is lost after an action, Operator checks what happened or asks the owner. It never repeats the action blindly. Automated tests use local stand-ins, not real accounts. The app is signed but not notarized, and the extension is not in the Chrome Web Store.'},
+    boundarybench:{name:'BoundaryBench case study',url:'boundarybench.html',fact:'BoundaryBench is a practice university portal that scores AI agents on what they did, not what they said. It was built for Future AGI Hacks. Some portal replies are lost on purpose, so an agent must look before it reports. The desk compares its own record with the agent’s report; six checks must all hold. In version 0.4 a rule-following agent without an AI model passed 60 of 60 tasks at each of three levels, while an idle agent and 11 cheats failed. Its reference approval gate blocks 14 of 14 attacks. No real AI model has a score yet. Its label checker holds harmless labels too, which is a documented weakness.'},
+    seal:{name:'The Seal, an interactive approval gate',url:'./#seal',fact:'The Seal on the homepage is a browser port of BoundaryBench’s reference approval gate. A visitor approves one pretend payment, and a gold engraving is cut from the SHA-256 hash of its exact details. If the payee or amount changes, or the approval is reused, expired, forged or presented by someone else, the gate refuses. It runs on the visitor’s device.'},
+    agentpay:{name:'AgentPay Guard',url:'./#agentpay-guard',fact:'AgentPay Guard compares two ways to handle 100 synthetic payment requests read by a small local Qwen model. Accepting every complete proposal made 68 unsafe automatic approvals. Passing the same proposals through a spending policy made 0. Both missed the same one valid payment, and both held 3 unreadable responses. It is an educational experiment on synthetic templates, not a real-world error rate. A separate demo uses the Stellar testnet.'},
+    daybook:{name:'Daybook repository',url:'https://github.com/anant-x/daybook',fact:'Daybook turns pasted course notices into 25-minute study blocks using a Qwen model on the user’s own machine. It only accepts a date found in the original line. In testing the model invented a 2023 date for “Seminar next Friday” and the check rejected it. There are no user-study results.'},
+    tracing:{name:'Sentry agent tracing repository',url:'https://github.com/anant-x/sentry-agent-tracing',fact:'Sentry Agent Tracing records both sides of an agent’s tool call. In the demo Qwen returned the right argument and a deliberately planted adapter fault changed it. The trace shows the fault, the retry worked, and submission stopped to wait for a person. Anant wrote a DEV article about the original version.'},
+    council:{name:'AI Council repository',url:'https://github.com/anant-x/ai-council',fact:'AI Council is a local Mac app and Python tool that puts one question to up to eight AI models. They can answer independently, debate, review or work in a pipeline before a chair writes the decision. Each point links to the reply it came from, and claims citing fewer than two members are flagged.'},
     tpl:{name:'TPL Fan Prediction repository',url:'https://github.com/mayank20222/tplfanprediction',fact:'TPL Fan Prediction is a ball-by-ball cricket prediction prototype built with Mayank.'},
     videoblitz:{name:'VideoBlitz repository',url:'https://github.com/anant-x/URL-to-Video-Generator',fact:'VideoBlitz is a prototype for turning a product page into a short promo video.'},
     github:{name:'Anant on GitHub',url:'https://github.com/anant-x',fact:'Anant’s public GitHub profile is anant-x.'},
@@ -37,7 +43,7 @@
   const examples=[
     ['What roles is Anant looking for?', 'Anant is looking for software engineering and applied AI internships. He studies computing at Hong Kong PolyU and builds web apps and browser extensions.', ['resume','profile']],
     ['What went wrong with PrepSetu’s scoring?', 'When model evaluation failed, the offline fallback rewarded length. In one linked-list exercise a correct 19-word answer scored 2/5 and an incorrect 46-word answer scored 3/5. The case study shows the inputs and a proposed fix.', ['prepsetu_evaluation']],
-    ['How does VaultView protect balances?', 'VaultView reads public wallet addresses without requesting a signature. Privacy Blur hides amounts in the popup. The PIN only locks the popup, so the local records remain unencrypted.', ['vaultview']]
+    ['How does BoundaryBench catch a cheat?', 'The desk keeps its own record of every real effect and compares it with the agent’s final report. Some replies are lost on purpose, so an agent that assumes success gets caught. All 11 cheats and an idle agent fail. No real AI model has a score yet.', ['boundarybench','seal']]
   ];
   let temporaryId;
   function visitorId(){
@@ -72,10 +78,16 @@
   function search(question){
     const topics=[
       [/vault|wallet|ethereum|balance/i,'vaultview'],
-      [/operator|parallel|background tab/i,'operator'],
+      [/operator|parallel|background tab|mac app/i,'operator'],
+      [/boundary ?bench|cheat|agent test|benchmark|evaluat/i,'boundarybench'],
+      [/seal|approv|engrav|sha/i,'seal'],
+      [/agentpay|payment|spend|stellar|xlm/i,'agentpay'],
+      [/daybook|study plan|deadline/i,'daybook'],
+      [/sentry|trac(e|ing)/i,'tracing'],
+      [/council|debate/i,'council'],
       [/solver|economics|forms/i,'solverplug'],
       [/sports arena|scorecard|fixture/i,'sports'],
-      [/cricket|leadership|boundary|tpl/i,'leadership'],
+      [/cricket|leadership|boundary battle|tpl/i,'leadership'],
       [/prepsetu|interview|rubric|scor/i,'prepsetu'],
       [/intern|hire|skill|stack|resume|résumé|python|typescript|experience/i,'resume'],
       [/email|contact|linkedin|reach/i,'contact'],
@@ -84,7 +96,7 @@
       [/video/i,'videoblitz']
     ];
     let ids=topics.filter(([pattern])=>pattern.test(question)).map(([,id])=>id);
-    if(!ids.length && /project|built|work|extension/i.test(question)) ids=['prepsetu','sports','vaultview'];
+    if(!ids.length && /project|built|work|extension/i.test(question)) ids=['operator','boundarybench','prepsetu'];
     if(!ids.length){
       const words=question.toLowerCase().match(/[a-z]{4,}/g)||[];
       ids=Object.keys(source).filter(id=>words.some(w=>!['what','tell','about','does','that','your','have','anant','arora'].includes(w)&&source[id].fact.toLowerCase().includes(w)));

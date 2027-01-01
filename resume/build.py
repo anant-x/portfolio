@@ -78,6 +78,15 @@ def build(path):
     y = line(pdf, "Co-built " + link("https://github.com/mayank20222/tplfanprediction", "TPL Fan Prediction") + " with Mayank: fans predict the next ball and a match operator advances play.", y - 2)
 
     y = section(pdf, "SELECTED PROJECTS", y - 22)
+    y = project(pdf,y,"Operator","JavaScript, Mac app and Chrome extension | v18.1",
+        "AI assistant that runs browser, research, and development tasks in parallel and asks before it sends, buys, or deletes. Checks or asks after a lost reply instead of repeating the action.",
+        "https://github.com/anant-x/operator")
+    y = project(pdf,y,"BoundaryBench","Node.js",
+        "Test environment that scores AI agents on recorded effects, not their reports. A rule-based agent passes; 12 cheating or idle agents fail. Its approval gate blocks 14 of 14 attacks.",
+        "https://github.com/anant-x/boundarybench")
+    y = project(pdf,y,"AgentPay Guard","Python",
+        "Ran 100 synthetic payment requests with and without a spending policy. Unsafe automatic approvals fell from 68 to 0.",
+        "https://github.com/anant-x/agentpay-guard")
     y = project(pdf,y,"PrepSetu","TypeScript, Next.js, PostgreSQL",
         "Interview practice for engineering students with a curated question bank, a 0-5 feedback rubric, and session summaries. Documented a reproducible scoring-fallback limitation.",
         "https://github.com/anant-x/placement-prep-ai")
@@ -90,11 +99,6 @@ def build(path):
     y = project(pdf,y,"VaultView","JavaScript, Chrome Manifest V3",
         "Read-only net-worth dashboard that combines manual balances, approved sites, and public Ethereum addresses without signing transactions.",
         "https://github.com/anant-x/vaultview")
-    y = project(pdf,y,"Operator","JavaScript, Chrome Manifest V3 | Private v9.0.1 build",
-        "Runs browser tasks in parallel with separate tabs and progress. Added a regression test for background tasks stealing browser focus.")
-    y = project(pdf,y,"YouTube Shorts Automation","Python, GitHub Actions",
-        "Pipeline for script and voice generation, vertical video assembly, and OAuth-authenticated YouTube uploads.",
-        "https://github.com/anant-x/youtube-shorts-automation")
 
     y = section(pdf,"TECHNICAL SKILLS",y - 12)
     y = line(pdf,"<b>Languages:</b> TypeScript, JavaScript, Python, SQL &nbsp; | &nbsp; <b>Web:</b> React, Next.js, HTML, CSS",y)

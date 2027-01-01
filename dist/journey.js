@@ -8,7 +8,7 @@
   function track(){
     const max=document.documentElement.scrollHeight-innerHeight;
     header.style.setProperty('--read',Math.max(0,Math.min(1,scrollY/(max||1))));
-    const index=scrollY>=max-2 ? 2 : sections.findLastIndex(section=>section.getBoundingClientRect().top<innerHeight*.42);
+    const index=scrollY>=max-2 ? links.length-1 : sections.findLastIndex(section=>section.getBoundingClientRect().top<innerHeight*.42);
     links.forEach((link,i)=>{
       if(i===index) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');

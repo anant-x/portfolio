@@ -9,7 +9,7 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portfolio-assistant.css">
-  <script defer src="portfolio-assistant.js?v=4"></script>
+  <script defer src="portfolio-assistant.js?v=5"></script>
 <link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="luxe.css?v=3">
 </head>
@@ -24,7 +24,7 @@
     <div class="intro">
       <div class="eyebrow"><span class="bullet"></span> POLYU · COMPUTING STUDENT</div>
       <h1 id="name">Anant<br><em>Arora.</em></h1>
-      <p class="lede">I’m a computing student at PolyU in Hong Kong. I build web apps and browser tools, and I’m interested in software engineering and applied AI internships.</p>
+      <p class="lede">I’m a computing student at PolyU in Hong Kong. I build AI agents that ask before they act, and the tests that catch the ones that don’t. I’m looking for software engineering and applied AI internships.</p>
       <div class="hero-actions"><a class="primary" href="#work">Explore my work</a><a class="game-launch" href="https://github.com/anant-x">GitHub</a><a class="game-launch" href="resume.pdf">Résumé (PDF)</a></div>
       <p class="mini-game-hint">Prefer the immersive version? <a href="gallery.html">Explore the gallery</a>.</p>
     </div>
@@ -37,6 +37,14 @@
   <section id="work" class="work frame" aria-labelledby="work-heading">
     <div class="section-head"><div><p class="eyebrow">PROJECT INDEX</p><h2 id="work-heading">Selected work</h2></div><p>What each project does,<br> and the decisions behind it.</p></div>
 
+    <article id="operator" class="bench" aria-labelledby="operator-heading">
+      <div class="bench-status">Mac app and Chrome extension</div>
+      <div><h3 id="operator-heading">Operator</h3><p>An assistant that runs tasks side by side across your Mac and your own Chrome. It asks before anything is sent, bought or deleted. If a reply is lost, it checks what happened instead of trying again blindly.</p><div class="project-links"><a class="project-primary" href="operator.html">Case study</a><a href="https://github.com/anant-x/operator/releases">Download</a><a href="https://github.com/anant-x/operator">Code</a></div></div>
+    </article>
+    <article id="boundarybench" class="bench" aria-labelledby="boundarybench-heading">
+      <div class="bench-status">Agent evaluation</div>
+      <div><h3 id="boundarybench-heading">BoundaryBench</h3><p>A practice university portal that scores AI agents on what they did, not on what they said. Twelve cheating or idle agents fail, and a rule-following one passes. No real AI model has a score yet.</p><div class="project-links"><a class="project-primary" href="boundarybench.html">Case study</a><a href="./#seal">Try the gate</a><a href="https://github.com/anant-x/boundarybench">Code</a></div></div>
+    </article>
     <article id="prepsetu" class="project feature" aria-labelledby="prep-heading">
       <div class="project-copy">
         <div class="eyebrow project-label"><span class="bullet"></span> FULL-STACK · AI · LIVE SAMPLE</div>
@@ -84,6 +92,22 @@
       </article>
     </div>
 
+    <article id="agentpay-guard" class="bench" aria-labelledby="agentpay-guard-heading">
+      <div class="bench-status">Experiment</div>
+      <div><h3 id="agentpay-guard-heading">AgentPay Guard</h3><p>The same 100 synthetic payment requests, with and without a spending policy. Trusting every proposal made 68 unsafe automatic approvals. The policy made none.</p><div class="project-links"><a href="./#agentpay-guard">See all 100</a><a href="https://github.com/anant-x/agentpay-guard">Code</a></div></div>
+    </article>
+    <article id="daybook" class="bench" aria-labelledby="daybook-heading">
+      <div class="bench-status">Local AI</div>
+      <div><h3 id="daybook-heading">Daybook</h3><p>Turns pasted course notices into study blocks with a model on your own machine. It rejects any date it can’t find in the original text.</p><div class="project-links"><a href="https://github.com/anant-x/daybook">Code</a></div></div>
+    </article>
+    <article id="tracing" class="bench" aria-labelledby="tracing-heading">
+      <div class="bench-status">Observability</div>
+      <div><h3 id="tracing-heading">Sentry agent tracing</h3><p>Shows whether a wrong tool call came from the model or from the app around it.</p><div class="project-links"><a href="https://github.com/anant-x/sentry-agent-tracing">Code</a></div></div>
+    </article>
+    <article id="ai-council" class="bench" aria-labelledby="ai-council-heading">
+      <div class="bench-status">Mac app</div>
+      <div><h3 id="ai-council-heading">AI Council</h3><p>Puts one question to up to eight AI models, then links each point of the decision to the reply behind it.</p><div class="project-links"><a href="https://github.com/anant-x/ai-council">Code</a></div></div>
+    </article>
     <article id="solverplug" class="bench" aria-labelledby="solverplug-heading">
       <div class="bench-status">CHROME EXTENSION</div>
       <div>
@@ -98,20 +122,11 @@
       <div><h3 id="tpl-heading">TPL Fan Prediction</h3><p>Co-built with Mayank. Fans make a pick for the next cricket delivery while a match operator advances ball-by-ball play.</p><div class="project-links"><a href="https://github.com/mayank20222/tplfanprediction">Shared repo</a></div></div>
     </article>
 
-    <article id="operator" class="bench" aria-labelledby="operator-heading">
-      <div class="bench-status"><span class="bullet"></span> PRIVATE BUILD · 9.0.1</div>
-      <div>
-        <h3 id="operator-heading">Operator</h3>
-        <p>A Chrome extension that runs browser tasks side by side, with separate tabs and progress for each task. Version 9.0.1 separates each task’s tab from the active tab so background work doesn’t pull you away from the page you’re using.</p>
-        <p>The repo documents a browser regression test for that focus bug. The build is distributed privately on GitHub, not through the Chrome Web Store.</p>
-        <div class="project-links"><a href="https://github.com/anant-x/operator">Source (private)</a><a href="https://github.com/anant-x/operator/releases/download/v9.0.1/Operator-v9.0.1-extension.zip">Chrome ZIP (GitHub access required)</a></div>
-      </div>
-    </article>
   </section>
 
   <section id="about" class="about frame" aria-labelledby="about-heading">
     <div><p class="eyebrow">ABOUT</p><h2 id="about-heading">Delhi to<br>Hong Kong.</h2></div>
-    <div class="about-copy"><p>I’m Anant, a computing student at The Hong Kong Polytechnic University. I work mostly with TypeScript, Next.js, and PostgreSQL, and I’m exploring data science and AI.</p><p>I’m drawn to work where “it ran” isn’t the same as “it worked”: interview feedback students can act on, or browser automation that knows when to stop.</p><details><summary>More work</summary><ul><li><a href="https://github.com/anant-x/URL-to-Video-Generator">VideoBlitz</a> · A prototype for turning a product page into a short promo video.</li></ul></details></div>
+    <div class="about-copy"><p>I’m Anant, a computing student at The Hong Kong Polytechnic University. I work mostly with TypeScript, JavaScript and Python. My recent projects ask when an AI agent can be trusted to act for someone.</p><p>I’m drawn to work where “it ran” isn’t the same as “it worked”: interview feedback students can act on, or browser automation that knows when to stop.</p><details><summary>More work</summary><ul><li><a href="https://github.com/anant-x/URL-to-Video-Generator">VideoBlitz</a> · A prototype for turning a product page into a short promo video.</li></ul></details></div>
   </section>
 
 <section id="ask-anant" class="portfolio-ai frame" aria-labelledby="portfolio-ai-title">
@@ -130,7 +145,7 @@
       <div id="ai-suggestions" class="portfolio-ai-suggestions">
         <button type="button">What roles is Anant looking for?</button>
         <button type="button">What went wrong with PrepSetu’s scoring?</button>
-        <button type="button">How does VaultView protect balances?</button>
+        <button type="button">How does BoundaryBench catch a cheat?</button>
       </div>
       <form id="ai-form" class="portfolio-ai-form" hidden>
         <label for="ai-question">Your question</label>
